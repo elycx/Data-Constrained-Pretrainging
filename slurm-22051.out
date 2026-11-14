@@ -1,0 +1,154 @@
+[session] Run 1: starting the command as a Slurm step.
+Tue Nov 10 22:25:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          Off |   00000000:48:00.0 Off |                    0 |
+| N/A   29C    P0             73W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+{"torch": "2.14.0+cu130", "gpu": "NVIDIA H100 80GB HBM3"}
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/trainer.py -U 10 -d 6 -R 30 -elr 0.5249 -wd 0.7743 -s 0 --device-batch-size 10 --data-dir /mnt/oss/user/xcyle/project/reproduction/outputs/data --runs-dir /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/prefix/runs --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/prefix/runs.csv
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=9,830,400 d=6 N=29.9M R=30 eLR=0.5249 wd=0.7743 lr_mult=0.6779
+steps: 600 total, 20/epoch, warmup 60, 15 snapshots | batch 10 x 24 accum
+
+=== U10M_d6_R30_elr0.5249_wd0.7743_s0 ===
+step 20/600 | epoch 1.00 | train loss 8.0557 | 0.7 min
+step 40/600 | epoch 2.00 | train loss 6.6990 | 0.9 min
+step 60/600 | epoch 3.00 | train loss 6.3277 | 1.0 min
+step 80/600 | epoch 4.00 | train loss 6.0411 | 1.2 min
+step 100/600 | epoch 5.00 | train loss 5.7180 | 1.4 min
+step 120/600 | epoch 6.00 | train loss 5.5277 | 1.6 min
+step 140/600 | epoch 7.00 | train loss 5.3703 | 1.8 min
+step 160/600 | epoch 8.00 | train loss 5.1758 | 2.0 min
+step 180/600 | epoch 9.00 | train loss 5.1366 | 2.2 min
+step 200/600 | epoch 10.00 | train loss 5.0151 | 2.4 min
+step 220/600 | epoch 11.00 | train loss 4.9124 | 2.6 min
+step 240/600 | epoch 12.00 | train loss 4.8501 | 2.8 min
+step 260/600 | epoch 13.00 | train loss 4.7505 | 3.0 min
+step 280/600 | epoch 14.00 | train loss 4.6700 | 3.2 min
+step 300/600 | epoch 15.00 | train loss 4.6364 | 3.4 min
+step 320/600 | epoch 16.00 | train loss 4.2877 | 3.5 min
+snapshot 1/15 | val 4.8009 | calib 4.8329
+step 340/600 | epoch 17.00 | train loss 4.2334 | 3.9 min
+snapshot 2/15 | val 4.7589 | calib 4.7921
+step 360/600 | epoch 18.00 | train loss 4.1591 | 4.2 min
+snapshot 3/15 | val 4.7376 | calib 4.7709
+step 380/600 | epoch 19.00 | train loss 4.1188 | 4.5 min
+snapshot 4/15 | val 4.7245 | calib 4.7592
+step 400/600 | epoch 20.00 | train loss 4.1003 | 4.7 min
+snapshot 5/15 | val 4.7155 | calib 4.7492
+step 420/600 | epoch 21.00 | train loss 4.0026 | 5.0 min
+snapshot 6/15 | val 4.7105 | calib 4.7447
+step 440/600 | epoch 22.00 | train loss 3.9841 | 5.3 min
+snapshot 7/15 | val 4.7073 | calib 4.7413
+step 460/600 | epoch 23.00 | train loss 3.9664 | 5.6 min
+snapshot 8/15 | val 4.7037 | calib 4.7386
+step 480/600 | epoch 24.00 | train loss 3.9134 | 5.8 min
+snapshot 9/15 | val 4.7056 | calib 4.7411
+step 500/600 | epoch 25.00 | train loss 3.8980 | 6.1 min
+snapshot 10/15 | val 4.7049 | calib 4.7399
+step 520/600 | epoch 26.00 | train loss 3.9055 | 6.4 min
+snapshot 11/15 | val 4.7038 | calib 4.7387
+step 540/600 | epoch 27.00 | train loss 3.8742 | 6.7 min
+snapshot 12/15 | val 4.7056 | calib 4.7414
+step 560/600 | epoch 28.00 | train loss 3.8622 | 6.9 min
+snapshot 13/15 | val 4.7091 | calib 4.7441
+Saved shared epoch-28 model and optimizer: /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/shared.pt
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/trainer.py -U 10 -d 6 -R 30 -elr 0.5249 -wd 0.7743 -s 0 --device-batch-size 10 --data-dir /mnt/oss/user/xcyle/project/reproduction/outputs/data --runs-dir /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/branch/runs --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/branch/runs.csv
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=9,830,400 d=6 N=29.9M R=30 eLR=0.5249 wd=0.7743 lr_mult=0.6779
+steps: 600 total, 20/epoch, warmup 60, 15 snapshots | batch 10 x 24 accum
+
+=== U10M_d6_R30_elr0.5249_wd0.7743_s0 ===
+Loaded common checkpoint at step 560; branch seed 0
+step 580/600 | epoch 29.00 | train loss 3.8297 | 0.3 min
+snapshot 14/15 | val 4.7108 | calib 4.7465
+step 600/600 | epoch 30.00 | train loss 3.8647 | 0.5 min
+snapshot 15/15 | val 4.7180 | calib 4.7530
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/trainer.py -U 10 -d 6 -R 30 -elr 0.5249 -wd 0.7743 -s 1 --device-batch-size 10 --data-dir /mnt/oss/user/xcyle/project/reproduction/outputs/data --runs-dir /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/branch/runs --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/branch/runs.csv
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=9,830,400 d=6 N=29.9M R=30 eLR=0.5249 wd=0.7743 lr_mult=0.6779
+steps: 600 total, 20/epoch, warmup 60, 15 snapshots | batch 10 x 24 accum
+
+=== U10M_d6_R30_elr0.5249_wd0.7743_s1 ===
+Loaded common checkpoint at step 560; branch seed 1
+step 580/600 | epoch 29.00 | train loss 3.8498 | 0.3 min
+snapshot 14/15 | val 4.7128 | calib 4.7486
+step 600/600 | epoch 30.00 | train loss 3.8380 | 0.5 min
+snapshot 15/15 | val 4.7156 | calib 4.7511
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/score_float64.py -U 10 -d 6 -R 30 -elr 0.5249 -wd 0.7743 -M 1 --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/branch/runs.csv --scores-csv /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/scores.csv
+U=10M d=6 R=30 M=1 eLR=0.5249 WD=0.7743: last15-fitted (15 of 15 snapshots) | calib 4.6134 | val 4.5784
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/score_float64.py -U 10 -d 6 -R 30 -elr 0.5249 -wd 0.7743 -M 2 --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/branch/runs.csv --scores-csv /mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k28/scores.csv
+U=10M d=6 R=30 M=2 eLR=0.5249 WD=0.7743: last15-fitted (30 of 30 snapshots) | calib 4.6100 | val 4.5749
+{
+  "config": {
+    "case": "k28",
+    "shared_epochs": 28,
+    "epochs": 30,
+    "tail_epochs": 2,
+    "members": 2,
+    "shared_seed": 0,
+    "branch_seeds": [
+      0,
+      1
+    ],
+    "eLR": 0.5249,
+    "WD": 0.7743,
+    "optimizer_updates": 640,
+    "processed_training_tokens": 314572800,
+    "snapshots_per_member": 15,
+    "shared_snapshots": 13,
+    "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+    "device_batch_size": 10,
+    "schedule": "complete member recipe from step 1; no restart at fork",
+    "calibration": "full second-half snapshot history, shared snapshots included in each member"
+  },
+  "final_single_nll": [
+    4.718036362587138,
+    4.71561259160998
+  ],
+  "final_single_mean_nll": 4.716824477098559,
+  "final_equal_ensemble_nll": 4.65246105447358,
+  "final_equal_ensemble_ppl": 104.84269190832497,
+  "ensemble_gain_nats": 0.06436342262497874,
+  "calibration_selected_snapshot_scores": [
+    {
+      "U": "10",
+      "d": "6",
+      "R": "30",
+      "M": "1",
+      "eLR": "0.5249",
+      "WD": "0.7743",
+      "val_loss": "4.578359",
+      "calib_loss": "4.613428",
+      "strategy": "last15-fitted"
+    },
+    {
+      "U": "10",
+      "d": "6",
+      "R": "30",
+      "M": "2",
+      "eLR": "0.5249",
+      "WD": "0.7743",
+      "val_loss": "4.574869",
+      "calib_loss": "4.610010",
+      "strategy": "last15-fitted"
+    }
+  ],
+  "integrity": "all snapshot sizes, steps and finite values verified; inherited shared NLL arrays exactly match prefix"
+}
+[session] Run 1 succeeded; releasing the allocation.

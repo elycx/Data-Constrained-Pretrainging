@@ -1,0 +1,131 @@
+[session] Run 1: starting the command as a Slurm step.
+Tue Nov 10 22:02:08 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          Off |   00000000:0F:00.0 Off |                    0 |
+| N/A   29C    P0             70W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+{"torch": "2.14.0+cu130", "gpu": "NVIDIA H100 80GB HBM3"}
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=9,830,400 d=6 N=29.9M R=20 eLR=0.5 wd=0.5925 lr_mult=0.8439
+steps: 400 total, 20/epoch, warmup 40, 10 snapshots | batch 10 x 24 accum
+
+=== U10M_d6_R20_elr0.5_wd0.5925_s0 ===
+step 20/400 | epoch 1.00 | train loss 7.3891 | 0.7 min
+step 40/400 | epoch 2.00 | train loss 6.4330 | 0.9 min
+step 60/400 | epoch 3.00 | train loss 6.1347 | 1.1 min
+step 80/400 | epoch 4.00 | train loss 5.8819 | 1.3 min
+step 100/400 | epoch 5.00 | train loss 5.5975 | 1.4 min
+step 120/400 | epoch 6.00 | train loss 5.4326 | 1.6 min
+step 140/400 | epoch 7.00 | train loss 5.2457 | 1.8 min
+step 160/400 | epoch 8.00 | train loss 5.0795 | 2.0 min
+Saved shared epoch-8 model and optimizer: /mnt/oss/user/xcyle/project/reproduction/outputs/fork20_shared8/shared_epoch8.pt
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=9,830,400 d=6 N=29.9M R=20 eLR=0.5 wd=0.5925 lr_mult=0.8439
+steps: 400 total, 20/epoch, warmup 40, 10 snapshots | batch 10 x 24 accum
+
+=== U10M_d6_R20_elr0.5_wd0.5925_s0 ===
+Loaded common checkpoint at step 160; branch seed 0
+step 180/400 | epoch 9.00 | train loss 5.0515 | 0.3 min
+step 200/400 | epoch 10.00 | train loss 4.9575 | 0.4 min
+step 220/400 | epoch 11.00 | train loss 4.5652 | 0.6 min
+snapshot 1/10 | val 5.0000 | calib 5.0269
+step 240/400 | epoch 12.00 | train loss 4.4549 | 1.0 min
+snapshot 2/10 | val 4.9460 | calib 4.9749
+step 260/400 | epoch 13.00 | train loss 4.3604 | 1.3 min
+snapshot 3/10 | val 4.8969 | calib 4.9278
+step 280/400 | epoch 14.00 | train loss 4.2852 | 1.6 min
+snapshot 4/10 | val 4.8654 | calib 4.8966
+step 300/400 | epoch 15.00 | train loss 4.2311 | 1.9 min
+snapshot 5/10 | val 4.8337 | calib 4.8651
+step 320/400 | epoch 16.00 | train loss 4.1869 | 2.1 min
+snapshot 6/10 | val 4.8125 | calib 4.8450
+step 340/400 | epoch 17.00 | train loss 4.1645 | 2.4 min
+snapshot 7/10 | val 4.7933 | calib 4.8259
+step 360/400 | epoch 18.00 | train loss 4.1088 | 2.7 min
+snapshot 8/10 | val 4.7781 | calib 4.8108
+step 380/400 | epoch 19.00 | train loss 4.0763 | 3.0 min
+snapshot 9/10 | val 4.7679 | calib 4.8016
+step 400/400 | epoch 20.00 | train loss 4.0707 | 3.2 min
+snapshot 10/10 | val 4.7652 | calib 4.7977
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=9,830,400 d=6 N=29.9M R=20 eLR=0.5 wd=0.5925 lr_mult=0.8439
+steps: 400 total, 20/epoch, warmup 40, 10 snapshots | batch 10 x 24 accum
+
+=== U10M_d6_R20_elr0.5_wd0.5925_s1 ===
+Loaded common checkpoint at step 160; branch seed 1
+step 180/400 | epoch 9.00 | train loss 5.0076 | 0.3 min
+step 200/400 | epoch 10.00 | train loss 4.9134 | 0.4 min
+step 220/400 | epoch 11.00 | train loss 4.5621 | 0.6 min
+snapshot 1/10 | val 4.9994 | calib 5.0277
+step 240/400 | epoch 12.00 | train loss 4.4914 | 0.9 min
+snapshot 2/10 | val 4.9490 | calib 4.9779
+step 260/400 | epoch 13.00 | train loss 4.3980 | 1.2 min
+snapshot 3/10 | val 4.9020 | calib 4.9320
+step 280/400 | epoch 14.00 | train loss 4.3428 | 1.5 min
+snapshot 4/10 | val 4.8633 | calib 4.8945
+step 300/400 | epoch 15.00 | train loss 4.2789 | 1.7 min
+snapshot 5/10 | val 4.8387 | calib 4.8712
+step 320/400 | epoch 16.00 | train loss 4.2056 | 2.0 min
+snapshot 6/10 | val 4.8162 | calib 4.8482
+step 340/400 | epoch 17.00 | train loss 4.1529 | 2.3 min
+snapshot 7/10 | val 4.7922 | calib 4.8249
+step 360/400 | epoch 18.00 | train loss 4.1003 | 2.6 min
+snapshot 8/10 | val 4.7788 | calib 4.8100
+step 380/400 | epoch 19.00 | train loss 4.0913 | 2.8 min
+snapshot 9/10 | val 4.7689 | calib 4.8020
+step 400/400 | epoch 20.00 | train loss 4.0757 | 3.1 min
+snapshot 10/10 | val 4.7618 | calib 4.7936
+U=10M d=6 R=20 M=1 eLR=0.5 WD=0.5925: last10-fitted (10 of 10 snapshots) | calib 4.7174 | val 4.6848
+U=10M d=6 R=20 M=2 eLR=0.5 WD=0.5925: last6-age-decay2 (12 of 20 snapshots) | calib 4.6826 | val 4.6498
+{
+  "final_single_nll": [
+    4.7651766471556,
+    4.761775675288485
+  ],
+  "final_single_mean_nll": 4.763476161222043,
+  "final_equal_ensemble_nll": 4.681803768767983,
+  "final_equal_ensemble_ppl": 107.9646402872591,
+  "ensemble_gain_nats": 0.08167239245405966,
+  "baseline_2x16_nll": 4.755543430895664,
+  "improvement_nats": 0.07373966212768135,
+  "calibration_selected_snapshot_scores": [
+    {
+      "U": "10",
+      "d": "6",
+      "R": "20",
+      "M": "1",
+      "eLR": "0.5",
+      "WD": "0.5925",
+      "val_loss": "4.684827",
+      "calib_loss": "4.717392",
+      "strategy": "last10-fitted"
+    },
+    {
+      "U": "10",
+      "d": "6",
+      "R": "20",
+      "M": "2",
+      "eLR": "0.5",
+      "WD": "0.5925",
+      "val_loss": "4.649838",
+      "calib_loss": "4.682580",
+      "strategy": "last6-age-decay2"
+    }
+  ]
+}
+[session] Run 1 succeeded; releasing the allocation.

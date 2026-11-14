@@ -1,0 +1,434 @@
+[session] Run 1: starting the command as a Slurm step.
+Fit 3 subsets of size 2: 1.77s
+Fit 1 subsets of size 2: 0.14s
+Fit 1 subsets of size 2: 0.14s
+Fit 1 subsets of size 2: 0.14s
+Fit 1 subsets of size 2: 0.14s
+Self-tests passed: known optimum, independent batched fits, mixture NLL, token shifts.
+b32_p32: 16 distinct snapshots, 2097152 calibration tokens
+Fit 1 subsets of size 16: 0.16s
+Fit 16 subsets of size 1: 0.00s
+b32_p32 greedy size 1: (7,)
+Fit 15 subsets of size 2: 0.87s
+b32_p32 greedy size 2: (7, 15)
+Fit 14 subsets of size 3: 0.86s
+b32_p32 greedy size 3: (4, 7, 15)
+Fit 13 subsets of size 4: 0.83s
+b32_p32 greedy size 4: (4, 7, 12, 15)
+Fit 1 subsets of size 2: 0.14s
+Fit 1 subsets of size 3: 0.14s
+Fit 1 subsets of size 4: 0.14s
+Fit 1 subsets of size 15: 0.14s
+b32_p32 pruning: 15 remain
+Fit 1 subsets of size 14: 0.14s
+b32_p32 pruning: 14 remain
+Fit 1 subsets of size 13: 0.15s
+b32_p32 pruning: 13 remain
+Fit 1 subsets of size 12: 0.15s
+b32_p32 pruning: 12 remain
+Fit 1 subsets of size 11: 0.15s
+b32_p32 pruning: 11 remain
+Fit 1 subsets of size 10: 0.15s
+b32_p32 pruning: 10 remain
+Fit 1 subsets of size 9: 0.15s
+b32_p32 pruning: 9 remain
+Fit 1 subsets of size 8: 0.15s
+b32_p32 pruning: 8 remain
+Fit 1 subsets of size 7: 0.15s
+b32_p32 pruning: 7 remain
+Fit 1 subsets of size 6: 0.15s
+b32_p32 pruning: 6 remain
+Fit 1 subsets of size 5: 0.15s
+b32_p32 pruning: 5 remain
+b32_p32 pruning: 4 remain
+Fit 1 subsets of size 3: 0.15s
+b32_p32 pruning: 3 remain
+Fit 1 subsets of size 2: 0.14s
+b32_p32 pruning: 2 remain
+{
+  "case": "b32_p32",
+  "config": {
+    "budget": 32,
+    "prefix": 32,
+    "runs_csv": "/mnt/oss/user/xcyle/project/reproduction/outputs/budget32/single32/single/runs.csv"
+  },
+  "fit_config": {
+    "steps": 300,
+    "lr": 0.5,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "init_std": 0.0001,
+    "seed": 0,
+    "dtype": "float64",
+    "full_calibration": true
+  },
+  "source_sha256": "da5795ce05275b4cdce4a2e2c123073f860958a05ecfc2d4fd0f19b74b0c3dbc",
+  "candidate_count": 16,
+  "full_fit": {
+    "subset_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "weights": [
+      0.018975209480533897,
+      0.03177586392296951,
+      0.0432965885010888,
+      0.05338707805523938,
+      0.062227877757555734,
+      0.041719553472559595,
+      0.056297391096219174,
+      0.059417353923357015,
+      0.05112740630528098,
+      0.05383167426442092,
+      0.06550825191359518,
+      0.06756723674462314,
+      0.07669185379180016,
+      0.07792549603198073,
+      0.10164276294739955,
+      0.13860840179137626
+    ],
+    "calibration_nll": 4.599090362490557,
+    "validation_nll": 4.564988064685741
+  },
+  "selections": [
+    {
+      "method": "full_topk",
+      "k": 2,
+      "subset_indices": [
+        14,
+        15
+      ],
+      "snapshot_ids": [
+        "seed0:e31",
+        "seed0:e32"
+      ],
+      "weights": [
+        0.5019299858685015,
+        0.49807001413149854
+      ],
+      "calibration_nll": 4.6821440138111825,
+      "validation_nll": 4.647496009142567
+    },
+    {
+      "method": "full_topk",
+      "k": 3,
+      "subset_indices": [
+        13,
+        14,
+        15
+      ],
+      "snapshot_ids": [
+        "seed0:e30",
+        "seed0:e31",
+        "seed0:e32"
+      ],
+      "weights": [
+        0.34955428999580124,
+        0.30927330289016053,
+        0.3411724071140382
+      ],
+      "calibration_nll": 4.657128629493444,
+      "validation_nll": 4.6221933965613395
+    },
+    {
+      "method": "full_topk",
+      "k": 4,
+      "subset_indices": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "snapshot_ids": [
+        "seed0:e29",
+        "seed0:e30",
+        "seed0:e31",
+        "seed0:e32"
+      ],
+      "weights": [
+        0.2842745912885951,
+        0.22663501918191553,
+        0.22169604611983215,
+        0.26739434340965723
+      ],
+      "calibration_nll": 4.641656233561779,
+      "validation_nll": 4.606749573061344
+    },
+    {
+      "method": "greedy",
+      "k": 2,
+      "subset_indices": [
+        7,
+        15
+      ],
+      "snapshot_ids": [
+        "seed0:e24",
+        "seed0:e32"
+      ],
+      "weights": [
+        0.5312836399174065,
+        0.4687163600825936
+      ],
+      "calibration_nll": 4.653066960324304,
+      "validation_nll": 4.61903296084532
+    },
+    {
+      "method": "greedy",
+      "k": 3,
+      "subset_indices": [
+        4,
+        7,
+        15
+      ],
+      "snapshot_ids": [
+        "seed0:e21",
+        "seed0:e24",
+        "seed0:e32"
+      ],
+      "weights": [
+        0.32132517852268205,
+        0.31008052113329715,
+        0.3685943003440208
+      ],
+      "calibration_nll": 4.630902601737872,
+      "validation_nll": 4.597197391646004
+    },
+    {
+      "method": "greedy",
+      "k": 4,
+      "subset_indices": [
+        4,
+        7,
+        12,
+        15
+      ],
+      "snapshot_ids": [
+        "seed0:e21",
+        "seed0:e24",
+        "seed0:e29",
+        "seed0:e32"
+      ],
+      "weights": [
+        0.25994373908396884,
+        0.2328492514728155,
+        0.23637599318530492,
+        0.2708310162579108
+      ],
+      "calibration_nll": 4.618971808281962,
+      "validation_nll": 4.58503249458544
+    },
+    {
+      "method": "iterative_prune",
+      "k": 2,
+      "subset_indices": [
+        4,
+        15
+      ],
+      "snapshot_ids": [
+        "seed0:e21",
+        "seed0:e32"
+      ],
+      "weights": [
+        0.5191909606242016,
+        0.4808090393757984
+      ],
+      "calibration_nll": 4.6497568983609385,
+      "validation_nll": 4.616099363376103
+    },
+    {
+      "method": "iterative_prune",
+      "k": 3,
+      "subset_indices": [
+        4,
+        12,
+        15
+      ],
+      "snapshot_ids": [
+        "seed0:e21",
+        "seed0:e29",
+        "seed0:e32"
+      ],
+      "weights": [
+        0.3779159285579402,
+        0.30140837585437436,
+        0.32067569558768544
+      ],
+      "calibration_nll": 4.628997952566097,
+      "validation_nll": 4.595084714060797
+    },
+    {
+      "method": "iterative_prune",
+      "k": 4,
+      "subset_indices": [
+        4,
+        7,
+        12,
+        15
+      ],
+      "snapshot_ids": [
+        "seed0:e21",
+        "seed0:e24",
+        "seed0:e29",
+        "seed0:e32"
+      ],
+      "weights": [
+        0.25994373908396884,
+        0.2328492514728155,
+        0.23637599318530492,
+        0.2708310162579108
+      ],
+      "calibration_nll": 4.618971808281962,
+      "validation_nll": 4.58503249458544
+    }
+  ],
+  "selection_trace": [
+    {
+      "method": "greedy",
+      "size": 1,
+      "subset": [
+        7
+      ],
+      "calibration_nll": 4.723951299773034,
+      "runner_up_calibration_nll": 4.724514648588411
+    },
+    {
+      "method": "greedy",
+      "size": 2,
+      "subset": [
+        7,
+        15
+      ],
+      "calibration_nll": 4.653066960324304,
+      "runner_up_calibration_nll": 4.655285724644041
+    },
+    {
+      "method": "greedy",
+      "size": 3,
+      "subset": [
+        4,
+        7,
+        15
+      ],
+      "calibration_nll": 4.630902601737872,
+      "runner_up_calibration_nll": 4.631052964751342
+    },
+    {
+      "method": "greedy",
+      "size": 4,
+      "subset": [
+        4,
+        7,
+        12,
+        15
+      ],
+      "calibration_nll": 4.618971808281962,
+      "runner_up_calibration_nll": 4.619608573842998
+    },
+    {
+      "method": "iterative_prune",
+      "size": 16,
+      "removed": 0,
+      "removed_weight": 0.018975209480533897
+    },
+    {
+      "method": "iterative_prune",
+      "size": 15,
+      "removed": 1,
+      "removed_weight": 0.040845283673017645
+    },
+    {
+      "method": "iterative_prune",
+      "size": 14,
+      "removed": 5,
+      "removed_weight": 0.04550599542402677
+    },
+    {
+      "method": "iterative_prune",
+      "size": 13,
+      "removed": 8,
+      "removed_weight": 0.05498273699109106
+    },
+    {
+      "method": "iterative_prune",
+      "size": 12,
+      "removed": 9,
+      "removed_weight": 0.06657476774971326
+    },
+    {
+      "method": "iterative_prune",
+      "size": 11,
+      "removed": 2,
+      "removed_weight": 0.07615657229210786
+    },
+    {
+      "method": "iterative_prune",
+      "size": 10,
+      "removed": 11,
+      "removed_weight": 0.08272707305958674
+    },
+    {
+      "method": "iterative_prune",
+      "size": 9,
+      "removed": 6,
+      "removed_weight": 0.09588063585114245
+    },
+    {
+      "method": "iterative_prune",
+      "size": 8,
+      "removed": 13,
+      "removed_weight": 0.10180331839079237
+    },
+    {
+      "method": "iterative_prune",
+      "size": 7,
+      "removed": 10,
+      "removed_weight": 0.13395188205132613
+    },
+    {
+      "method": "iterative_prune",
+      "size": 6,
+      "removed": 3,
+      "removed_weight": 0.15265393461077742
+    },
+    {
+      "method": "iterative_prune",
+      "size": 5,
+      "removed": 14,
+      "removed_weight": 0.17138505106922308
+    },
+    {
+      "method": "iterative_prune",
+      "size": 4,
+      "removed": 7,
+      "removed_weight": 0.2328492514728155
+    },
+    {
+      "method": "iterative_prune",
+      "size": 3,
+      "removed": 12,
+      "removed_weight": 0.30140837585437436
+    }
+  ],
+  "elapsed_seconds": 16.010368596296757,
+  "distinct_fits": 75
+}
+[session] Run 1 succeeded; releasing the allocation.

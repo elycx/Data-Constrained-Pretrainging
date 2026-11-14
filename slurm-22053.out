@@ -1,0 +1,362 @@
+[session] Run 1: starting the command as a Slurm step.
+{
+  "single32": {
+    "config": {
+      "case": "single32",
+      "shared_epochs": 0,
+      "epochs": 32,
+      "tail_epochs": 32,
+      "members": 1,
+      "shared_seed": 0,
+      "branch_seeds": [
+        0
+      ],
+      "eLR": 0.529,
+      "WD": 0.808,
+      "optimizer_updates": 640,
+      "processed_training_tokens": 314572800,
+      "snapshots_per_member": 16,
+      "shared_snapshots": 0,
+      "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+      "device_batch_size": 10,
+      "schedule": "complete member recipe from step 1; no restart at fork",
+      "calibration": "full second-half snapshot history, shared snapshots included in each member"
+    },
+    "final_single_nll": [
+      4.709733492525395
+    ],
+    "final_single_mean_nll": 4.709733492525395,
+    "final_equal_ensemble_nll": 4.709733492525395,
+    "final_equal_ensemble_ppl": 111.02256761847126,
+    "ensemble_gain_nats": 0.0,
+    "calibration_selected_snapshot_scores": [
+      {
+        "U": "10",
+        "d": "6",
+        "R": "32",
+        "M": "1",
+        "eLR": "0.529",
+        "WD": "0.808",
+        "val_loss": "4.565218",
+        "calib_loss": "4.599299",
+        "strategy": "last16-fitted"
+      }
+    ],
+    "integrity": "all snapshot sizes, steps and finite values verified; inherited shared NLL arrays exactly match prefix"
+  },
+  "k16": {
+    "config": {
+      "case": "k16",
+      "shared_epochs": 16,
+      "epochs": 24,
+      "tail_epochs": 8,
+      "members": 2,
+      "shared_seed": 0,
+      "branch_seeds": [
+        0,
+        1
+      ],
+      "eLR": 0.511,
+      "WD": 0.6683,
+      "optimizer_updates": 640,
+      "processed_training_tokens": 314572800,
+      "snapshots_per_member": 12,
+      "shared_snapshots": 4,
+      "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+      "device_batch_size": 10,
+      "schedule": "complete member recipe from step 1; no restart at fork",
+      "calibration": "full second-half snapshot history, shared snapshots included in each member"
+    },
+    "final_single_nll": [
+      4.7332777126960455,
+      4.732539301997967
+    ],
+    "final_single_mean_nll": 4.732908507347006,
+    "final_equal_ensemble_nll": 4.656198551534195,
+    "final_equal_ensemble_ppl": 105.2352743420105,
+    "ensemble_gain_nats": 0.07670995581281126,
+    "calibration_selected_snapshot_scores": [
+      {
+        "U": "10",
+        "d": "6",
+        "R": "24",
+        "M": "1",
+        "eLR": "0.511",
+        "WD": "0.6683",
+        "val_loss": "4.632799",
+        "calib_loss": "4.666362",
+        "strategy": "last12-age-decay4"
+      },
+      {
+        "U": "10",
+        "d": "6",
+        "R": "24",
+        "M": "2",
+        "eLR": "0.511",
+        "WD": "0.6683",
+        "val_loss": "4.613088",
+        "calib_loss": "4.647151",
+        "strategy": "last7-age-decay4"
+      }
+    ],
+    "integrity": "all snapshot sizes, steps and finite values verified; inherited shared NLL arrays exactly match prefix"
+  },
+  "k20": {
+    "config": {
+      "case": "k20",
+      "shared_epochs": 20,
+      "epochs": 26,
+      "tail_epochs": 6,
+      "members": 2,
+      "shared_seed": 0,
+      "branch_seeds": [
+        0,
+        1
+      ],
+      "eLR": 0.516,
+      "WD": 0.7045,
+      "optimizer_updates": 640,
+      "processed_training_tokens": 314572800,
+      "snapshots_per_member": 13,
+      "shared_snapshots": 7,
+      "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+      "device_batch_size": 10,
+      "schedule": "complete member recipe from step 1; no restart at fork",
+      "calibration": "full second-half snapshot history, shared snapshots included in each member"
+    },
+    "final_single_nll": [
+      4.715055568473942,
+      4.718132292064703
+    ],
+    "final_single_mean_nll": 4.7165939302693225,
+    "final_equal_ensemble_nll": 4.639316156556183,
+    "final_equal_ensemble_ppl": 103.47356366535948,
+    "ensemble_gain_nats": 0.07727777371313937,
+    "calibration_selected_snapshot_scores": [
+      {
+        "U": "10",
+        "d": "6",
+        "R": "26",
+        "M": "1",
+        "eLR": "0.516",
+        "WD": "0.7045",
+        "val_loss": "4.597485",
+        "calib_loss": "4.632249",
+        "strategy": "last13-fitted"
+      },
+      {
+        "U": "10",
+        "d": "6",
+        "R": "26",
+        "M": "2",
+        "eLR": "0.516",
+        "WD": "0.7045",
+        "val_loss": "4.584768",
+        "calib_loss": "4.619908",
+        "strategy": "last13-age-decay4"
+      }
+    ],
+    "integrity": "all snapshot sizes, steps and finite values verified; inherited shared NLL arrays exactly match prefix"
+  },
+  "k24": {
+    "config": {
+      "case": "k24",
+      "shared_epochs": 24,
+      "epochs": 28,
+      "tail_epochs": 4,
+      "members": 2,
+      "shared_seed": 0,
+      "branch_seeds": [
+        0,
+        1
+      ],
+      "eLR": 0.5206,
+      "WD": 0.7399,
+      "optimizer_updates": 640,
+      "processed_training_tokens": 314572800,
+      "snapshots_per_member": 14,
+      "shared_snapshots": 10,
+      "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+      "device_batch_size": 10,
+      "schedule": "complete member recipe from step 1; no restart at fork",
+      "calibration": "full second-half snapshot history, shared snapshots included in each member"
+    },
+    "final_single_nll": [
+      4.725116426250502,
+      4.722883444711328
+    ],
+    "final_single_mean_nll": 4.723999935480915,
+    "final_equal_ensemble_nll": 4.652326745208473,
+    "final_equal_ensemble_ppl": 104.82861150900814,
+    "ensemble_gain_nats": 0.0716731902724419,
+    "calibration_selected_snapshot_scores": [
+      {
+        "U": "10",
+        "d": "6",
+        "R": "28",
+        "M": "1",
+        "eLR": "0.5206",
+        "WD": "0.7399",
+        "val_loss": "4.596787",
+        "calib_loss": "4.630638",
+        "strategy": "last14-age-decay8"
+      },
+      {
+        "U": "10",
+        "d": "6",
+        "R": "28",
+        "M": "2",
+        "eLR": "0.5206",
+        "WD": "0.7399",
+        "val_loss": "4.590057",
+        "calib_loss": "4.623989",
+        "strategy": "last14-fitted"
+      }
+    ],
+    "integrity": "all snapshot sizes, steps and finite values verified; inherited shared NLL arrays exactly match prefix"
+  },
+  "k28": {
+    "config": {
+      "case": "k28",
+      "shared_epochs": 28,
+      "epochs": 30,
+      "tail_epochs": 2,
+      "members": 2,
+      "shared_seed": 0,
+      "branch_seeds": [
+        0,
+        1
+      ],
+      "eLR": 0.5249,
+      "WD": 0.7743,
+      "optimizer_updates": 640,
+      "processed_training_tokens": 314572800,
+      "snapshots_per_member": 15,
+      "shared_snapshots": 13,
+      "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+      "device_batch_size": 10,
+      "schedule": "complete member recipe from step 1; no restart at fork",
+      "calibration": "full second-half snapshot history, shared snapshots included in each member"
+    },
+    "final_single_nll": [
+      4.718036362587138,
+      4.71561259160998
+    ],
+    "final_single_mean_nll": 4.716824477098559,
+    "final_equal_ensemble_nll": 4.65246105447358,
+    "final_equal_ensemble_ppl": 104.84269190832497,
+    "ensemble_gain_nats": 0.06436342262497874,
+    "calibration_selected_snapshot_scores": [
+      {
+        "U": "10",
+        "d": "6",
+        "R": "30",
+        "M": "1",
+        "eLR": "0.5249",
+        "WD": "0.7743",
+        "val_loss": "4.578359",
+        "calib_loss": "4.613428",
+        "strategy": "last15-fitted"
+      },
+      {
+        "U": "10",
+        "d": "6",
+        "R": "30",
+        "M": "2",
+        "eLR": "0.5249",
+        "WD": "0.7743",
+        "val_loss": "4.574869",
+        "calib_loss": "4.610010",
+        "strategy": "last15-fitted"
+      }
+    ],
+    "integrity": "all snapshot sizes, steps and finite values verified; inherited shared NLL arrays exactly match prefix"
+  }
+}
+[
+  {
+    "case": "2x16",
+    "shared_epochs": 0,
+    "member_epochs": 16,
+    "members": 2,
+    "final_single_mean_nll": 4.860897301378996,
+    "final_equal_ensemble_nll": 4.755543430895664,
+    "calibrated_snapshot_nll": 4.738853,
+    "ensemble_gain_nats": 0.10535387048333167,
+    "final_ppl": 116.22679723814822,
+    "model_epochs": 32
+  },
+  {
+    "case": "k8",
+    "shared_epochs": 8,
+    "member_epochs": 20,
+    "members": 2,
+    "final_single_mean_nll": 4.763476161222043,
+    "final_equal_ensemble_nll": 4.681803768767983,
+    "calibrated_snapshot_nll": 4.649838,
+    "ensemble_gain_nats": 0.08167239245405966,
+    "final_ppl": 107.9646402872591,
+    "model_epochs": 32
+  },
+  {
+    "case": "single32",
+    "shared_epochs": 0,
+    "member_epochs": 32,
+    "members": 1,
+    "final_single_mean_nll": 4.709733492525395,
+    "final_equal_ensemble_nll": 4.709733492525395,
+    "calibrated_snapshot_nll": 4.565218,
+    "ensemble_gain_nats": 0.0,
+    "final_ppl": 111.02256761847126,
+    "model_epochs": 32
+  },
+  {
+    "case": "k16",
+    "shared_epochs": 16,
+    "member_epochs": 24,
+    "members": 2,
+    "final_single_mean_nll": 4.732908507347006,
+    "final_equal_ensemble_nll": 4.656198551534195,
+    "calibrated_snapshot_nll": 4.613088,
+    "ensemble_gain_nats": 0.07670995581281126,
+    "final_ppl": 105.2352743420105,
+    "model_epochs": 32
+  },
+  {
+    "case": "k20",
+    "shared_epochs": 20,
+    "member_epochs": 26,
+    "members": 2,
+    "final_single_mean_nll": 4.7165939302693225,
+    "final_equal_ensemble_nll": 4.639316156556183,
+    "calibrated_snapshot_nll": 4.584768,
+    "ensemble_gain_nats": 0.07727777371313937,
+    "final_ppl": 103.47356366535948,
+    "model_epochs": 32
+  },
+  {
+    "case": "k24",
+    "shared_epochs": 24,
+    "member_epochs": 28,
+    "members": 2,
+    "final_single_mean_nll": 4.723999935480915,
+    "final_equal_ensemble_nll": 4.652326745208473,
+    "calibrated_snapshot_nll": 4.590057,
+    "ensemble_gain_nats": 0.0716731902724419,
+    "final_ppl": 104.82861150900814,
+    "model_epochs": 32
+  },
+  {
+    "case": "k28",
+    "shared_epochs": 28,
+    "member_epochs": 30,
+    "members": 2,
+    "final_single_mean_nll": 4.716824477098559,
+    "final_equal_ensemble_nll": 4.65246105447358,
+    "calibrated_snapshot_nll": 4.574869,
+    "ensemble_gain_nats": 0.06436342262497874,
+    "final_ppl": 104.84269190832497,
+    "model_epochs": 32
+  }
+]
+[session] Run 1 succeeded; releasing the allocation.

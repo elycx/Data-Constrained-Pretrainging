@@ -1,0 +1,655 @@
+[session] Run 1: starting the command as a Slurm step.
+Wed Nov 11 20:29:43 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          Off |   00000000:87:00.0 Off |                    0 |
+| N/A   28C    P0             71W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+{"torch": "2.14.0+cu130", "gpu": "NVIDIA H100 80GB HBM3"}
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/trainer.py -U 20 -d 11 -R 52 -elr 0.387 -wd 0.9873 -s 0 --device-batch-size 40 --data-dir /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/data --runs-dir /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/prefix/runs --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/prefix/runs.csv
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=19,660,800 d=11 N=100.8M R=52 eLR=0.387 wd=0.9873 lr_mult=0.3920
+steps: 2080 total, 40/epoch, warmup 200, 26 snapshots | batch 40 x 6 accum
+
+=== U20M_d11_R52_elr0.387_wd0.9873_s0 ===
+step 40/2080 | epoch 1.00 | train loss 8.4746 | 1.6 min
+step 80/2080 | epoch 2.00 | train loss 6.9080 | 2.4 min
+step 120/2080 | epoch 3.00 | train loss 6.2223 | 3.3 min
+step 160/2080 | epoch 4.00 | train loss 5.7020 | 4.2 min
+step 200/2080 | epoch 5.00 | train loss 5.3735 | 5.1 min
+step 240/2080 | epoch 6.00 | train loss 5.1134 | 6.0 min
+step 280/2080 | epoch 7.00 | train loss 4.9283 | 6.8 min
+step 320/2080 | epoch 8.00 | train loss 4.6914 | 7.7 min
+step 360/2080 | epoch 9.00 | train loss 4.6122 | 8.6 min
+step 400/2080 | epoch 10.00 | train loss 4.5020 | 9.5 min
+step 440/2080 | epoch 11.00 | train loss 4.3787 | 10.4 min
+step 480/2080 | epoch 12.00 | train loss 4.3357 | 11.3 min
+step 520/2080 | epoch 13.00 | train loss 4.3198 | 12.1 min
+step 560/2080 | epoch 14.00 | train loss 4.2739 | 13.0 min
+step 600/2080 | epoch 15.00 | train loss 4.2045 | 13.9 min
+step 640/2080 | epoch 16.00 | train loss 4.1741 | 14.8 min
+step 680/2080 | epoch 17.00 | train loss 4.1379 | 15.7 min
+step 720/2080 | epoch 18.00 | train loss 4.1115 | 16.5 min
+step 760/2080 | epoch 19.00 | train loss 4.0964 | 17.4 min
+step 800/2080 | epoch 20.00 | train loss 4.0548 | 18.3 min
+step 840/2080 | epoch 21.00 | train loss 4.0588 | 19.2 min
+step 880/2080 | epoch 22.00 | train loss 4.0618 | 20.1 min
+step 920/2080 | epoch 23.00 | train loss 4.0475 | 21.0 min
+step 960/2080 | epoch 24.00 | train loss 4.0307 | 21.8 min
+step 1000/2080 | epoch 25.00 | train loss 4.0374 | 22.7 min
+step 1040/2080 | epoch 26.00 | train loss 3.9821 | 23.6 min
+step 1080/2080 | epoch 27.00 | train loss 3.6322 | 24.5 min
+snapshot 1/26 | val 4.1266 | calib 4.1664
+step 1120/2080 | epoch 28.00 | train loss 3.5607 | 25.7 min
+snapshot 2/26 | val 4.1294 | calib 4.1705
+step 1160/2080 | epoch 29.00 | train loss 3.5544 | 26.8 min
+snapshot 3/26 | val 4.1298 | calib 4.1700
+step 1200/2080 | epoch 30.00 | train loss 3.4614 | 27.8 min
+snapshot 4/26 | val 4.1321 | calib 4.1737
+step 1240/2080 | epoch 31.00 | train loss 3.4873 | 28.9 min
+snapshot 5/26 | val 4.1378 | calib 4.1801
+step 1280/2080 | epoch 32.00 | train loss 3.4747 | 29.9 min
+snapshot 6/26 | val 4.1426 | calib 4.1834
+step 1320/2080 | epoch 33.00 | train loss 3.4206 | 31.0 min
+snapshot 7/26 | val 4.1455 | calib 4.1871
+step 1360/2080 | epoch 34.00 | train loss 3.4439 | 32.1 min
+snapshot 8/26 | val 4.1508 | calib 4.1916
+step 1400/2080 | epoch 35.00 | train loss 3.4318 | 33.1 min
+snapshot 9/26 | val 4.1531 | calib 4.1949
+step 1440/2080 | epoch 36.00 | train loss 3.4516 | 34.2 min
+snapshot 10/26 | val 4.1525 | calib 4.1942
+step 1480/2080 | epoch 37.00 | train loss 3.3972 | 35.2 min
+snapshot 11/26 | val 4.1563 | calib 4.1986
+step 1520/2080 | epoch 38.00 | train loss 3.3975 | 36.3 min
+snapshot 12/26 | val 4.1578 | calib 4.2001
+step 1560/2080 | epoch 39.00 | train loss 3.4113 | 37.3 min
+snapshot 13/26 | val 4.1600 | calib 4.2017
+step 1600/2080 | epoch 40.00 | train loss 3.3924 | 38.4 min
+snapshot 14/26 | val 4.1609 | calib 4.2036
+Saved shared epoch-40 model and optimizer: /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/shared.pt
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/trainer.py -U 20 -d 11 -R 52 -elr 0.387 -wd 0.9873 -s 0 --device-batch-size 40 --data-dir /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/data --runs-dir /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/branch/runs --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/branch/runs.csv
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=19,660,800 d=11 N=100.8M R=52 eLR=0.387 wd=0.9873 lr_mult=0.3920
+steps: 2080 total, 40/epoch, warmup 200, 26 snapshots | batch 40 x 6 accum
+
+=== U20M_d11_R52_elr0.387_wd0.9873_s0 ===
+Loaded common checkpoint at step 1600; branch seed 0
+step 1640/2080 | epoch 41.00 | train loss 3.3508 | 1.0 min
+snapshot 15/26 | val 4.1633 | calib 4.2049
+step 1680/2080 | epoch 42.00 | train loss 3.3867 | 2.0 min
+snapshot 16/26 | val 4.1649 | calib 4.2072
+step 1720/2080 | epoch 43.00 | train loss 3.3481 | 3.1 min
+snapshot 17/26 | val 4.1666 | calib 4.2099
+step 1760/2080 | epoch 44.00 | train loss 3.3549 | 4.1 min
+snapshot 18/26 | val 4.1673 | calib 4.2102
+step 1800/2080 | epoch 45.00 | train loss 3.3492 | 5.2 min
+snapshot 19/26 | val 4.1685 | calib 4.2110
+step 1840/2080 | epoch 46.00 | train loss 3.3078 | 6.3 min
+snapshot 20/26 | val 4.1725 | calib 4.2151
+step 1880/2080 | epoch 47.00 | train loss 3.3443 | 7.3 min
+snapshot 21/26 | val 4.1735 | calib 4.2168
+step 1920/2080 | epoch 48.00 | train loss 3.3067 | 8.4 min
+snapshot 22/26 | val 4.1764 | calib 4.2187
+step 1960/2080 | epoch 49.00 | train loss 3.3372 | 9.4 min
+snapshot 23/26 | val 4.1788 | calib 4.2209
+step 2000/2080 | epoch 50.00 | train loss 3.3207 | 10.5 min
+snapshot 24/26 | val 4.1805 | calib 4.2230
+step 2040/2080 | epoch 51.00 | train loss 3.3163 | 11.5 min
+snapshot 25/26 | val 4.1816 | calib 4.2237
+step 2080/2080 | epoch 52.00 | train loss 3.3307 | 12.6 min
+snapshot 26/26 | val 4.1824 | calib 4.2257
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/trainer.py -U 20 -d 11 -R 52 -elr 0.387 -wd 0.9873 -s 1 --device-batch-size 40 --data-dir /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/data --runs-dir /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/branch/runs --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/branch/runs.csv
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=19,660,800 d=11 N=100.8M R=52 eLR=0.387 wd=0.9873 lr_mult=0.3920
+steps: 2080 total, 40/epoch, warmup 200, 26 snapshots | batch 40 x 6 accum
+
+=== U20M_d11_R52_elr0.387_wd0.9873_s1 ===
+Loaded common checkpoint at step 1600; branch seed 1
+step 1640/2080 | epoch 41.00 | train loss 3.3965 | 0.9 min
+snapshot 15/26 | val 4.1630 | calib 4.2059
+step 1680/2080 | epoch 42.00 | train loss 3.3748 | 2.0 min
+snapshot 16/26 | val 4.1651 | calib 4.2079
+step 1720/2080 | epoch 43.00 | train loss 3.3700 | 3.1 min
+snapshot 17/26 | val 4.1667 | calib 4.2092
+step 1760/2080 | epoch 44.00 | train loss 3.3528 | 4.1 min
+snapshot 18/26 | val 4.1693 | calib 4.2111
+step 1800/2080 | epoch 45.00 | train loss 3.3386 | 5.2 min
+snapshot 19/26 | val 4.1711 | calib 4.2128
+step 1840/2080 | epoch 46.00 | train loss 3.3611 | 6.3 min
+snapshot 20/26 | val 4.1721 | calib 4.2143
+step 1880/2080 | epoch 47.00 | train loss 3.3260 | 7.3 min
+snapshot 21/26 | val 4.1744 | calib 4.2170
+step 1920/2080 | epoch 48.00 | train loss 3.3137 | 8.4 min
+snapshot 22/26 | val 4.1777 | calib 4.2212
+step 1960/2080 | epoch 49.00 | train loss 3.3300 | 9.4 min
+snapshot 23/26 | val 4.1779 | calib 4.2213
+step 2000/2080 | epoch 50.00 | train loss 3.3307 | 10.5 min
+snapshot 24/26 | val 4.1798 | calib 4.2233
+step 2040/2080 | epoch 51.00 | train loss 3.3396 | 11.5 min
+snapshot 25/26 | val 4.1803 | calib 4.2237
+step 2080/2080 | epoch 52.00 | train loss 3.3173 | 12.6 min
+snapshot 26/26 | val 4.1830 | calib 4.2251
+Fit 3 subsets of size 2: 1.81s
+Fit 1 subsets of size 2: 0.14s
+Fit 1 subsets of size 2: 0.14s
+Fit 1 subsets of size 2: 0.14s
+Fit 1 subsets of size 2: 0.14s
+Self-tests passed: known optimum, independent batched fits, mixture NLL, token shifts.
+Fit 1 subsets of size 38: 0.18s
+Fit 38 subsets of size 1: 0.00s
+Fit 37 subsets of size 2: 1.54s
+Fit 36 subsets of size 3: 1.54s
+Fit 35 subsets of size 4: 1.51s
+Fit 1 subsets of size 4: 0.15s
+{
+  "case": "k40",
+  "config": {
+    "budget": 64,
+    "prefix": 40,
+    "U": 20000000,
+    "N": 100835328,
+    "runs_csv": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k40/branch/runs.csv"
+  },
+  "training_config": {
+    "case": "k40",
+    "shared_epochs": 40,
+    "epochs": 52,
+    "tail_epochs": 12,
+    "members": 2,
+    "shared_seed": 0,
+    "branch_seeds": [
+      0,
+      1
+    ],
+    "eLR": 0.387,
+    "WD": 0.9873,
+    "optimizer_updates": 2560,
+    "processed_training_tokens": 1258291200,
+    "U": 20000000,
+    "N": 100835328,
+    "depth": 11,
+    "width": 704,
+    "steps_per_epoch": 40,
+    "snapshots_per_member": 26,
+    "shared_snapshots": 14,
+    "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+    "device_batch_size": 40,
+    "final_equal_definition": "final snapshot of each branch",
+    "schedule": "complete member recipe from step 1; no restart at fork",
+    "calibration": "full second-half snapshot history, shared snapshots included in each member"
+  },
+  "candidate_count": 38,
+  "fit_config": {
+    "steps": 300,
+    "lr": 0.5,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "init_std": 0.0001,
+    "seed": 0,
+    "dtype": "float64",
+    "full_calibration": true
+  },
+  "source_sha256": "0ffffa833773a27b94de5e316828ea81d60652ed499e2d4f3115b5e8803b1ef8",
+  "fitter_source_sha256": "da5795ce05275b4cdce4a2e2c123073f860958a05ecfc2d4fd0f19b74b0c3dbc",
+  "selections": [
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "k": 2,
+      "subset_indices": [
+        0,
+        37
+      ],
+      "snapshot_ids": [
+        "shared:e27",
+        "seed1:e52"
+      ],
+      "weights": [
+        0.5821169708942181,
+        0.41788302910578196
+      ],
+      "calibration_nll": 4.101475666714579,
+      "validation_nll": 4.060326209892281,
+      "shortlist_size": 9
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "k": 3,
+      "subset_indices": [
+        0,
+        25,
+        37
+      ],
+      "snapshot_ids": [
+        "shared:e27",
+        "seed0:e52",
+        "seed1:e52"
+      ],
+      "weights": [
+        0.4323374165209115,
+        0.28226778052916296,
+        0.2853948029499256
+      ],
+      "calibration_nll": 4.076884882876568,
+      "validation_nll": 4.035278689969826,
+      "shortlist_size": 4
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "k": 4,
+      "subset_indices": [
+        0,
+        1,
+        25,
+        37
+      ],
+      "snapshot_ids": [
+        "shared:e27",
+        "shared:e28",
+        "seed0:e52",
+        "seed1:e52"
+      ],
+      "weights": [
+        0.2688354326959038,
+        0.2393390798425634,
+        0.2440803455915191,
+        0.24774514187001376
+      ],
+      "calibration_nll": 4.067518545383713,
+      "validation_nll": 4.025781274406375,
+      "shortlist_size": 4
+    },
+    {
+      "method": "full_topk",
+      "k": 2,
+      "subset_indices": [
+        0,
+        37
+      ],
+      "snapshot_ids": [
+        "shared:e27",
+        "seed1:e52"
+      ],
+      "weights": [
+        0.5821169708942181,
+        0.41788302910578196
+      ],
+      "calibration_nll": 4.101475666714579,
+      "validation_nll": 4.060326209892281,
+      "shortlist_size": null
+    },
+    {
+      "method": "full_topk",
+      "k": 3,
+      "subset_indices": [
+        0,
+        25,
+        37
+      ],
+      "snapshot_ids": [
+        "shared:e27",
+        "seed0:e52",
+        "seed1:e52"
+      ],
+      "weights": [
+        0.4323374165209115,
+        0.28226778052916296,
+        0.2853948029499256
+      ],
+      "calibration_nll": 4.076884882876568,
+      "validation_nll": 4.035278689969826,
+      "shortlist_size": null
+    },
+    {
+      "method": "full_topk",
+      "k": 4,
+      "subset_indices": [
+        0,
+        1,
+        25,
+        37
+      ],
+      "snapshot_ids": [
+        "shared:e27",
+        "shared:e28",
+        "seed0:e52",
+        "seed1:e52"
+      ],
+      "weights": [
+        0.2688354326959038,
+        0.2393390798425634,
+        0.2440803455915191,
+        0.24774514187001376
+      ],
+      "calibration_nll": 4.067518545383713,
+      "validation_nll": 4.025781274406375,
+      "shortlist_size": null
+    },
+    {
+      "method": "greedy",
+      "k": 2,
+      "subset_indices": [
+        0,
+        37
+      ],
+      "snapshot_ids": [
+        "shared:e27",
+        "seed1:e52"
+      ],
+      "weights": [
+        0.5821169708942181,
+        0.41788302910578196
+      ],
+      "calibration_nll": 4.101475666714579,
+      "validation_nll": 4.060326209892281,
+      "shortlist_size": null
+    },
+    {
+      "method": "greedy",
+      "k": 3,
+      "subset_indices": [
+        0,
+        24,
+        37
+      ],
+      "snapshot_ids": [
+        "shared:e27",
+        "seed0:e51",
+        "seed1:e52"
+      ],
+      "weights": [
+        0.431257182693561,
+        0.2842465758599074,
+        0.2844962414465316
+      ],
+      "calibration_nll": 4.076825785685527,
+      "validation_nll": 4.035361261501065,
+      "shortlist_size": null
+    },
+    {
+      "method": "greedy",
+      "k": 4,
+      "subset_indices": [
+        0,
+        6,
+        24,
+        37
+      ],
+      "snapshot_ids": [
+        "shared:e27",
+        "shared:e33",
+        "seed0:e51",
+        "seed1:e52"
+      ],
+      "weights": [
+        0.30907745916079615,
+        0.23363566868637678,
+        0.22820776785882854,
+        0.22907910429399847
+      ],
+      "calibration_nll": 4.064714072346295,
+      "validation_nll": 4.02294686313567,
+      "shortlist_size": null
+    }
+  ],
+  "selection_trace": [
+    {
+      "method": "greedy",
+      "size": 1,
+      "chosen": [
+        0
+      ],
+      "calibration_nll": 4.166376655863132
+    },
+    {
+      "method": "greedy",
+      "size": 2,
+      "chosen": [
+        0,
+        37
+      ],
+      "calibration_nll": 4.101475666714579
+    },
+    {
+      "method": "greedy",
+      "size": 3,
+      "chosen": [
+        0,
+        24,
+        37
+      ],
+      "calibration_nll": 4.076825785685527
+    },
+    {
+      "method": "greedy",
+      "size": 4,
+      "chosen": [
+        0,
+        6,
+        24,
+        37
+      ],
+      "calibration_nll": 4.064714072346295
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 2,
+      "size": 1,
+      "pool": [
+        0,
+        1,
+        2,
+        3,
+        23,
+        24,
+        25,
+        36,
+        37
+      ],
+      "chosen": [
+        0
+      ],
+      "calibration_nll": 4.166376655863132
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 2,
+      "size": 2,
+      "pool": [
+        0,
+        1,
+        2,
+        3,
+        23,
+        24,
+        25,
+        36,
+        37
+      ],
+      "chosen": [
+        0,
+        37
+      ],
+      "calibration_nll": 4.101475666714579
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 3,
+      "size": 1,
+      "pool": [
+        0,
+        1,
+        25,
+        37
+      ],
+      "chosen": [
+        0
+      ],
+      "calibration_nll": 4.166376655863132
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 3,
+      "size": 2,
+      "pool": [
+        0,
+        1,
+        25,
+        37
+      ],
+      "chosen": [
+        0,
+        37
+      ],
+      "calibration_nll": 4.101475666714579
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 3,
+      "size": 3,
+      "pool": [
+        0,
+        1,
+        25,
+        37
+      ],
+      "chosen": [
+        0,
+        25,
+        37
+      ],
+      "calibration_nll": 4.076884882876568
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 4,
+      "size": 1,
+      "pool": [
+        0,
+        1,
+        25,
+        37
+      ],
+      "chosen": [
+        0
+      ],
+      "calibration_nll": 4.166376655863132
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 4,
+      "size": 2,
+      "pool": [
+        0,
+        1,
+        25,
+        37
+      ],
+      "chosen": [
+        0,
+        37
+      ],
+      "calibration_nll": 4.101475666714579
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 4,
+      "size": 3,
+      "pool": [
+        0,
+        1,
+        25,
+        37
+      ],
+      "chosen": [
+        0,
+        25,
+        37
+      ],
+      "calibration_nll": 4.076884882876568
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 4,
+      "size": 4,
+      "pool": [
+        0,
+        1,
+        25,
+        37
+      ],
+      "chosen": [
+        0,
+        1,
+        25,
+        37
+      ],
+      "calibration_nll": 4.067518545383713
+    }
+  ],
+  "full_fit": {
+    "weights": [
+      0.07848454197893956,
+      0.042856891968174764,
+      0.04105414385090511,
+      0.03655114515157804,
+      0.029426218419101032,
+      0.02914131258306924,
+      0.02858532582314933,
+      0.02515248584421227,
+      0.01806891764115234,
+      0.019314502363242208,
+      0.014856362167539744,
+      0.016757984932126324,
+      0.014541398600927598,
+      0.009766259514173955,
+      0.01041058429786458,
+      0.015448507447855602,
+      0.01519873032340525,
+      0.01585015204815464,
+      0.02089182622716917,
+      0.020742347476126285,
+      0.02463657312399694,
+      0.029304364944894787,
+      0.028127365381175273,
+      0.03268272689037231,
+      0.03871920236971014,
+      0.046966513662716286,
+      0.010436383609800808,
+      0.012294576605693608,
+      0.01566234210397814,
+      0.018571886747170287,
+      0.01940010410165607,
+      0.02264580769499497,
+      0.026627512032007992,
+      0.0237814719280218,
+      0.028049122169809343,
+      0.030613449320931633,
+      0.03975468198836925,
+      0.048626276665833315
+    ],
+    "calibration_nll": 4.032643372963597,
+    "validation_nll": 3.9903195598186794
+  },
+  "elapsed_seconds": 17.89739857427776,
+  "distinct_fits": 148
+}
+[session] Run 1 succeeded; releasing the allocation.

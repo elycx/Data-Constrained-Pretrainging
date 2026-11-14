@@ -1,0 +1,452 @@
+[session] Run 1: starting the command as a Slurm step.
+Fit 3 subsets of size 2: 1.75s
+Fit 1 subsets of size 2: 0.15s
+Fit 1 subsets of size 2: 0.14s
+Fit 1 subsets of size 2: 0.14s
+Fit 1 subsets of size 2: 0.14s
+Self-tests passed: known optimum, independent batched fits, mixture NLL, token shifts.
+b32_p24: 18 distinct snapshots, 2097152 calibration tokens
+Fit 1 subsets of size 18: 0.29s
+Fit 18 subsets of size 1: 0.00s
+b32_p24 greedy size 1: (8,)
+Fit 17 subsets of size 2: 0.91s
+b32_p24 greedy size 2: (8, 17)
+Fit 16 subsets of size 3: 0.90s
+b32_p24 greedy size 3: (8, 13, 17)
+Fit 15 subsets of size 4: 0.87s
+b32_p24 greedy size 4: (3, 8, 13, 17)
+Fit 1 subsets of size 2: 0.15s
+Fit 1 subsets of size 3: 0.15s
+Fit 1 subsets of size 4: 0.15s
+Fit 1 subsets of size 17: 0.15s
+b32_p24 pruning: 17 remain
+Fit 1 subsets of size 16: 0.15s
+b32_p24 pruning: 16 remain
+Fit 1 subsets of size 15: 0.15s
+b32_p24 pruning: 15 remain
+Fit 1 subsets of size 14: 0.16s
+b32_p24 pruning: 14 remain
+Fit 1 subsets of size 13: 0.15s
+b32_p24 pruning: 13 remain
+Fit 1 subsets of size 12: 0.15s
+b32_p24 pruning: 12 remain
+Fit 1 subsets of size 11: 0.15s
+b32_p24 pruning: 11 remain
+Fit 1 subsets of size 10: 0.15s
+b32_p24 pruning: 10 remain
+Fit 1 subsets of size 9: 0.15s
+b32_p24 pruning: 9 remain
+Fit 1 subsets of size 8: 0.15s
+b32_p24 pruning: 8 remain
+Fit 1 subsets of size 7: 0.15s
+b32_p24 pruning: 7 remain
+Fit 1 subsets of size 6: 0.15s
+b32_p24 pruning: 6 remain
+Fit 1 subsets of size 5: 0.15s
+b32_p24 pruning: 5 remain
+b32_p24 pruning: 4 remain
+b32_p24 pruning: 3 remain
+b32_p24 pruning: 2 remain
+{
+  "case": "b32_p24",
+  "config": {
+    "budget": 32,
+    "prefix": 24,
+    "runs_csv": "/mnt/oss/user/xcyle/project/reproduction/outputs/budget32/k24/branch/runs.csv"
+  },
+  "fit_config": {
+    "steps": 300,
+    "lr": 0.5,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "init_std": 0.0001,
+    "seed": 0,
+    "dtype": "float64",
+    "full_calibration": true
+  },
+  "source_sha256": "da5795ce05275b4cdce4a2e2c123073f860958a05ecfc2d4fd0f19b74b0c3dbc",
+  "candidate_count": 18,
+  "full_fit": {
+    "subset_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "weights": [
+      0.025647984495700254,
+      0.01960506039927755,
+      0.03362106388932386,
+      0.04036664830873756,
+      0.041802266124179956,
+      0.04299585671305814,
+      0.05392188375477817,
+      0.04743745214770721,
+      0.061481389947129435,
+      0.044815990709836225,
+      0.03547889052388609,
+      0.05532210215036843,
+      0.0788526832422093,
+      0.12239295229805701,
+      0.04534662060873186,
+      0.045370649085411996,
+      0.07753752622489338,
+      0.12800297937671362
+    ],
+    "calibration_nll": 4.623270607064297,
+    "validation_nll": 4.589223025557936
+  },
+  "selections": [
+    {
+      "method": "full_topk",
+      "k": 2,
+      "subset_indices": [
+        13,
+        17
+      ],
+      "snapshot_ids": [
+        "seed0:e28",
+        "seed1:e28"
+      ],
+      "weights": [
+        0.49477070518337696,
+        0.505229294816623
+      ],
+      "calibration_nll": 4.686949345134437,
+      "validation_nll": 4.652324174308797
+    },
+    {
+      "method": "full_topk",
+      "k": 3,
+      "subset_indices": [
+        12,
+        13,
+        17
+      ],
+      "snapshot_ids": [
+        "seed0:e27",
+        "seed0:e28",
+        "seed1:e28"
+      ],
+      "weights": [
+        0.31411739452653004,
+        0.31375969083533034,
+        0.3721229146381395
+      ],
+      "calibration_nll": 4.667251478108549,
+      "validation_nll": 4.63246848587382
+    },
+    {
+      "method": "full_topk",
+      "k": 4,
+      "subset_indices": [
+        12,
+        13,
+        16,
+        17
+      ],
+      "snapshot_ids": [
+        "seed0:e27",
+        "seed0:e28",
+        "seed1:e27",
+        "seed1:e28"
+      ],
+      "weights": [
+        0.2401332209465952,
+        0.2553321454005991,
+        0.23988559798315479,
+        0.2646490356696509
+      ],
+      "calibration_nll": 4.656675097455929,
+      "validation_nll": 4.621785519651708
+    },
+    {
+      "method": "greedy",
+      "k": 2,
+      "subset_indices": [
+        8,
+        17
+      ],
+      "snapshot_ids": [
+        "shared:e23",
+        "seed1:e28"
+      ],
+      "weights": [
+        0.5188222721283652,
+        0.4811777278716347
+      ],
+      "calibration_nll": 4.6784578250087705,
+      "validation_nll": 4.643794288505198
+    },
+    {
+      "method": "greedy",
+      "k": 3,
+      "subset_indices": [
+        8,
+        13,
+        17
+      ],
+      "snapshot_ids": [
+        "shared:e23",
+        "seed0:e28",
+        "seed1:e28"
+      ],
+      "weights": [
+        0.36471268450040994,
+        0.31334263531035483,
+        0.32194468018923533
+      ],
+      "calibration_nll": 4.655611242554813,
+      "validation_nll": 4.620824892245695
+    },
+    {
+      "method": "greedy",
+      "k": 4,
+      "subset_indices": [
+        3,
+        8,
+        13,
+        17
+      ],
+      "snapshot_ids": [
+        "shared:e18",
+        "shared:e23",
+        "seed0:e28",
+        "seed1:e28"
+      ],
+      "weights": [
+        0.23337763558629251,
+        0.2407418164982222,
+        0.26004121218967174,
+        0.2658393357258136
+      ],
+      "calibration_nll": 4.641843831951255,
+      "validation_nll": 4.607618540831213
+    },
+    {
+      "method": "iterative_prune",
+      "k": 2,
+      "subset_indices": [
+        8,
+        17
+      ],
+      "snapshot_ids": [
+        "shared:e23",
+        "seed1:e28"
+      ],
+      "weights": [
+        0.5188222721283652,
+        0.4811777278716347
+      ],
+      "calibration_nll": 4.6784578250087705,
+      "validation_nll": 4.643794288505198
+    },
+    {
+      "method": "iterative_prune",
+      "k": 3,
+      "subset_indices": [
+        8,
+        13,
+        17
+      ],
+      "snapshot_ids": [
+        "shared:e23",
+        "seed0:e28",
+        "seed1:e28"
+      ],
+      "weights": [
+        0.36471268450040994,
+        0.31334263531035483,
+        0.32194468018923533
+      ],
+      "calibration_nll": 4.655611242554813,
+      "validation_nll": 4.620824892245695
+    },
+    {
+      "method": "iterative_prune",
+      "k": 4,
+      "subset_indices": [
+        3,
+        8,
+        13,
+        17
+      ],
+      "snapshot_ids": [
+        "shared:e18",
+        "shared:e23",
+        "seed0:e28",
+        "seed1:e28"
+      ],
+      "weights": [
+        0.23337763558629251,
+        0.2407418164982222,
+        0.26004121218967174,
+        0.2658393357258136
+      ],
+      "calibration_nll": 4.641843831951255,
+      "validation_nll": 4.607618540831213
+    }
+  ],
+  "selection_trace": [
+    {
+      "method": "greedy",
+      "size": 1,
+      "subset": [
+        8
+      ],
+      "calibration_nll": 4.7459277668604045,
+      "runner_up_calibration_nll": 4.749534893408054
+    },
+    {
+      "method": "greedy",
+      "size": 2,
+      "subset": [
+        8,
+        17
+      ],
+      "calibration_nll": 4.6784578250087705,
+      "runner_up_calibration_nll": 4.679627462152969
+    },
+    {
+      "method": "greedy",
+      "size": 3,
+      "subset": [
+        8,
+        13,
+        17
+      ],
+      "calibration_nll": 4.655611242554813,
+      "runner_up_calibration_nll": 4.656899786956528
+    },
+    {
+      "method": "greedy",
+      "size": 4,
+      "subset": [
+        3,
+        8,
+        13,
+        17
+      ],
+      "calibration_nll": 4.641843831951255,
+      "runner_up_calibration_nll": 4.642095911184038
+    },
+    {
+      "method": "iterative_prune",
+      "size": 18,
+      "removed": 1,
+      "removed_weight": 0.01960506039927755
+    },
+    {
+      "method": "iterative_prune",
+      "size": 17,
+      "removed": 0,
+      "removed_weight": 0.03314430489173564
+    },
+    {
+      "method": "iterative_prune",
+      "size": 16,
+      "removed": 10,
+      "removed_weight": 0.03558628917642896
+    },
+    {
+      "method": "iterative_prune",
+      "size": 15,
+      "removed": 5,
+      "removed_weight": 0.04670978075214147
+    },
+    {
+      "method": "iterative_prune",
+      "size": 14,
+      "removed": 15,
+      "removed_weight": 0.04914634855656853
+    },
+    {
+      "method": "iterative_prune",
+      "size": 13,
+      "removed": 9,
+      "removed_weight": 0.054863933955840445
+    },
+    {
+      "method": "iterative_prune",
+      "size": 12,
+      "removed": 4,
+      "removed_weight": 0.06088450287327951
+    },
+    {
+      "method": "iterative_prune",
+      "size": 11,
+      "removed": 7,
+      "removed_weight": 0.07029135670559311
+    },
+    {
+      "method": "iterative_prune",
+      "size": 10,
+      "removed": 11,
+      "removed_weight": 0.0786703212294618
+    },
+    {
+      "method": "iterative_prune",
+      "size": 9,
+      "removed": 2,
+      "removed_weight": 0.08506009860674045
+    },
+    {
+      "method": "iterative_prune",
+      "size": 8,
+      "removed": 14,
+      "removed_weight": 0.10253592149978576
+    },
+    {
+      "method": "iterative_prune",
+      "size": 7,
+      "removed": 16,
+      "removed_weight": 0.12660448045934578
+    },
+    {
+      "method": "iterative_prune",
+      "size": 6,
+      "removed": 6,
+      "removed_weight": 0.14546088395787202
+    },
+    {
+      "method": "iterative_prune",
+      "size": 5,
+      "removed": 12,
+      "removed_weight": 0.1694256090205264
+    },
+    {
+      "method": "iterative_prune",
+      "size": 4,
+      "removed": 3,
+      "removed_weight": 0.23337763558629251
+    },
+    {
+      "method": "iterative_prune",
+      "size": 3,
+      "removed": 13,
+      "removed_weight": 0.31334263531035483
+    }
+  ],
+  "elapsed_seconds": 17.99494196800515,
+  "distinct_fits": 83
+}
+[session] Run 1 succeeded; releasing the allocation.

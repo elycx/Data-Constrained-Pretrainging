@@ -1,0 +1,255 @@
+[session] Run 1: starting the command as a Slurm step.
+Sat Nov  7 22:34:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          Off |   00000000:5A:00.0 Off |                    0 |
+| N/A   28C    P0             69W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+{"torch": "2.14.0+cu130", "gpu": "NVIDIA H100 80GB HBM3"}
+{
+  "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+  "nominal_unique_train_tokens": 10000000,
+  "effective_train_tokens_per_epoch": 9830400,
+  "N": 29933568,
+  "depth": 6,
+  "width": 384,
+  "epochs": 16,
+  "seeds": [
+    0,
+    1
+  ],
+  "training_runs": 4,
+  "optimizer_steps_per_run": 320,
+  "snapshots_per_run": 8,
+  "approximate_training_flops": 112995435597004800,
+  "device_batch_size": 10,
+  "grad_accum_steps": 24,
+  "arms": {
+    "fixed": {
+      "eLR": 0.0806,
+      "WD": 0.05048,
+      "lr_multiplier": 1.5966719492868464
+    },
+    "transfer": {
+      "eLR": 0.4868,
+      "WD": 0.5114,
+      "lr_multiplier": 0.951896754008604
+    }
+  },
+  "status": "planned; no measured results"
+}
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/upstream/train.py -U 10 -d 6 -R 16 -elr 0.0806 -wd 0.05048 --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/fixed/runs.csv -s 0,1 --device-batch-size 10 --data-dir /mnt/oss/user/xcyle/project/reproduction/outputs/data --runs-dir /mnt/oss/user/xcyle/project/reproduction/outputs/fixed/runs
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/upstream/train.py -U 10 -d 6 -R 16 -elr 0.4868 -wd 0.5114 --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/transfer/runs.csv -s 0,1 --device-batch-size 10 --data-dir /mnt/oss/user/xcyle/project/reproduction/outputs/data --runs-dir /mnt/oss/user/xcyle/project/reproduction/outputs/transfer/runs
+{"torch": "2.14.0+cu130", "gpu": "NVIDIA H100 80GB HBM3"}
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/upstream/train.py -U 10 -d 6 -R 16 -elr 0.0806 -wd 0.05048 --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/fixed/runs.csv -s 0,1 --device-batch-size 10 --data-dir /mnt/oss/user/xcyle/project/reproduction/outputs/data --runs-dir /mnt/oss/user/xcyle/project/reproduction/outputs/fixed/runs
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=9,830,400 d=6 N=29.9M R=16 eLR=0.0806 wd=0.05048 lr_mult=1.5967
+steps: 320 total, 20/epoch, warmup 32, 8 snapshots | batch 10 x 24 accum
+
+=== U10M_d6_R16_elr0.0806_wd0.05048_s0 ===
+step 20/320 | epoch 1.00 | train loss 6.7999 | 0.7 min
+step 40/320 | epoch 2.00 | train loss 6.1617 | 0.9 min
+step 60/320 | epoch 3.00 | train loss 5.8165 | 1.1 min
+step 80/320 | epoch 4.00 | train loss 5.4990 | 1.3 min
+step 100/320 | epoch 5.00 | train loss 5.1853 | 1.5 min
+step 120/320 | epoch 6.00 | train loss 4.9487 | 1.7 min
+step 140/320 | epoch 7.00 | train loss 4.7179 | 1.9 min
+step 160/320 | epoch 8.00 | train loss 4.4576 | 2.1 min
+step 180/320 | epoch 9.00 | train loss 3.9032 | 2.3 min
+snapshot 1/8 | val 5.3137 | calib 5.3466
+step 200/320 | epoch 10.00 | train loss 3.5812 | 2.6 min
+snapshot 2/8 | val 5.4624 | calib 5.4949
+step 220/320 | epoch 11.00 | train loss 3.2940 | 2.9 min
+snapshot 3/8 | val 5.6487 | calib 5.6816
+step 240/320 | epoch 12.00 | train loss 3.0519 | 3.2 min
+snapshot 4/8 | val 5.8511 | calib 5.8840
+step 260/320 | epoch 13.00 | train loss 2.8224 | 3.5 min
+snapshot 5/8 | val 6.0429 | calib 6.0790
+step 280/320 | epoch 14.00 | train loss 2.6233 | 3.8 min
+snapshot 6/8 | val 6.2191 | calib 6.2549
+step 300/320 | epoch 15.00 | train loss 2.4745 | 4.0 min
+snapshot 7/8 | val 6.3837 | calib 6.4201
+step 320/320 | epoch 16.00 | train loss 2.3951 | 4.3 min
+snapshot 8/8 | val 6.5279 | calib 6.5670
+
+=== U10M_d6_R16_elr0.0806_wd0.05048_s1 ===
+step 20/320 | epoch 1.00 | train loss 6.8269 | 0.2 min
+step 40/320 | epoch 2.00 | train loss 6.2229 | 0.4 min
+step 60/320 | epoch 3.00 | train loss 5.8513 | 0.6 min
+step 80/320 | epoch 4.00 | train loss 5.4842 | 0.8 min
+step 100/320 | epoch 5.00 | train loss 5.1946 | 1.0 min
+step 120/320 | epoch 6.00 | train loss 4.9549 | 1.2 min
+step 140/320 | epoch 7.00 | train loss 4.7359 | 1.4 min
+step 160/320 | epoch 8.00 | train loss 4.5107 | 1.5 min
+step 180/320 | epoch 9.00 | train loss 3.9259 | 1.7 min
+snapshot 1/8 | val 5.3122 | calib 5.3432
+step 200/320 | epoch 10.00 | train loss 3.5630 | 2.0 min
+snapshot 2/8 | val 5.4583 | calib 5.4915
+step 220/320 | epoch 11.00 | train loss 3.3226 | 2.3 min
+snapshot 3/8 | val 5.6436 | calib 5.6785
+step 240/320 | epoch 12.00 | train loss 3.0984 | 2.6 min
+snapshot 4/8 | val 5.8409 | calib 5.8756
+step 260/320 | epoch 13.00 | train loss 2.8715 | 2.9 min
+snapshot 5/8 | val 6.0348 | calib 6.0684
+step 280/320 | epoch 14.00 | train loss 2.6667 | 3.1 min
+snapshot 6/8 | val 6.2076 | calib 6.2444
+step 300/320 | epoch 15.00 | train loss 2.5316 | 3.4 min
+snapshot 7/8 | val 6.3700 | calib 6.4068
+step 320/320 | epoch 16.00 | train loss 2.3822 | 3.7 min
+snapshot 8/8 | val 6.5147 | calib 6.5514
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/upstream/train.py -U 10 -d 6 -R 16 -elr 0.4868 -wd 0.5114 --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/transfer/runs.csv -s 0,1 --device-batch-size 10 --data-dir /mnt/oss/user/xcyle/project/reproduction/outputs/data --runs-dir /mnt/oss/user/xcyle/project/reproduction/outputs/transfer/runs
+Warning: failed to load FA3, falling back to SDPA: Kernel repository 'varunneal/flash-attention-3' could not verify publisher trust status. Set trust_remote_code=True to allow loading kernels from untrusted sources.
+U=9,830,400 d=6 N=29.9M R=16 eLR=0.4868 wd=0.5114 lr_mult=0.9519
+steps: 320 total, 20/epoch, warmup 32, 8 snapshots | batch 10 x 24 accum
+
+=== U10M_d6_R16_elr0.4868_wd0.5114_s0 ===
+step 20/320 | epoch 1.00 | train loss 7.1955 | 0.2 min
+step 40/320 | epoch 2.00 | train loss 6.3216 | 0.4 min
+step 60/320 | epoch 3.00 | train loss 6.0564 | 0.6 min
+step 80/320 | epoch 4.00 | train loss 5.8445 | 0.8 min
+step 100/320 | epoch 5.00 | train loss 5.5633 | 1.0 min
+step 120/320 | epoch 6.00 | train loss 5.3705 | 1.2 min
+step 140/320 | epoch 7.00 | train loss 5.2448 | 1.4 min
+step 160/320 | epoch 8.00 | train loss 5.0707 | 1.6 min
+step 180/320 | epoch 9.00 | train loss 4.7405 | 1.8 min
+snapshot 1/8 | val 5.1019 | calib 5.1258
+step 200/320 | epoch 10.00 | train loss 4.6208 | 2.1 min
+snapshot 2/8 | val 5.0378 | calib 5.0649
+step 220/320 | epoch 11.00 | train loss 4.5126 | 2.4 min
+snapshot 3/8 | val 4.9841 | calib 5.0119
+step 240/320 | epoch 12.00 | train loss 4.4282 | 2.6 min
+snapshot 4/8 | val 4.9568 | calib 4.9846
+step 260/320 | epoch 13.00 | train loss 4.3491 | 2.9 min
+snapshot 5/8 | val 4.9174 | calib 4.9486
+step 280/320 | epoch 14.00 | train loss 4.2830 | 3.2 min
+snapshot 6/8 | val 4.8932 | calib 4.9236
+step 300/320 | epoch 15.00 | train loss 4.2312 | 3.5 min
+snapshot 7/8 | val 4.8605 | calib 4.8923
+step 320/320 | epoch 16.00 | train loss 4.1844 | 3.7 min
+snapshot 8/8 | val 4.8388 | calib 4.8713
+
+=== U10M_d6_R16_elr0.4868_wd0.5114_s1 ===
+step 20/320 | epoch 1.00 | train loss 7.1756 | 0.2 min
+step 40/320 | epoch 2.00 | train loss 6.3617 | 0.4 min
+step 60/320 | epoch 3.00 | train loss 6.0833 | 0.6 min
+step 80/320 | epoch 4.00 | train loss 5.8015 | 0.8 min
+step 100/320 | epoch 5.00 | train loss 5.5367 | 1.0 min
+step 120/320 | epoch 6.00 | train loss 5.3932 | 1.2 min
+step 140/320 | epoch 7.00 | train loss 5.2370 | 1.3 min
+step 160/320 | epoch 8.00 | train loss 5.0895 | 1.5 min
+step 180/320 | epoch 9.00 | train loss 4.7506 | 1.7 min
+snapshot 1/8 | val 5.1157 | calib 5.1416
+step 200/320 | epoch 10.00 | train loss 4.6254 | 2.0 min
+snapshot 2/8 | val 5.0623 | calib 5.0886
+step 220/320 | epoch 11.00 | train loss 4.5300 | 2.3 min
+snapshot 3/8 | val 5.0089 | calib 5.0377
+step 240/320 | epoch 12.00 | train loss 4.4811 | 2.6 min
+snapshot 4/8 | val 4.9842 | calib 5.0130
+step 260/320 | epoch 13.00 | train loss 4.4068 | 2.8 min
+snapshot 5/8 | val 4.9524 | calib 4.9818
+step 280/320 | epoch 14.00 | train loss 4.3712 | 3.1 min
+snapshot 6/8 | val 4.9310 | calib 4.9617
+step 300/320 | epoch 15.00 | train loss 4.3041 | 3.4 min
+snapshot 7/8 | val 4.9039 | calib 4.9355
+step 320/320 | epoch 16.00 | train loss 4.2278 | 3.7 min
+snapshot 8/8 | val 4.8830 | calib 4.9158
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/upstream/score.py -U 10 -d 6 -R 16 -elr 0.0806 -wd 0.05048 --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/fixed/runs.csv -M 1 --scores-csv /mnt/oss/user/xcyle/project/reproduction/outputs/fixed/scores.csv
+/mnt/oss/user/xcyle/project/upstream/score.py:74: RuntimeWarning: invalid value encountered in divide
+  losses.append(-np.log(np.maximum(mix / total, 1e-30)).mean())
+U=10M d=6 R=16 M=1 eLR=0.0806 WD=0.05048: last8-fitted (8 of 8 snapshots) | calib 5.3275 | val 5.2943
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/upstream/score.py -U 10 -d 6 -R 16 -elr 0.0806 -wd 0.05048 --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/fixed/runs.csv -M 2 --scores-csv /mnt/oss/user/xcyle/project/reproduction/outputs/fixed/scores.csv
+/mnt/oss/user/xcyle/project/upstream/score.py:74: RuntimeWarning: invalid value encountered in divide
+  losses.append(-np.log(np.maximum(mix / total, 1e-30)).mean())
+U=10M d=6 R=16 M=2 eLR=0.0806 WD=0.05048: last8-fitted (16 of 16 snapshots) | calib 5.1464 | val 5.1133
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/upstream/score.py -U 10 -d 6 -R 16 -elr 0.4868 -wd 0.5114 --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/transfer/runs.csv -M 1 --scores-csv /mnt/oss/user/xcyle/project/reproduction/outputs/transfer/scores.csv
+U=10M d=6 R=16 M=1 eLR=0.4868 WD=0.5114: last7-age-decay2 (7 of 8 snapshots) | calib 4.8210 | val 4.7897
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/upstream/score.py -U 10 -d 6 -R 16 -elr 0.4868 -wd 0.5114 --runs-csv /mnt/oss/user/xcyle/project/reproduction/outputs/transfer/runs.csv -M 2 --scores-csv /mnt/oss/user/xcyle/project/reproduction/outputs/transfer/scores.csv
+U=10M d=6 R=16 M=2 eLR=0.4868 WD=0.5114: last4-fitted (8 of 16 snapshots) | calib 4.7709 | val 4.7389
+/mnt/oss/user/xcyle/project/.venv/bin/python /mnt/oss/user/xcyle/project/reproduction/summarize.py
+{
+  "fixed": {
+    "final_single_nll": [
+      6.527896494648243,
+      6.514695592489209
+    ],
+    "final_single_mean_nll": 6.521296043568727,
+    "final_equal_ensemble_nll": 5.953412553966425,
+    "final_equal_ensemble_ppl": 385.06515508888276,
+    "ensemble_gain_nats": 0.567883489602302,
+    "calibration_selected_snapshot_scores": [
+      {
+        "U": "10",
+        "d": "6",
+        "R": "16",
+        "M": "1",
+        "eLR": "0.0806",
+        "WD": "0.05048",
+        "val_loss": "5.294280",
+        "calib_loss": "5.327530",
+        "strategy": "last8-fitted"
+      },
+      {
+        "U": "10",
+        "d": "6",
+        "R": "16",
+        "M": "2",
+        "eLR": "0.0806",
+        "WD": "0.05048",
+        "val_loss": "5.113297",
+        "calib_loss": "5.146409",
+        "strategy": "last8-fitted"
+      }
+    ]
+  },
+  "transfer": {
+    "final_single_nll": [
+      4.838754545140665,
+      4.883040057617327
+    ],
+    "final_single_mean_nll": 4.860897301378996,
+    "final_equal_ensemble_nll": 4.755543430895664,
+    "final_equal_ensemble_ppl": 116.22679723814822,
+    "ensemble_gain_nats": 0.10535387048333167,
+    "calibration_selected_snapshot_scores": [
+      {
+        "U": "10",
+        "d": "6",
+        "R": "16",
+        "M": "1",
+        "eLR": "0.4868",
+        "WD": "0.5114",
+        "val_loss": "4.789692",
+        "calib_loss": "4.821047",
+        "strategy": "last7-age-decay2"
+      },
+      {
+        "U": "10",
+        "d": "6",
+        "R": "16",
+        "M": "2",
+        "eLR": "0.4868",
+        "WD": "0.5114",
+        "val_loss": "4.738853",
+        "calib_loss": "4.770931",
+        "strategy": "last4-fitted"
+      }
+    ]
+  },
+  "transfer_gain_nats_single_mean": 1.6603987421897308,
+  "transfer_gain_nats_ensemble": 1.1978691230707605
+}
+[session] Run 1 succeeded; releasing the allocation.
