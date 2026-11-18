@@ -1,0 +1,31 @@
+{
+  "groups": 40,
+  "unique_trajectories": 60,
+  "canonical_training_flops": 24399999999999999988,
+  "training_gpu_hours": 40.66908517460754,
+  "conservative_training_gpu_hours": 46.14967904785054,
+  "selection_and_gate_allowance_gpu_hours": 2.6,
+  "total_expected_range": [
+    43,
+    49
+  ],
+  "authorization_gpu_hours": 50,
+  "inference_budgets": [
+    150000000,
+    300000000,
+    600000000,
+    1200000000,
+    2400000000,
+    4800000000
+  ],
+  "rationale": [
+    "Five pairs per U/C, identical grids across U for controlled U comparisons.",
+    "M1 spans larger models, M2 includes smaller neighbours, M3 explicitly tests independent-trajectory extrapolation.",
+    "Reuse requires identical U,N,B,seed and full recipe; no prefix or checkpoint approximation.",
+    "Old law U exponent is unidentifiable; it is a heuristic, not an asserted U30/40 prediction.",
+    "Matched weighted greedy primary, choose N/M by calibration; validation reports performance.",
+    "Maximum inference scan uses real decode costs, budget cap, saved candidate pool."
+  ],
+  "cost_method": "Historical completed H100 runs including compile, validation, checkpoints; median and max elapsed/B by architecture. U increase reduces snapshot frequency, but no assumed speedup.",
+  "grid_note": "At C1.6e18 M3 uses N50.9M to include feasible I0.15G candidates."
+}

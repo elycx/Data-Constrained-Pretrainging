@@ -1,0 +1,13 @@
+U30/40M follow-up law analysis
+
+New data and measured optima: /mnt/oss/user/xcyle/project/reproduction/outputs/u3040_law/report/optima.csv
+
+All errors below are NLL RMSE; C folds can share training recipes.
+
+shared_gate_U0: train=0.041534; U=0.145190, C=0.067363, N=0.040406, U_B=0.064972, recipe5=0.042653
+C holdout joint selection: {"n": 48, "joint_hit": 34, "mean_regret": 0.0023701811807472772, "max_regret": 0.020244251009376324}
+shared_gate_Uamps: train=0.041304; U=0.144846, C=0.067241, N=0.040159, U_B=0.064916, recipe5=0.042389
+C holdout joint selection: {"n": 48, "joint_hit": 36, "mean_regret": 0.0016275377435209515, "max_regret": 0.014884745240333785}
+
+Interpret parameter bounds and cross-U extrapolation cautiously; only U20/30/40M, nested data and one seed bundle.
+Training/selection job completion must additionally be checked via Slurm accounting on head.
