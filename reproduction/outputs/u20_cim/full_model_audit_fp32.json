@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "cache_dtype": "float32",
+  "KV_cached_positions": [
+    1984,
+    2047
+  ],
+  "KV_max_NLL_abs_error": 3.814697265625e-06,
+  "KV_mean_NLL_abs_error": 1.500127837061882e-06,
+  "uneven_microbatch_valid_targets": 48,
+  "gradient_relative_errors": {
+    "transformer.h.0.attn.c_q.weight": 6.307874400590663e-07,
+    "transformer.h.0.mlp.c_fc.weight": 6.203019324857451e-07,
+    "lm_head.weight": 3.6049200957677385e-07
+  },
+  "note": "FP32 full-model cached decode parity without TF32; uneven-microbatch gradient normalization also audited in FP32."
+}

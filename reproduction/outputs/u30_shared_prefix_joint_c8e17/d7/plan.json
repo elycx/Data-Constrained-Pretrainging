@@ -1,0 +1,91 @@
+{
+  "U": 30000000,
+  "C": 800000000000000000,
+  "models": [
+    {
+      "fraction": 0,
+      "prefix_rows": 0,
+      "prefix_epochs": 0,
+      "recipe_rows": 728623,
+      "recipe_epochs": 49.73878186666666,
+      "branch_rows": 728623,
+      "executed_rows": 1457246,
+      "actual_flops": 799999289223020544,
+      "N": 39395328
+    },
+    {
+      "fraction": 20,
+      "prefix_rows": 292980,
+      "prefix_epochs": 20,
+      "recipe_rows": 875113,
+      "recipe_epochs": 59.73878186666666,
+      "branch_rows": 582133,
+      "executed_rows": 1457246,
+      "actual_flops": 799999289223020544,
+      "N": 39395328
+    },
+    {
+      "fraction": 40,
+      "prefix_rows": 585960,
+      "prefix_epochs": 40,
+      "recipe_rows": 1021603,
+      "recipe_epochs": 69.73878186666667,
+      "branch_rows": 435643,
+      "executed_rows": 1457246,
+      "actual_flops": 799999289223020544,
+      "N": 39395328
+    },
+    {
+      "fraction": 60,
+      "prefix_rows": 878940,
+      "prefix_epochs": 60,
+      "recipe_rows": 1168093,
+      "recipe_epochs": 79.73878186666667,
+      "branch_rows": 289153,
+      "executed_rows": 1457246,
+      "actual_flops": 799999289223020544,
+      "N": 39395328
+    },
+    {
+      "fraction": 80,
+      "prefix_rows": 1171920,
+      "prefix_epochs": 80,
+      "recipe_rows": 1314583,
+      "recipe_epochs": 89.73878186666667,
+      "branch_rows": 142663,
+      "executed_rows": 1457246,
+      "actual_flops": 799999289223020544,
+      "N": 39395328
+    }
+  ],
+  "inference_budgets": [
+    300000000,
+    600000000,
+    1200000000,
+    2400000000,
+    4800000000,
+    9600000000
+  ],
+  "model": {
+    "depth": "7",
+    "width": "448",
+    "heads": "7",
+    "N_paper": "39395328",
+    "N_dense": "39396224",
+    "N_total": "152077198",
+    "short_layers": "5",
+    "long_layers": "2",
+    "train_flops_per_padded_token": "268056768",
+    "train_dense_mask_upper_flops_per_padded_token": "313447680",
+    "decode_matmul_flops_per_token": "95316480",
+    "decode_budget_flops_per_token": "95467251",
+    "kmax_I06": "6",
+    "kmax_I12": "12",
+    "kmax_I24": "25"
+  },
+  "missing_baselines": [
+    "d7_B400000000000000000_s0",
+    "d7_B400000000000000000_s1",
+    "d7_B800000000000000000_s0"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "git_commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + project .venv",
+  "sha256": {
+    "reproduction/slurm/cycle_budget_sweep.sh": "15e58ab36c84679f76a7bb1b95202d898b33e3d5d3315aed8929305deb264ae7",
+    "reproduction/cycle_budget_sweep.py": "f98f0c86f16960565942797ad2bed7c0f30fc6b7b4a8dabce8103bc42fd5128c",
+    "reproduction/cycle_compute_curve.py": "67c3c4b629f980a2d3d66addb41b187d4e8bc0896b8777093698d0e5d62d4884",
+    "reproduction/cycle_size_probe.py": "5a3d9df6a1f3a9a18e4807e51b6b7b7ca9e65561b05b9feed75a2eecbc21cb03",
+    "reproduction/cycle_size_paper_probe.py": "324019263dd3af489d995b37bd5424a571dbd880bd7a038b2c95284f071d0002",
+    "reproduction/cycle_start_transfer.py": "935b96ac950604cbb623ce2a104b775610ce759a812ba3d91d378351fcc8686f",
+    "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+    "reproduction/cim_train.py": "5205861e8704ba72aaf3ed58b5fd03c4846240918845c2ba2c1518df4826f582",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/outputs/u20_c5e17_cycle_budget_sweep/plan.json": "5f1464d5c852afd33142e4314b6b7d261db70b2884505c845a53f3ed475baab8"
+  },
+  "jobs": [
+    {
+      "stage": "train",
+      "id": 51828,
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=48G --gres=gpu:1 -t 01:00:00 --signal=TERM@90 --array=0-8%5 -J u20-budget-sweep -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_sweep.sh train",
+      "log": "slurm-%A_%a.out"
+    },
+    {
+      "stage": "report",
+      "id": 51829,
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c2 --mem=8G -t 00:10:00 --dependency=afterok:51828 -J u20-budget-report -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_sweep.sh report",
+      "log": "slurm-%j.out"
+    }
+  ],
+  "source_updates": [
+    {
+      "at": "2026-12-07T23:55:22.130688+08:00",
+      "reason": "Save calibration log probabilities for subsequent ensemble selection.",
+      "sha256": {
+        "reproduction/cycle_budget_sweep.py": "6b97037d4239bbe31f5f2f3bfca70a2d6aed8e3f1756cbc2960606ac6a530bac",
+        "reproduction/cycle_compute_curve.py": "7b19745edac730abdbc37fed24cfa5d63475d49d185a6e858494c5d67dd1e6d2"
+      }
+    }
+  ]
+}

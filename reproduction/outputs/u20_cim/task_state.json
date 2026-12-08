@@ -1,0 +1,55 @@
+{
+  "objective": "U20M N*(C,I,M), full 32 feasible groups and both candidate pools, three selection variants",
+  "phase": "COMPLETE",
+  "trained_runs": 4,
+  "total_runs": 48,
+  "main_array": 31181,
+  "selection_array": 31187,
+  "report_job": 31263,
+  "gpu_hour_limit": 10,
+  "cpu_hour_limit": 128,
+  "selection_wall_hour_limit": 8,
+  "trained": 48,
+  "scored": 32,
+  "total_groups": 32,
+  "allocated_gpu_hours": 5.566666666666666,
+  "allocated_cpu_only_hours": 8.497777777777777,
+  "report_complete": true,
+  "completion_requirements": [
+    "48 run complete.json and 202 snapshots",
+    "32 selection groups, 576 records for matched/native x 3 I x 3 methods",
+    "full_model_audit.json passed (job31189 after main array)",
+    "report job31188 final summary plus all plots/CSV",
+    "sacct all final states verified; inspect plots; update README and final Chinese findings"
+  ],
+  "runbook": {
+    "status": "python3 reproduction/cim_status.py",
+    "budget_controller": "reproduction/cim_watch.py (light head loop; PID in monitor.json)",
+    "jobs": "jobs.json and selection_dependencies.json",
+    "main_gpu_array": 31181,
+    "cpu_selection_array": 31187,
+    "full_model_gpu_audit": 31189,
+    "report_cpu": 31188,
+    "preserve": "Do not overwrite any completed run. Training source/common hashes frozen in identities; do not edit midrun. Selection fits are atomically cached with per-fit locks."
+  },
+  "technical_notes": [
+    "Startup missing Path import corrected before training; wrapper startup failures recovered without overwriting results.",
+    "101M pilot restored from disk at update28; compiled overlapping losses differ <1e-3, eager optimizer restore gate bitwise passed.",
+    "Weight solver SLSQP then active-simplex Newton polish; all fits certified KKT<=1e-7.",
+    "C/I are frozen architecture FLOP conventions, not kernel hardware instruction counts.",
+    "I grid has only 1/2/3 effective candidate-cap regimes at C=5e16/1e17/2e17.",
+    "No scaling law fit or extra grid training authorized beyond initial plan; all boundary and single-bundle limitations must be reported."
+  ],
+  "report_attempts": [
+    31188,
+    31263
+  ],
+  "full_model_validation_jobs": [
+    31189,
+    31262
+  ],
+  "verified_job_records": 87,
+  "all_jobs_completed_exit_zero": true,
+  "outputs": "reproduction/outputs/u20_cim/report",
+  "scientific_limit": "24/27 primary grid optima on minimum-N boundary; one trained seed bundle, no fitted scaling law or extrapolation validation"
+}

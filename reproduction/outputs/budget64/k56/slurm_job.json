@@ -1,0 +1,30 @@
+{
+  "job_id": 22069,
+  "submit_command": [
+    "sbatch",
+    "-p",
+    "gpu",
+    "--qos=normal",
+    "-N1",
+    "-n1",
+    "-c8",
+    "--mem=64G",
+    "--gres=gpu:h100:1",
+    "-t",
+    "01:00:00",
+    "--job-name",
+    "b64-k56",
+    "/cfs/software/slurm/session.sbatch",
+    "bash",
+    "reproduction/slurm/budget64.sh",
+    "k56"
+  ],
+  "status": "COMPLETED",
+  "log": "/mnt/oss/user/xcyle/project/slurm-22069.out",
+  "orchestrator_sha256": "912fe2f5099ab69a13a53a182f53aa576af9f5b8acd89cec2a98947434a6dc54",
+  "exit_code": "0:0",
+  "elapsed": "00:19:06",
+  "node": "llm-node04",
+  "final_orchestrator_sha256": "912fe2f5099ab69a13a53a182f53aa576af9f5b8acd89cec2a98947434a6dc54",
+  "integrity_checks": "all snapshot sizes, steps and finite values verified; inherited shared NLL arrays exactly match prefix"
+}

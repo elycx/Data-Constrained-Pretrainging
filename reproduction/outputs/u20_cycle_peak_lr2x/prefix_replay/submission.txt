@@ -1,0 +1,13 @@
+2026-12-03T02:06:16+08:00
+Command: sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 00:35:00 --job-name=u20-prefix-val /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_cycle_peak_lr2x/prefix_replay/run.sh 
+Project commit: 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit: 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv + project .venv; expected torch 2.14.0+cu130
+Comparison sources: Slurm 31181_1 and 40094
+b8db20d1d0f005aff1b451041aa862c150136e78f7235a9607e67d743d0cbc4f  reproduction/outputs/u20_cycle_peak_lr2x/prefix_replay/train.py
+c7b52acef0edd0416b3889ea6a25dd241bfd8ab8cf61e67280ae88b545a354a3  reproduction/outputs/u20_cycle_peak_lr2x/prefix_replay/run.sh
+27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111  reproduction/cim_common.py
+ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb  upstream/train.py
+Submitted batch job 40123
+Log: /mnt/oss/user/xcyle/project/slurm-40123.out
+Scheduling update: scontrol update JobId=40123 Partition=dev QOS=dev

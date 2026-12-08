@@ -1,0 +1,11 @@
+{
+  "job_id": "31072_2",
+  "status": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:02:16",
+  "node": "llm-node01",
+  "allocated_resources": "cpu=4,mem=32G,node=1",
+  "log": "/mnt/oss/user/xcyle/project/slurm-31072_2.out",
+  "submit_command": "sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=32G -t 00:20:00 --array=0-3%2 --job-name=original-selection /cfs/software/slurm/session.sbatch bash reproduction/slurm/rescore_original_selection.sh",
+  "wrapper_sha256": "6b89c51d4d4875195320fe854b0d56342d7944c78f144b6214830debb3bfce4d"
+}

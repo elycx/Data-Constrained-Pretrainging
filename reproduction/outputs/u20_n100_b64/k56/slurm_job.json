@@ -1,0 +1,32 @@
+{
+  "job_id": "23364_3",
+  "case": "k56",
+  "status": "COMPLETED",
+  "submit_command": [
+    "sbatch",
+    "-p",
+    "gpu",
+    "--qos=normal",
+    "-N1",
+    "-n1",
+    "-c8",
+    "--mem=64G",
+    "--gres=gpu:h100:1",
+    "-t",
+    "03:00:00",
+    "--array=0-4%5",
+    "--dependency=afterok:23361:23363",
+    "--job-name=u20-n100-b64",
+    "/cfs/software/slurm/session.sbatch",
+    "bash",
+    "reproduction/slurm/u20_n100.sh"
+  ],
+  "log": "/mnt/oss/user/xcyle/project/slurm-23364_3.out",
+  "training_orchestrator_sha256": "09f08746088cd545d595c492c9d3f2757f3629dabbeea4ea1e938c615683738d",
+  "selection_source_sha256": "0ffffa833773a27b94de5e316828ea81d60652ed499e2d4f3115b5e8803b1ef8",
+  "exit_code": "0:0",
+  "elapsed": "01:04:00",
+  "node": "llm-node03",
+  "allocated_resources": "billing=1,cpu=8,gres/gpu=1,mem=64G,node=1",
+  "integrity_checks": "NLL sizes, all finite, shared duplicates identical; full training metadata and snapshot steps audited"
+}

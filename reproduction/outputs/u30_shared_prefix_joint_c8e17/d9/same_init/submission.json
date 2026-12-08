@@ -1,0 +1,21 @@
+{
+  "train_job": "32528",
+  "score_job": "32529",
+  "git_head": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + .venv; H100 BF16 SDPA",
+  "initialization_seed": 0,
+  "data_shuffle_seed": 1,
+  "shared_updates": 0,
+  "source_hashes": {
+    "reproduction/shared_prefix/train.py": "acb7b722ff418a2281b24fe95c1cd9adeae8400bf4936f3707d24abd01134ef1",
+    "reproduction/shared_prefix/plan.py": "e460f57a04fd9cd6a85d19c30a5c109fccc53162a11dd8152347badbca6d3062",
+    "reproduction/shared_prefix/rescore_matched.py": "cb9a2a9d826236a1509707160dad1cdcc136e9151b493b43ca8b311887f34acd",
+    "reproduction/shared_prefix/score_same_init.py": "0c276e5aa26d2b60dc63993bd7f99eb7692e389c7df7d65d0f7abb19640f67fd",
+    "reproduction/slurm/shared_prefix_same_init.sh": "516198123844a4842533c3296630cc6f8ae262136b56748ee7611c75e8332b11"
+  },
+  "submission_commands": [
+    "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 02:00:00 -J prefix-same-init-train /cfs/software/slurm/session.sbatch bash reproduction/slurm/shared_prefix_same_init.sh train",
+    "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c4 --mem=24G --gres=gpu:h100:1 -t 00:40:00 -J prefix-same-init-score --dependency=afterok:32528 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/slurm/shared_prefix_same_init.sh score"
+  ],
+  "log_pattern": "slurm-<jobid>.out"
+}

@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE",
+  "U": 20000000,
+  "depths": [
+    7,
+    9,
+    11
+  ],
+  "N": [
+    39395328,
+    64806912,
+    100835328
+  ],
+  "C": [
+    400000000000000000,
+    800000000000000000
+  ],
+  "M": [
+    1,
+    2
+  ],
+  "I": [
+    600000000,
+    1200000000,
+    2400000000
+  ],
+  "new_trajectories": 13,
+  "reused_trajectories": 2,
+  "new_nominal_training_flops": 5600000000000000000,
+  "total_unique_nominal_flops": 6000000000000000000,
+  "mup_base_width": 384,
+  "training_recipe": "Unchanged exact-data loader, full-precision HP transfer, fractional endpoint and half-flat/half-epoch-cycle schedule",
+  "selection": "Unchanged weighted greedy, paper30, paper_converged; matched/native pools; same full-calibration FP64 solver",
+  "fitting_backend": "GPU after prior full-calibration parity validation31327; same equations/solver",
+  "estimated_train_GPU_hours": [
+    5.9,
+    11.4
+  ],
+  "GPU_hard_cap_hours": 20,
+  "CPU_core_hour_cap": 64,
+  "wall_hour_cap": 8,
+  "max_training_GPUs": 13,
+  "max_selection_GPUs": 12,
+  "estimated_new_model_snapshot_GiB": 287.78458385169506,
+  "conservative_resume_storage_GiB": 95.2644961476326,
+  "estimated_logp_cache_GiB": 17.167556762695312,
+  "free_GiB_before": 516.7601547241211,
+  "HP_caveat": "U20M remains below original25M minimum; long-R small-N settings can be HP-law extrapolations; no new HP tuning",
+  "parallelism": "No array throttle; each trajectory/fitting task1 GPU, scheduler uses actual available resources"
+}

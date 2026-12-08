@@ -1,0 +1,91 @@
+{
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "git_commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + project .venv",
+  "sha256": {
+    "reproduction/slurm/cycle_budget_1e18.sh": "101065a320927c39dd74fbf946ab51b7d5b09a05e2a8b5452df64afbdd7cb944",
+    "reproduction/cycle_budget_1e18.py": "8b2ec75211b68aeb6de683731e8c5564d29cdd096f29c854499ff938c24cf907",
+    "reproduction/cycle_compute_curve.py": "2fa2f0fa0af772ec92c683c20da1310579c2175c62aa5ef83b9d65e60c35019c",
+    "reproduction/cycle_budget_followup.py": "d67479c471fa9790d953a28383d53b0552847c4177afd607fe5fb684ec19ec83",
+    "reproduction/cim_train.py": "5205861e8704ba72aaf3ed58b5fd03c4846240918845c2ba2c1518df4826f582",
+    "reproduction/cim_high/cim_train.py": "fde36796106027e09782893a55f55e5399dc88a71a2ce65d3c4705b19a191075",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/outputs/u20_c1e18_cycle_budget_sweep/plan.json": "846f0ffb0bd7b7fc48eb510530edadcb13834ffe81e57bf9d7d404d17afe292b",
+    "reproduction/cycle_budget_1e18_score.py": "1bc9f150f5ee39e25b742b2864ec6a15082ff37af0eec79e420ddc9533610f5f",
+    "reproduction/cim_fine/cim_select.py": "1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db",
+    "reproduction/cim_select.py": "d1ac7429d92ed0070057f117fa4d6df3093645ca086683ed504d3aba5830f6c3",
+    "reproduction/cycle_start_transfer_score.py": "e23a8a408c45a8198b07eeda164e132b723888cad85899a3a9a9a9765b1bec5a"
+  },
+  "jobs": [
+    {
+      "stage": "paper",
+      "id": 54138,
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=48G --gres=gpu:1 -t 03:15:00 --signal=TERM@90 -o slurm-%A_%a.out --array=15-17 -J u20-c18-paper /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_1e18.sh train"
+    },
+    {
+      "stage": "sweep",
+      "id": 54139,
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=48G --gres=gpu:1 -t 03:15:00 --signal=TERM@90 -o slurm-%A_%a.out --array=0-14%5 -J u20-c18-sweep /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_1e18.sh train"
+    },
+    {
+      "stage": "paper_score",
+      "id": 54182,
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=32G --gres=gpu:1 -t 00:45:00 -o slurm-%A_%a.out --array=15-16 --dependency=afterok:54138 -J u20-c18-paper-score /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_1e18.sh score"
+    },
+    {
+      "stage": "sweep_score",
+      "id": 54183,
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=32G --gres=gpu:1 -t 00:45:00 -o slurm-%A_%a.out --array=0-14%4 --dependency=aftercorr:54139 -J u20-c18-sweep-score /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_1e18.sh score"
+    },
+    {
+      "stage": "comparison",
+      "id": 54184,
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c2 --mem=8G -t 00:12:00 -o slurm-%j.out --dependency=afterok:54182:54183 -J u20-c18-report /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_1e18.sh report"
+    }
+  ],
+  "pending_time_updates": [
+    {
+      "job": "54138_15",
+      "time_limit": "02:00:00",
+      "at": "2026-12-08T03:20:43.298422+08:00"
+    },
+    {
+      "job": "54138_16",
+      "time_limit": "01:35:00",
+      "at": "2026-12-08T03:20:43.308343+08:00"
+    },
+    {
+      "job": "54138_17",
+      "time_limit": "01:35:00",
+      "at": "2026-12-08T03:20:43.311739+08:00"
+    }
+  ],
+  "scheduler_updates": [
+    {
+      "job": 54139,
+      "array_task_throttle": 7,
+      "at": "2026-12-08T03:40:07.413723+08:00"
+    },
+    {
+      "job": "54182_15",
+      "dependency": "afterok:54138_15",
+      "at": "2026-12-08T03:57:37.542517+08:00"
+    },
+    {
+      "job": "54182_16",
+      "dependency": "afterok:54138_16:54138_17",
+      "at": "2026-12-08T03:57:37.552550+08:00"
+    },
+    {
+      "job": 54139,
+      "array_task_throttle": 9,
+      "at": "2026-12-08T04:05:23.148738+08:00"
+    },
+    {
+      "job": 54139,
+      "array_task_throttle": 12,
+      "reason": "Three idle H100s observed when the M=1 baseline finished.",
+      "at": "2026-12-08T04:47:39.411506+08:00"
+    }
+  ]
+}

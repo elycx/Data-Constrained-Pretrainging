@@ -1,0 +1,209 @@
+{
+  "groups": [
+    {
+      "depth": 7,
+      "N": 31597440,
+      "width": 448,
+      "train_flops_per_position": 221264064,
+      "decode_flops_per_token": 79817315,
+      "M": 1,
+      "pairs": 882712,
+      "training_flops": 799999772514582528,
+      "tokens_per_source_per_seed": 1807725056,
+      "repeat": 180.7725056,
+      "snapshots": 91,
+      "id": "d7_m1"
+    },
+    {
+      "depth": 7,
+      "N": 31597440,
+      "width": 448,
+      "train_flops_per_position": 221264064,
+      "decode_flops_per_token": 79817315,
+      "M": 2,
+      "pairs": 441356,
+      "training_flops": 799999772514582528,
+      "tokens_per_source_per_seed": 903862528,
+      "repeat": 90.3862528,
+      "snapshots": 46,
+      "id": "d7_m2"
+    },
+    {
+      "depth": 8,
+      "N": 42009600,
+      "width": 512,
+      "train_flops_per_position": 292985856,
+      "decode_flops_per_token": 105101411,
+      "M": 1,
+      "pairs": 666627,
+      "training_flops": 799999108004708352,
+      "tokens_per_source_per_seed": 1365199872,
+      "repeat": 136.5199872,
+      "snapshots": 69,
+      "id": "d8_m1"
+    },
+    {
+      "depth": 8,
+      "N": 42009600,
+      "width": 512,
+      "train_flops_per_position": 292985856,
+      "decode_flops_per_token": 105101411,
+      "M": 2,
+      "pairs": 333313,
+      "training_flops": 799997907934642176,
+      "tokens_per_source_per_seed": 682598912,
+      "repeat": 68.2598912,
+      "snapshots": 35,
+      "id": "d8_m2"
+    },
+    {
+      "depth": 9,
+      "N": 54781344,
+      "width": 576,
+      "train_flops_per_position": 381813696,
+      "decode_flops_per_token": 137986467,
+      "M": 1,
+      "pairs": 511538,
+      "training_flops": 799998830282539008,
+      "tokens_per_source_per_seed": 1047589888,
+      "repeat": 104.7589888,
+      "snapshots": 53,
+      "id": "d9_m1"
+    },
+    {
+      "depth": 9,
+      "N": 54781344,
+      "width": 576,
+      "train_flops_per_position": 381813696,
+      "decode_flops_per_token": 137986467,
+      "M": 2,
+      "pairs": 255769,
+      "training_flops": 799998830282539008,
+      "tokens_per_source_per_seed": 523794944,
+      "repeat": 52.3794944,
+      "snapshots": 27,
+      "id": "d9_m2"
+    },
+    {
+      "depth": 11,
+      "N": 88582208,
+      "width": 704,
+      "train_flops_per_position": 609413376,
+      "decode_flops_per_token": 217655523,
+      "M": 1,
+      "pairs": 320492,
+      "training_flops": 799998409527263232,
+      "tokens_per_source_per_seed": 656342656,
+      "repeat": 65.6342656,
+      "snapshots": 33,
+      "id": "d11_m1"
+    },
+    {
+      "depth": 11,
+      "N": 88582208,
+      "width": 704,
+      "train_flops_per_position": 609413376,
+      "decode_flops_per_token": 217655523,
+      "M": 2,
+      "pairs": 160246,
+      "training_flops": 799998409527263232,
+      "tokens_per_source_per_seed": 328171520,
+      "repeat": 32.817152,
+      "snapshots": 17,
+      "id": "d11_m2"
+    }
+  ],
+  "data": {
+    "german_train": {
+      "path": "/cfs/homes/xcyle/domain_mixture_de_8e17/german_train.bin",
+      "source": "/mnt/oss/user/xcyle/project/reproduction/outputs/domain_mixture_de_8e17/source/de_train.parquet",
+      "start_doc": 0,
+      "tokens": 10000000,
+      "documents": 9399,
+      "sha256": "c5802983ea37f2a2f72bc344ff8b18f35ed67f066294f6b2ff84aa14ed25cd8c"
+    },
+    "german_calib": {
+      "path": "/cfs/homes/xcyle/domain_mixture_de_8e17/german_calib.bin",
+      "source": "/mnt/oss/user/xcyle/project/reproduction/outputs/domain_mixture_de_8e17/source/de_test.parquet",
+      "start_doc": 0,
+      "tokens": 262145,
+      "documents": 286,
+      "sha256": "f544bbdba88bc70a531bf823cd0baab81f1586b0e89e8af46c0ebac843eda5de"
+    },
+    "german_val": {
+      "path": "/cfs/homes/xcyle/domain_mixture_de_8e17/german_val.bin",
+      "source": "/mnt/oss/user/xcyle/project/reproduction/outputs/domain_mixture_de_8e17/source/de_test.parquet",
+      "start_doc": 286,
+      "tokens": 524289,
+      "documents": 514,
+      "sha256": "338ebf63ee52713e593ffcde2dee360b4b2afb0c9095f2b5f5d988e410135527"
+    },
+    "general_calib": {
+      "path": "/cfs/homes/xcyle/domain_mixture_de_8e17/general_calib.bin",
+      "source": "/cfs/datasets/course-llm-pretrain/climbmix/val/part-00000.bin",
+      "offset": 0,
+      "tokens": 262145,
+      "sha256": "44de4b58cba173b327c75900827ffb7a1f34ff98d444bd6646e97062203e9062"
+    },
+    "general_val": {
+      "path": "/cfs/homes/xcyle/domain_mixture_de_8e17/general_val.bin",
+      "source": "/cfs/datasets/course-llm-pretrain/climbmix/val/part-00000.bin",
+      "offset": 262833,
+      "tokens": 524289,
+      "sha256": "b0c47fd425918aa2e10153c402f9459f6622571c4c030fe341d5151389854526"
+    }
+  },
+  "general_shards": [
+    {
+      "path": "climbmix/train/part-00000.bin",
+      "bytes": 1069779488,
+      "tokens": 534889744,
+      "documents": 712075,
+      "sha256": "bd20843365beadb99abaa679b6edf0f98eb47d2184e9171fb0d864477f7b769c",
+      "offsets": "climbmix/train/part-00000.offsets.npy",
+      "offsets_sha256": "a247994fc5e78d338c79d7030569c3162d8cad45ec33e34283441830849688a9",
+      "offsets_bytes": 5696736
+    },
+    {
+      "path": "climbmix/train/part-00001.bin",
+      "bytes": 1066616156,
+      "tokens": 533308078,
+      "documents": 975288,
+      "sha256": "e9085145fc5324e7f9bbcb23ef7f01d68a12d3ca11ea34c0d5cc2519adad8ca7",
+      "offsets": "climbmix/train/part-00001.offsets.npy",
+      "offsets_sha256": "2366210b86c17df0ded7e45829bfde5b41d1cc214fc469bb0f0de437f6e22461",
+      "offsets_bytes": 7802440
+    },
+    {
+      "path": "climbmix/train/part-00002.bin",
+      "bytes": 1057131394,
+      "tokens": 528565697,
+      "documents": 809131,
+      "sha256": "2a42c85434a533d298b7bfc56fb451b2afb09fda4b1be6cf7406244a1a75d8f6",
+      "offsets": "climbmix/train/part-00002.offsets.npy",
+      "offsets_sha256": "5edc39892407140618035bab290fcde80421b8d8bc4b6d52b4eb7b08bea9c1df",
+      "offsets_bytes": 6473184
+    },
+    {
+      "path": "climbmix/train/part-00003.bin",
+      "bytes": 1060013158,
+      "tokens": 530006579,
+      "documents": 670922,
+      "sha256": "87cee291697a1bbc4096c9d14b46910fc399840442e1b15a927f761a165c9f97",
+      "offsets": "climbmix/train/part-00003.offsets.npy",
+      "offsets_sha256": "90e1b5b8e342c93e653acf2b85187643ea1dbdfdbfe1cd931a8c3356d7e61769",
+      "offsets_bytes": 5367512
+    }
+  ],
+  "benchmark_counts": {
+    "arc_easy": 2376,
+    "belebele_de": 900,
+    "belebele_en": 900,
+    "hellaswag": 1024
+  },
+  "benchmark_hashes": {
+    "eng_Latn.jsonl": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+    "deu_Latn.jsonl": "ca04cfec5a865a803dfe70636b6f6c4696efbbfa66f4eb5e8cf89c86b0a74f09"
+  },
+  "scratch": "/cfs/homes/xcyle/domain_mixture_de_8e17"
+}

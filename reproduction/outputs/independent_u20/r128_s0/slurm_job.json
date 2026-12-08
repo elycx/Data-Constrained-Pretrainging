@@ -1,0 +1,29 @@
+{
+  "job_id": "31091_1",
+  "status": "COMPLETED",
+  "submit_command": [
+    "sbatch",
+    "-p",
+    "gpu",
+    "--qos=normal",
+    "-N1",
+    "-n1",
+    "-c8",
+    "--mem=64G",
+    "--gres=gpu:h100:1",
+    "-t",
+    "04:00:00",
+    "--array=0-1%2",
+    "--job-name=independent-u20",
+    "/cfs/software/slurm/session.sbatch",
+    "bash",
+    "reproduction/slurm/independent_u20.sh"
+  ],
+  "log": "/mnt/oss/user/xcyle/project/slurm-31091_1.out",
+  "source_sha256": "51d63fe10fc9463dbcd7e2949bc5ef6f50b4470eed9beeb3e2286a97883ce29c",
+  "exit_code": "0:0",
+  "elapsed": "02:02:26",
+  "alloc_tres": "cpu=8,gres/gpu=1,mem=64G,node=1",
+  "node": "llm-node02",
+  "environment": "/mnt/oss/user/xcyle/project/reproduction/outputs/independent_u20/r128_s0/environment.txt"
+}

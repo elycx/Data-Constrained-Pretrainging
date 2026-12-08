@@ -1,7 +1,69 @@
-.venv/
-__pycache__/
-reproduction/outputs/
+# Allow experiment metadata, reproducible sources, tables, figures, and reports.
+/reproduction/outputs/**
+!/reproduction/outputs/**/
+!/reproduction/outputs/**/*.json
+!/reproduction/outputs/**/*.csv
+!/reproduction/outputs/**/*.tsv
+!/reproduction/outputs/**/*.txt
+!/reproduction/outputs/**/*.md
+!/reproduction/outputs/**/*.yaml
+!/reproduction/outputs/**/*.yml
+!/reproduction/outputs/**/*.toml
+!/reproduction/outputs/**/*.py
+!/reproduction/outputs/**/*.sh
+!/reproduction/outputs/**/*.png
+!/reproduction/outputs/**/*.svg
+!/reproduction/outputs/**/*.pdf
 
-# Slurm job logs and local bytecode
+# Installed environments, tool caches, and machine-local configuration
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Retain job manifests and accounting reports; keep stream logs locally.
 slurm-*.out
-*.pyc
+*.log
+*.tmp
+*.swp
+
+# Model state, datasets, and binary training or evaluation arrays
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.parquet
+*.arrow
+*.npy
+*.npz
+*.f16
+*.f32
+*.f64
+
+# Fitting workspaces also contain JSON, so exclude them after the allowlist.
+/reproduction/outputs/**/data/
+/reproduction/outputs/**/cache/
+/reproduction/outputs/**/fits/
+/reproduction/outputs/**/*_fits/
+/reproduction/outputs/**/mixture_audits/
+/reproduction/outputs/**/backend_check_cpu/
+/reproduction/outputs/**/backend_check_gpu/
+/reproduction/outputs/**/fit_cache.json
+
+# Mutable job state written by trainers and the endpoint watcher.
+/reproduction/outputs/**/progress.json
+/reproduction/outputs/**/endpoint_jobs.json
+
+# The report builder derives this font from the checked-in variable font.
+/reproduction/report/assets/NotoSansSC-Regular.ttf
+/reproduction/report/page-*.png

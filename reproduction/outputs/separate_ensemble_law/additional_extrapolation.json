@@ -1,0 +1,136 @@
+{
+  "slurm_job": "31747",
+  "tests": {
+    "held_largest_k_per_configuration": {
+      "test_n": 57,
+      "gain_metrics": {
+        "RMSE": 0.015018965593428439,
+        "MAE": 0.010834241157574477,
+        "max_abs_error": 0.05917004711294935,
+        "R2": 0.8663687892193184,
+        "min_prediction": 0.08129750005401373
+      },
+      "loss_metrics": {
+        "RMSE": 0.05018081628201464,
+        "MAE": 0.03198234777585248,
+        "max_abs_error": 0.15686529986315634,
+        "R2": 0.975792934039008,
+        "min_prediction": 3.9794461091734967
+      },
+      "gain": {
+        "parameters": {
+          "D": 0.1960385201524831,
+          "snapshot_N_exponent": -0.0924361290722462,
+          "snapshot_R_exponent": 0.18817277977902405,
+          "zeta": 1.1483673112986994,
+          "F": 0.22759493450819485,
+          "deep_N_exponent": 0.12499809632301044,
+          "deep_R_exponent": 0.34648884495588955,
+          "mu": 0.9971901521071738,
+          "eta_M": 0.0,
+          "R_gate_shift": 0.5844195591301659
+        },
+        "free_parameters": [
+          "D",
+          "snapshot_N_exponent",
+          "snapshot_R_exponent",
+          "zeta",
+          "F",
+          "deep_N_exponent",
+          "deep_R_exponent",
+          "mu",
+          "R_gate_shift"
+        ],
+        "success": true,
+        "condition": 165.84533991390276,
+        "active_bounds": {
+          "D": 0,
+          "snapshot_N_exponent": 0,
+          "snapshot_R_exponent": 0,
+          "zeta": 0,
+          "F": 0,
+          "deep_N_exponent": 0,
+          "deep_R_exponent": 0,
+          "mu": 0,
+          "R_gate_shift": 0
+        },
+        "starts": 24,
+        "near_optimal_starts": 24
+      },
+      "selection": {
+        "mode": "constant",
+        "H": 0.014139930802647438,
+        "target_RMSE": 0.01035385871135634
+      },
+      "baseline": "Full strict single-trajectory observations available for these recipes; tests ensemble labels only, not new N/R recipes.",
+      "prior_mu": null
+    },
+    "held_M4_averaging_mu_fixed_paper112": {
+      "test_n": 49,
+      "gain_metrics": {
+        "RMSE": 0.014783180347940973,
+        "MAE": 0.010106578967700999,
+        "max_abs_error": 0.05342730432942733,
+        "R2": 0.9558334886916505,
+        "min_prediction": 0.0
+      },
+      "loss_metrics": {
+        "RMSE": 0.06785725193871946,
+        "MAE": 0.054859863649334234,
+        "max_abs_error": 0.14448506199273137,
+        "R2": 0.9719504135028129,
+        "min_prediction": 4.221897460509414
+      },
+      "gain": {
+        "parameters": {
+          "D": 0.19905161343151856,
+          "snapshot_N_exponent": -0.09351295536244064,
+          "snapshot_R_exponent": 0.18390385016846203,
+          "zeta": 1.1705700876014227,
+          "F": 0.2484325026057265,
+          "deep_N_exponent": 0.0996803821756491,
+          "deep_R_exponent": 0.3291626447090061,
+          "mu": 1.12,
+          "eta_M": 0.0,
+          "R_gate_shift": 0.6449239410296601
+        },
+        "free_parameters": [
+          "D",
+          "snapshot_N_exponent",
+          "snapshot_R_exponent",
+          "zeta",
+          "F",
+          "deep_N_exponent",
+          "deep_R_exponent",
+          "R_gate_shift"
+        ],
+        "success": true,
+        "condition": 167.67532243280735,
+        "active_bounds": {
+          "D": 0,
+          "snapshot_N_exponent": 0,
+          "snapshot_R_exponent": 0,
+          "zeta": 0,
+          "F": 0,
+          "deep_N_exponent": 0,
+          "deep_R_exponent": 0,
+          "R_gate_shift": 0
+        },
+        "starts": 24,
+        "near_optimal_starts": 24
+      },
+      "selection": {
+        "mode": "constant",
+        "H": 0.005466445365754204,
+        "target_RMSE": 0.0023970925855778214
+      },
+      "baseline": "Full strict single-trajectory observations available for these recipes; tests ensemble labels only, not new N/R recipes.",
+      "prior_mu": 1.12
+    }
+  },
+  "notes": [
+    "Largest-k test sees smaller-k observations at the same recipes.",
+    "Only M=1,2,4 observed. Holding M4 leaves just one nonzero training M level, making free F/mu nonidentifiable. Thus mu is fixed to paper1.12 explicitly for this diagnostic.",
+    "No claim of accurate extrapolation to M>4."
+  ]
+}

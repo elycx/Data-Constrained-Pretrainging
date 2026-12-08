@@ -1,0 +1,60 @@
+{
+  "commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "jobs": {
+    "architecture_gate": 38462,
+    "training_array": 38471,
+    "scoring_array": 38475,
+    "report": 38477,
+    "superseded_preflight_attempts": [
+      38455,
+      38456,
+      38463
+    ]
+  },
+  "array_tasks": 18,
+  "parallel_tasks": 3,
+  "resources": {
+    "training": "1 H100, 8 CPUs, 64 GiB, 12h per config; checkpoint/restart enabled",
+    "scoring": "1 H100, 8 CPUs, 64 GiB, 6h per config"
+  },
+  "source_sha256": {
+    "reproduction/shared_prefix/multi_plan.py": "7e5c1fe5dda256b6e989d4c0475a23d6eed0f3ea3cbba3eac5b3edf07f5f8d26",
+    "reproduction/shared_prefix/multi_train.py": "9050d57713ab88a9c6b723f1cf5eb8798e08bcadf09eb830326a5662af6c3b81",
+    "reproduction/shared_prefix/multi_score.py": "22d431bb653615613283f7e8738cc0d5076fdc209a1956d3a558e6fcfc5fceac",
+    "reproduction/outputs/u20_shared_prefix_multi_c3e18/run.sh": "309ba293c50fb4b0d14a07ce8cbd2c2fd1c46f325d2f1b57b2abb5841962177c",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62"
+  },
+  "setting": {
+    "U": 20000000,
+    "C": 3000000000000000000,
+    "M": [
+      2,
+      3
+    ],
+    "I": 4800000000,
+    "shared_prefix_percent": [
+      20,
+      40,
+      60
+    ],
+    "depths": [
+      9,
+      10,
+      11
+    ],
+    "width": 640,
+    "heads": 10,
+    "N": [
+      76431360,
+      81346560,
+      86261760
+    ],
+    "dataset": "reproduction/outputs/u20_n100_b64/data; entire fixed 20M target dataset reshuffled and reused every epoch",
+    "compute_rounding": "shared prefix ends on full epoch; branch endpoint may be partial epoch; total actual FLOPs is within one optimizer-row unit of C"
+  },
+  "notes": [
+    "First architecture gate passed for the original width variants, but width 620/head dimension 62 selected SDPA math path and OOMed before training. Superseded jobs canceled.",
+    "Second preflight attempt was canceled before training progress and its three incomplete checkpoints were removed. Final runs use head dimension 64 and passed architecture gate."
+  ]
+}

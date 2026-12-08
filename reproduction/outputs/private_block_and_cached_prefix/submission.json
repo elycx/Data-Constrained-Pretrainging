@@ -1,0 +1,150 @@
+{
+  "commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv project .venv, BF16 SDPA on H100",
+  "source_sha256": {
+    "reproduction/prefix_freeze_experiments.py": "a032cff2716d5a41eb3f21773cdf7b8a6fe8f0589b2fa8f5737795b39feb26e7",
+    "reproduction/slurm/prefix_freeze_experiments.sh": "5a59351cb3b53a8a296683768f20f210c91557007f9b102cdc729ec6004f288a",
+    "reproduction/outputs/fork20_shared8/trainer.py": "ed9d5cc2fba035f17312122b802ec70f91ac416893ccff4b3f565ab6fc07a61e"
+  },
+  "jobs": {
+    "private_first": {
+      "job": "34919",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "priv-first",
+        "-t",
+        "01:00:00",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/prefix_freeze_experiments.sh",
+        "private_first"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-34919.out"
+    },
+    "private_last": {
+      "job": "34920",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "priv-last",
+        "-t",
+        "01:00:00",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/prefix_freeze_experiments.sh",
+        "private_last"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-34920.out"
+    },
+    "uncached": {
+      "job": "34921",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "freeze-online",
+        "-t",
+        "01:00:00",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/prefix_freeze_experiments.sh",
+        "uncached"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-34921.out"
+    },
+    "cached": {
+      "job": "34922",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "freeze-cache",
+        "-t",
+        "01:30:00",
+        "--dependency=afterok:34921",
+        "--kill-on-invalid-dep=yes",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/prefix_freeze_experiments.sh",
+        "cached"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-34922.out"
+    },
+    "report": {
+      "job": "34923",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "prefix-freeze-report",
+        "-p",
+        "dev",
+        "--qos=dev",
+        "-N1",
+        "-n1",
+        "-c4",
+        "--mem=12G",
+        "-t",
+        "00:20:00",
+        "--dependency=afterok:34919:34920:34921:34922",
+        "--kill-on-invalid-dep=yes",
+        "reproduction/slurm/prefix_freeze_experiments.sh",
+        "report"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-34923.out"
+    }
+  },
+  "retry": {
+    "reason": "Original cache assumed BF16 for both tensors; write each activation in its native dtype.",
+    "source_sha256": {
+      "reproduction/prefix_freeze_experiments.py": "bf009c9e8ed5039b5d225c764edaf9d764e052ab9a92d3f7d6379d415887adcc"
+    },
+    "jobs": [
+      {
+        "id": 34963,
+        "log": "/mnt/oss/user/xcyle/project/slurm-34963.out",
+        "command": "sbatch --parsable -J freeze-cache-retry -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:30:00 /cfs/software/slurm/session.sbatch bash reproduction/slurm/prefix_freeze_experiments.sh cached"
+      },
+      {
+        "id": 34964,
+        "log": "/mnt/oss/user/xcyle/project/slurm-34964.out",
+        "command": "sbatch --parsable -J prefix-freeze-report -p dev --qos=dev -N1 -n1 -c4 --mem=12G -t 00:20:00 --dependency=afterok:34963 --kill-on-invalid-dep=yes reproduction/slurm/prefix_freeze_experiments.sh report"
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "cases": [
+    {
+      "offset_pct": -10,
+      "U": 20000000,
+      "N": 50921472,
+      "M": 1,
+      "depth": 8,
+      "seed": 0,
+      "reference_budget": 500000000000000000,
+      "prefix_flops": 224999719739326464,
+      "actual_train_flops": 238858781186850816,
+      "prefix_rows": 317099,
+      "prefix_epochs": 32.4697088,
+      "transfer_epochs": 64.9394176,
+      "cycle_ends": [
+        326865,
+        336631
+      ],
+      "second_epoch": 34.4697088,
+      "updates": 1404,
+      "warmup_updates": 200,
+      "elr": 0.32969279878155644,
+      "wd": 0.8711900300992278,
+      "lr_multiplier": 0.3784395911234254
+    },
+    {
+      "offset_pct": -5,
+      "U": 20000000,
+      "N": 50921472,
+      "M": 1,
+      "depth": 8,
+      "seed": 0,
+      "reference_budget": 500000000000000000,
+      "prefix_flops": 237499270551306240,
+      "actual_train_flops": 251358331998830592,
+      "prefix_rows": 334715,
+      "prefix_epochs": 34.2735104,
+      "transfer_epochs": 68.5470208,
+      "cycle_ends": [
+        344481,
+        354247
+      ],
+      "second_epoch": 36.2735104,
+      "updates": 1477,
+      "warmup_updates": 200,
+      "elr": 0.3318369451376073,
+      "wd": 0.9028379900833908,
+      "lr_multiplier": 0.3675487172476616
+    },
+    {
+      "offset_pct": 0,
+      "U": 20000000,
+      "N": 50921472,
+      "M": 1,
+      "depth": 8,
+      "seed": 0,
+      "reference_budget": 500000000000000000,
+      "prefix_flops": 249999530919985152,
+      "actual_train_flops": 263858592367509504,
+      "prefix_rows": 352332,
+      "prefix_epochs": 36.0774144,
+      "transfer_epochs": 72.1549312,
+      "cycle_ends": [
+        362098,
+        371864
+      ],
+      "second_epoch": 38.0774144,
+      "updates": 1551,
+      "warmup_updates": 200,
+      "elr": 0.333884148406897,
+      "wd": 0.9339269994813836,
+      "lr_multiplier": 0.35750561724021823
+    },
+    {
+      "offset_pct": 5,
+      "U": 20000000,
+      "N": 50921472,
+      "M": 1,
+      "depth": 8,
+      "seed": 0,
+      "reference_budget": 500000000000000000,
+      "prefix_flops": 262499791288664064,
+      "actual_train_flops": 276358852736188416,
+      "prefix_rows": 369949,
+      "prefix_epochs": 37.8813568,
+      "transfer_epochs": 75.7627136,
+      "cycle_ends": [
+        379715,
+        389481
+      ],
+      "second_epoch": 39.8813568,
+      "updates": 1624,
+      "warmup_updates": 200,
+      "elr": 0.3358430941351429,
+      "wd": 0.964490610043865,
+      "lr_multiplier": 0.34820773850755143
+    },
+    {
+      "offset_pct": 10,
+      "U": 20000000,
+      "N": 50921472,
+      "M": 1,
+      "depth": 8,
+      "seed": 0,
+      "reference_budget": 500000000000000000,
+      "prefix_flops": 274999342100643840,
+      "actual_train_flops": 288858403548168192,
+      "prefix_rows": 387565,
+      "prefix_epochs": 39.6851584,
+      "transfer_epochs": 79.3703168,
+      "cycle_ends": [
+        397331,
+        407097
+      ],
+      "second_epoch": 41.6851584,
+      "updates": 1697,
+      "warmup_updates": 200,
+      "elr": 0.3377215028852391,
+      "wd": 0.99456166335896,
+      "lr_multiplier": 0.33956818900966196
+    }
+  ],
+  "data": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "evaluation": "Validation NLL of the second complete one-epoch cycle",
+  "baseline_training_sha256": "22e68211d737d3e54e3a05f4e3ac9f2dcbd05cc741eba08120d5a7c2b60564bb",
+  "reused_baseline_snapshot": {
+    "index": 1,
+    "update": 1551,
+    "row": 371864,
+    "epoch": 38.0774144,
+    "calib": {
+      "tokens": 2097152,
+      "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_c5e17_cycle_peak/original/snapshot_001_calib_logp.f32",
+      "dtype": "float32",
+      "sha256": "70491d606ceedb003ccfa13d571fd9f9964fe14a882f4b4d2f9a2a49b37c70f0",
+      "nll": 4.211846947678559
+    },
+    "val": {
+      "tokens": 9998336,
+      "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_c5e17_cycle_peak/original/snapshot_001_val_logp.f32",
+      "dtype": "float32",
+      "sha256": "c2fec346d881e5417d67e3c64abb318bad7b9de77052e8b3ba0a61b06a901cff",
+      "nll": 4.171438705615889
+    }
+  }
+}

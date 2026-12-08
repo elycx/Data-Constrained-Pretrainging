@@ -1,0 +1,67 @@
+{
+  "slurm_job": "31737",
+  "aggregate": {
+    "power": {
+      "curves": 57,
+      "curve_balanced_train_RMSE": 0.001648457460739368,
+      "tail_test_curves": 46,
+      "curve_balanced_tail_RMSE": 0.003441428967175933
+    },
+    "exponential": {
+      "curves": 57,
+      "curve_balanced_train_RMSE": 0.0037448808811941276,
+      "tail_test_curves": 46,
+      "curve_balanced_tail_RMSE": 0.006480573848878745
+    },
+    "rational": {
+      "curves": 57,
+      "curve_balanced_train_RMSE": 0.0019324557456471666,
+      "tail_test_curves": 46,
+      "curve_balanced_tail_RMSE": 0.004091645444438024
+    },
+    "variance": {
+      "curves": 57,
+      "curve_balanced_train_RMSE": 0.005251569442897554,
+      "tail_test_curves": 46,
+      "curve_balanced_tail_RMSE": 0.00790150457605265
+    },
+    "log": {
+      "curves": 57,
+      "curve_balanced_train_RMSE": 0.025240929973486082,
+      "tail_test_curves": 46,
+      "curve_balanced_tail_RMSE": 0.04901614930912914
+    }
+  },
+  "by_M": {
+    "1": {
+      "curves": 21,
+      "median_power_exponent": 1.0180361191412228,
+      "power_exponent_range": [
+        0.7995676136858588,
+        3.929140624729212
+      ]
+    },
+    "2": {
+      "curves": 21,
+      "median_power_exponent": 1.2831092864286808,
+      "power_exponent_range": [
+        0.9549711383566365,
+        4.999999999999995
+      ]
+    },
+    "4": {
+      "curves": 15,
+      "median_power_exponent": 1.4048614092546774,
+      "power_exponent_range": [
+        1.1141127180897838,
+        1.6502983324349751
+      ]
+    }
+  },
+  "notes": [
+    "Dense calibration curves, not independent validation.",
+    "Tail test fits first60% of observed k values and predicts remaining40%, only curves with at least7 distinct actual k.",
+    "Balanced over curves, not over all path points.",
+    "Short curves do not identify the asymptote; exponent variation can reflect candidate coverage."
+  ]
+}

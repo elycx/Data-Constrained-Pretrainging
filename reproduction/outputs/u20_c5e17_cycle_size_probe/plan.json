@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "U": 20000000,
+      "N": 39395328,
+      "M": 1,
+      "depth": 7,
+      "seed": 0,
+      "reference_budget": 500000000000000000,
+      "prefix_flops": 237069988910727168,
+      "actual_train_flops": 247792671365922816,
+      "prefix_rows": 431837,
+      "prefix_epochs": 44.2184192,
+      "transfer_epochs": 88.4368384,
+      "reference_epochs": 93.2601984,
+      "cycle_ends": [
+        441603,
+        451369
+      ],
+      "second_epoch": 46.2184192,
+      "updates": 1882,
+      "warmup_updates": 200,
+      "elr": 0.31893908835546536,
+      "wd": 0.9644905778514519,
+      "lr_multiplier": 0.3306813935559124
+    },
+    {
+      "U": 20000000,
+      "N": 64806912,
+      "M": 1,
+      "depth": 9,
+      "seed": 0,
+      "reference_budget": 500000000000000000,
+      "prefix_flops": 289569043119734784,
+      "actual_train_flops": 307248751754477568,
+      "prefix_rows": 319907,
+      "prefix_epochs": 32.757248,
+      "transfer_epochs": 65.514496,
+      "reference_epochs": 56.5619712,
+      "cycle_ends": [
+        329673,
+        339439
+      ],
+      "second_epoch": 34.757248,
+      "updates": 1415,
+      "warmup_updates": 200,
+      "elr": 0.3525409607892803,
+      "wd": 0.9644901867208905,
+      "lr_multiplier": 0.36552052643258315
+    }
+  ],
+  "data": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "anchor_spec": {
+    "offset_pct": 5,
+    "U": 20000000,
+    "N": 50921472,
+    "M": 1,
+    "depth": 8,
+    "seed": 0,
+    "reference_budget": 500000000000000000,
+    "prefix_flops": 262499791288664064,
+    "actual_train_flops": 276358852736188416,
+    "prefix_rows": 369949,
+    "prefix_epochs": 37.8813568,
+    "transfer_epochs": 75.7627136,
+    "cycle_ends": [
+      379715,
+      389481
+    ],
+    "second_epoch": 39.8813568,
+    "updates": 1624,
+    "warmup_updates": 200,
+    "elr": 0.3358430941351429,
+    "wd": 0.964490610043865,
+    "lr_multiplier": 0.34820773850755143
+  },
+  "anchor_manifest": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_c5e17_cycle_compute_curve/prefix_+5/complete.json",
+  "anchor_sha256": "1e6cb6f85a412c4850747d30b30f8de393a15f9df1e4fc9c9fd8e37b18edfce9",
+  "anchor_snapshot": {
+    "cycle": 2,
+    "row": 389481,
+    "update": 1624,
+    "epoch": 39.8813568,
+    "val": {
+      "tokens": 9998336,
+      "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_c5e17_cycle_compute_curve/prefix_+5/cycle_2_validation_logp.f32",
+      "dtype": "float32",
+      "sha256": "9f97a770dadf3737270d95ca43c304c2e4604159d4314ace7c1fb790feeedf81",
+      "nll": 4.156731302106979
+    }
+  },
+  "evaluation": "Validation NLL of the second complete one-epoch cycle"
+}

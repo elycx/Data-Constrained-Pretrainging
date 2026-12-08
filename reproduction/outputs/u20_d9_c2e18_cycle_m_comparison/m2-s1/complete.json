@@ -1,0 +1,1131 @@
+{
+  "identity": {
+    "spec": {
+      "depth": 9,
+      "N": 64806912,
+      "row_flops": 905166323712,
+      "decode_flops": 158092851,
+      "U": 20000000,
+      "M": 1,
+      "seed": 1,
+      "target_prefix_flops": 550000000000000000,
+      "prefix_rows": 605492,
+      "prefix_flops": 548070967677026304,
+      "prefix_epochs": 62.0,
+      "transfer_epochs": 124.0,
+      "reference_epochs": 113.1240064,
+      "reference_budget": 1000000000000000000,
+      "actual_train_flops": 999999694280982528,
+      "cycle_ends": [
+        615258,
+        625024,
+        634790,
+        644556,
+        654322,
+        664088,
+        673854,
+        683620,
+        693386,
+        703152,
+        712918,
+        722684,
+        732450,
+        742216,
+        751982,
+        761748,
+        771514,
+        781280,
+        791046,
+        800812,
+        810578,
+        820344,
+        830110,
+        839876,
+        849642,
+        859408,
+        869174,
+        878940,
+        888706,
+        898472,
+        908238,
+        918004,
+        927770,
+        937536,
+        947302,
+        957068,
+        966834,
+        976600,
+        986366,
+        996132,
+        1005898,
+        1015664,
+        1025430,
+        1035196,
+        1044962,
+        1054728,
+        1064494,
+        1074260,
+        1084026,
+        1093792,
+        1103558,
+        1104769
+      ],
+      "complete_cycles": 51,
+      "updates": 4620,
+      "warmup_updates": 200,
+      "elr": 0.3805677556335985,
+      "wd": 1.4695130208772416,
+      "lr_multiplier": 0.2589754226243021
+    },
+    "data": {
+      "train": {
+        "tokens": 20000000,
+        "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+      },
+      "val": {
+        "tokens": 10000000,
+        "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+      },
+      "calib": {
+        "tokens": 2098374,
+        "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+      }
+    },
+    "torch": "2.14.0+cu130",
+    "attention": "SDPA",
+    "sha256": {
+      "reproduction/cycle_compute_curve.py": "2fa2f0fa0af772ec92c683c20da1310579c2175c62aa5ef83b9d65e60c35019c",
+      "reproduction/cim_high/cim_train.py": "fde36796106027e09782893a55f55e5399dc88a71a2ce65d3c4705b19a191075",
+      "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+      "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+      "reproduction/cycle_budget_d9_m.py": "554af7489deb0011d3cca73a25040267ac04b818f2129afbec78e5abd676a361",
+      "reproduction/cycle_budget_followup.py": "d67479c471fa9790d953a28383d53b0552847c4177afd607fe5fb684ec19ec83",
+      "reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/plan.json": "04d34df57eb5c251fd09e0293af35f98841aff0028aa466e5591ffb9675a1b45"
+    },
+    "calibration": true
+  },
+  "updates": 4620,
+  "snapshots": [
+    {
+      "cycle": 1,
+      "row": 615258,
+      "update": 2564,
+      "epoch": 63.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_1_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "141a9dd0693e2e65ed3e5217cdcefc09e6ea5ec9a0ead1bb5b141de17b4bee19",
+        "nll": 4.163787895217633
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_1_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "a9fe8464bb0952bda55ea7188877ca7e08613cd8433556418f628f24fb69ad97",
+        "nll": 4.125312049939518
+      }
+    },
+    {
+      "cycle": 2,
+      "row": 625024,
+      "update": 2605,
+      "epoch": 64.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_2_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "104a6b1b879b8824c7da79c89208c1c0e7c0b6122befef96e0b5581d1da3290c",
+        "nll": 4.158121475463439
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_2_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "784df8df4f76bc5849b38222590228f608c6546593c266604cd8aa951dcd8736",
+        "nll": 4.1181271056952236
+      }
+    },
+    {
+      "cycle": 3,
+      "row": 634790,
+      "update": 2646,
+      "epoch": 65.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_3_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "12f735b1e30059bd1f2c127f9762b144fa09e4c9e405408b7d7eb39f23df2b1c",
+        "nll": 4.154236870779433
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_3_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "af242eac5eddbfdc49b64850bca704acac3cc4fd749a2271a79a5ffe582a1c1a",
+        "nll": 4.11384110390067
+      }
+    },
+    {
+      "cycle": 4,
+      "row": 644556,
+      "update": 2687,
+      "epoch": 66.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_4_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "869bdfe4a3efc86803063b5e22771fa319e335418f02cb2cf261da650bd39aff",
+        "nll": 4.155076602342777
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_4_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "fe41130f8bd10159e2c7f82928fa63dfd0ee3e4d88362cc635ab3035cfe22c7b",
+        "nll": 4.115139695007813
+      }
+    },
+    {
+      "cycle": 5,
+      "row": 654322,
+      "update": 2728,
+      "epoch": 67.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_5_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "4471184348f3b6f8179c5f8c63a2e2125cbfd1e67a72077c732d903fdabcad92",
+        "nll": 4.1552967960170175
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_5_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "fec6ae221b67590ed7acf35f9c1a67f9eebb4513eb23371b6563e402890f6d3c",
+        "nll": 4.115581630276639
+      }
+    },
+    {
+      "cycle": 6,
+      "row": 664088,
+      "update": 2769,
+      "epoch": 68.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_6_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "bd94b89782a90ed51f36d8ec27437ca1d0993e0d6507e50efa36b33b6f430f94",
+        "nll": 4.158542830081401
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_6_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "c8ecc0afe28a597b713fac72be4f8f42eb6a1bbb7b6fb06715cbbce901bf560a",
+        "nll": 4.118015524661798
+      }
+    },
+    {
+      "cycle": 7,
+      "row": 673854,
+      "update": 2810,
+      "epoch": 69.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_7_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "e5b69efee4664126521668c9e9938d555b6eb459a61fcfe35b8ce424df9bf0f5",
+        "nll": 4.158847795057675
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_7_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "2fc3b69de930c31f50c949fa997f058df4bbff3e551bc5a23d161c1e694847ae",
+        "nll": 4.118314087807074
+      }
+    },
+    {
+      "cycle": 8,
+      "row": 683620,
+      "update": 2851,
+      "epoch": 70.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_8_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "2be85d993beb3d4bc564ca6ec47c2611b05a9fe24aee3588e03bd5625cfb9878",
+        "nll": 4.160455086537638
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_8_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "fc2939189e8777669249efa3f5bc070d7f092c90b24a393d6cfc604c11b20cc7",
+        "nll": 4.119735556138699
+      }
+    },
+    {
+      "cycle": 9,
+      "row": 693386,
+      "update": 2892,
+      "epoch": 71.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_9_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "80bcdeec1f25a499153442ea1118181cab6e3049c08989e3e03666f5bd68a296",
+        "nll": 4.159146299655213
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_9_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "cd1ff965787c224525ae2ba47d31f1c055e4ccfd4a9d966f5f3c81c0abde5529",
+        "nll": 4.118491914455618
+      }
+    },
+    {
+      "cycle": 10,
+      "row": 703152,
+      "update": 2933,
+      "epoch": 72.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_10_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "3e3f670487ccef03f54a81768f8704a4286beca13d5f7bdab4e3bbec8158a27f",
+        "nll": 4.159442046081404
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_10_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "3a59b1412e27a8fc8fefd498ea3dbe712e09b2e7fc355023ac114754085c0aed",
+        "nll": 4.118361904030839
+      }
+    },
+    {
+      "cycle": 11,
+      "row": 712918,
+      "update": 2974,
+      "epoch": 73.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_11_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "b0ca35e58d8d641c127e30fb2b9b85a2494cf4e0f403229478d1b8314d3d021d",
+        "nll": 4.159166478406768
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_11_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "322d78496839542151ee490cc2a000cd641c26c7d33a35ccd5201f3d03635d8e",
+        "nll": 4.118693335748076
+      }
+    },
+    {
+      "cycle": 12,
+      "row": 722684,
+      "update": 3015,
+      "epoch": 74.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_12_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "27988ac11734b81a4a9c50833ce462917252d0a1eff70bab3bbac48d88cdbf80",
+        "nll": 4.1587252040394755
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_12_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "05bb564f45be097cc7a72b44340cc1403f5a135e7e2be4007696110f9c81e937",
+        "nll": 4.118435379021045
+      }
+    },
+    {
+      "cycle": 13,
+      "row": 732450,
+      "update": 3056,
+      "epoch": 75.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_13_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "f517ea8cf87138b9e195d61395545bfea2650c5a798dd717685926a5a52fb2fa",
+        "nll": 4.158244468291699
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_13_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "397578d67dfc5b77cc5d0258ce203703790f267a0b9541e49bfd5e7953d87ddc",
+        "nll": 4.117163925454078
+      }
+    },
+    {
+      "cycle": 14,
+      "row": 742216,
+      "update": 3097,
+      "epoch": 76.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_14_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "d89ee9d39d5a0654bce732e5591e38aeb4b4ca6acbe5126554e692040137ad94",
+        "nll": 4.158841876577704
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_14_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "2260e90bfe554de48e6a4c49c2bf611b13391f4edd986f80047229a55f6fa694",
+        "nll": 4.118176992028746
+      }
+    },
+    {
+      "cycle": 15,
+      "row": 751982,
+      "update": 3138,
+      "epoch": 77.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_15_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "e7a363bb5a3e04a9eea45b7d2a352cfc1b062518807ab8e8fb6af1e281210562",
+        "nll": 4.1586051506675945
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_15_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "586c6b8d9678e59cfeae395c01b336e38094386bbd7f83f5dff5779ad233df5c",
+        "nll": 4.118869090604433
+      }
+    },
+    {
+      "cycle": 16,
+      "row": 761748,
+      "update": 3179,
+      "epoch": 78.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_16_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "5bc3d1163cc9172fa16f205b8a6f7b574e574cbacde96db0d9861ba0e971f963",
+        "nll": 4.1568607905511845
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_16_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "b8751cf39be2f965d37b35023610b658b3b4a902312f91a7548186b250674a4b",
+        "nll": 4.116747037016981
+      }
+    },
+    {
+      "cycle": 17,
+      "row": 771514,
+      "update": 3220,
+      "epoch": 79.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_17_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "6f42e17203c84d51194a7f8dc4d94b3cb05be9572ddbfb7b7f1bd1ac60514908",
+        "nll": 4.158358638649039
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_17_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "3e30f59ff6f844d980108bd885d75b8f9fa1e18421349650c02e123051040231",
+        "nll": 4.11809419198553
+      }
+    },
+    {
+      "cycle": 18,
+      "row": 781280,
+      "update": 3261,
+      "epoch": 80.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_18_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "901d421cae80adbcb1ba696695baebe642e322fcf4b92a61a801beee2b7f34c5",
+        "nll": 4.157398385239317
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_18_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "51862bb89a7b2d2d5b9792680ff952979bac82132f206506f58d452ca8c7fb5d",
+        "nll": 4.117408389111499
+      }
+    },
+    {
+      "cycle": 19,
+      "row": 791046,
+      "update": 3302,
+      "epoch": 81.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_19_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "e166b3a851b722c4c2077c3333e94874fa0976786376a8ec8a623b8464c19503",
+        "nll": 4.160300571544371
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_19_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "42e5e241b37e9336910e9f883034a0599dcc6ee2fcfb865266cd475bef3c6465",
+        "nll": 4.11886727623355
+      }
+    },
+    {
+      "cycle": 20,
+      "row": 800812,
+      "update": 3343,
+      "epoch": 82.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_20_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "bcf1109cb33509fb36d9f80fca8d611899c613c977532b357725e6c54626856d",
+        "nll": 4.15901390309179
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_20_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "21604cbba1e3123149dc73e724e3e9217b26960a702b3bffd3da5decb49494f0",
+        "nll": 4.118666858431819
+      }
+    },
+    {
+      "cycle": 21,
+      "row": 810578,
+      "update": 3384,
+      "epoch": 83.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_21_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "fa579afb606fd5c3f4b2ac7b1ba8eedb058a8faf4b8a9a7482615541e4dc9a2a",
+        "nll": 4.160839232469883
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_21_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "a15a592110383fca052688e2d4dc17fb7ca350502085f8eefc3ed30bcb6fb8c5",
+        "nll": 4.120715366183629
+      }
+    },
+    {
+      "cycle": 22,
+      "row": 820344,
+      "update": 3425,
+      "epoch": 84.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_22_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "810dec3a143ca9a1e648ce402b4f2f9021cfbdfbc0fba35165dadd42b46c1383",
+        "nll": 4.159262216809379
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_22_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "7a91b3e315501c4c9aa311f3cab81cdcfb9249f7130cf449ffa4259ec7522a29",
+        "nll": 4.119069165962558
+      }
+    },
+    {
+      "cycle": 23,
+      "row": 830110,
+      "update": 3466,
+      "epoch": 85.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_23_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "5ff04193744aa1cd664e7b4740a55159abbf1396dbed9d83fe8a2cebc41d2739",
+        "nll": 4.159231038580449
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_23_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "2339f548af0fb02e2ba3b5f9a48a6177a4c531902cc2a813ed272201cae1eb7d",
+        "nll": 4.118792620435385
+      }
+    },
+    {
+      "cycle": 24,
+      "row": 839876,
+      "update": 3507,
+      "epoch": 86.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_24_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "c8449dd6b954fe6e6f7e0830e7006d80ef491e2dabab9cf3f2cc0060e49f5afd",
+        "nll": 4.1588443410934595
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_24_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "938fc14b9b8fee335c4068e6e90fbadb680879626d7dad766451163f2ef5f5a7",
+        "nll": 4.1180840252770485
+      }
+    },
+    {
+      "cycle": 25,
+      "row": 849642,
+      "update": 3548,
+      "epoch": 87.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_25_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "c3e3348f31b9f3a8a7be6be258ccd26aef7ac2af60f14f4987ad2c19b755d42c",
+        "nll": 4.16042532364397
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_25_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "1c7f99f718980c2e06b0e13b42284e100c83ed07335da7c9dd25a92e906e582b",
+        "nll": 4.119575489810047
+      }
+    },
+    {
+      "cycle": 26,
+      "row": 859408,
+      "update": 3589,
+      "epoch": 88.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_26_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "272744b907b4613bf50a3b3564fc7606fb8fbf138bb40428592dae34b327fb42",
+        "nll": 4.159003204493924
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_26_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "5eece4802b54efc6234f565f3e6964c8e9a7984ccaa8383f5f533782c3b3d6b6",
+        "nll": 4.118772073763381
+      }
+    },
+    {
+      "cycle": 27,
+      "row": 869174,
+      "update": 3630,
+      "epoch": 89.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_27_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "06cd1a7a549cd29060acce070910a242822fd673893ba57dafeef7a165b5cabe",
+        "nll": 4.161781415586409
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_27_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "56bd399fe8b6e5938c591ff45888c253bb7fd72e38372fe2d27928339e8a9871",
+        "nll": 4.120964359264379
+      }
+    },
+    {
+      "cycle": 28,
+      "row": 878940,
+      "update": 3671,
+      "epoch": 90.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_28_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "40f95ec8a9f5672a7d0cfa9179a303fcbeb2ff74a16b5f77f2f43e7684ab42a7",
+        "nll": 4.159939022101865
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_28_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "5748bf6760309863d17b5b2f2d6d96bd5eb1842613482edf0d6e2c0208a2df18",
+        "nll": 4.119057692068321
+      }
+    },
+    {
+      "cycle": 29,
+      "row": 888706,
+      "update": 3712,
+      "epoch": 91.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_29_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "452964817218245b259fec76ce1a845bae82f36d05dd700d3d91d6bf9f3216df",
+        "nll": 4.162411308304851
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_29_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "220693707216a194c8f1f96a41086c1ff37d6f1088610ae4e7aa8345c2cb63cc",
+        "nll": 4.120995624283906
+      }
+    },
+    {
+      "cycle": 30,
+      "row": 898472,
+      "update": 3753,
+      "epoch": 92.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_30_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "c94162378af69fb02a49d9a382e22e88a85a3c07fac62871ee34ed40493ef8ce",
+        "nll": 4.161128293152815
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_30_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "cd5251d2bae97e4ee4f9a79fcabe67557202d087dd06ddd5ecd7906d4191996c",
+        "nll": 4.119340461693219
+      }
+    },
+    {
+      "cycle": 31,
+      "row": 908238,
+      "update": 3794,
+      "epoch": 93.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_31_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "f05c8beffe32b30733efaba86bdfbc0879763790246d383f637c76a354cf1541",
+        "nll": 4.161252216116343
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_31_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "e6606947d942c25e1a4f51afef55f9401ffc15f199e41d2509367137c01ff1e2",
+        "nll": 4.119598866729232
+      }
+    },
+    {
+      "cycle": 32,
+      "row": 918004,
+      "update": 3835,
+      "epoch": 94.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_32_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "2d06b6ef82bd31acca99dac69e68ad905773209e4f5ab16b80cc8d295cb6cb05",
+        "nll": 4.1621506665065615
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_32_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "a6825e6f328903f3a46b379b8a38f0c33ac8ec941b2098e045f6bfc517e2f39f",
+        "nll": 4.121110085736632
+      }
+    },
+    {
+      "cycle": 33,
+      "row": 927770,
+      "update": 3876,
+      "epoch": 95.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_33_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "ba438f8316ea4b20ee0f76d58e9647bf7c630fe7b0fb9027107756e8694c75f3",
+        "nll": 4.162507662650983
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_33_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "aedce158c7ea091364ee8fbc1cf57b186a4780445e705686dbe64fb0b629a34b",
+        "nll": 4.121182533227821
+      }
+    },
+    {
+      "cycle": 34,
+      "row": 937536,
+      "update": 3917,
+      "epoch": 96.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_34_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "de71cb0ebbac61b09b35db2cb035eb10a681ffa46dbba6f6094f6425cf54de3d",
+        "nll": 4.161487613765811
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_34_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "64f48520d0930d241da4ef801d339bc05b83f165cf74dc0a3d49f8455e039705",
+        "nll": 4.120349211540396
+      }
+    },
+    {
+      "cycle": 35,
+      "row": 947302,
+      "update": 3958,
+      "epoch": 97.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_35_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "25c329509c5531ad82b9d5a99c85a92a2e5543204c9ad0dd116d01570088a881",
+        "nll": 4.162885784073707
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_35_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "2e7a9cb404c8ecbe608326b732a0585ba95d854abcc7ebb508fea42db6949db4",
+        "nll": 4.121411948540524
+      }
+    },
+    {
+      "cycle": 36,
+      "row": 957068,
+      "update": 3999,
+      "epoch": 98.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_36_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "07a5cddeda1943395f453563d55a0ca47a5a0ce25b11f529a2462ca59e608604",
+        "nll": 4.161974350665808
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_36_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "2503f1d4e14550da1ca5e9d0ccba8d8606094475b6b27f9fedc348911986e875",
+        "nll": 4.120845084397671
+      }
+    },
+    {
+      "cycle": 37,
+      "row": 966834,
+      "update": 4040,
+      "epoch": 99.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_37_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "3eaa9fddf26c30f56e976a5e43d7f93c3124013265b50313806287c09eeff335",
+        "nll": 4.161449043830511
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_37_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "186584ca69cbaeeb2772e93cafbc92118febb58c13c16d7375c86245bc0be6f9",
+        "nll": 4.120309047464394
+      }
+    },
+    {
+      "cycle": 38,
+      "row": 976600,
+      "update": 4081,
+      "epoch": 100.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_38_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "ce8bc4c26f217a60fb281e06b790d2f29e13a436d8d96ad73dc7760c1bd960da",
+        "nll": 4.16248535204053
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_38_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "2be923c41223592d53734eb1a8716c780df4750a9f248980549472f0f7e97250",
+        "nll": 4.1207904839865535
+      }
+    },
+    {
+      "cycle": 39,
+      "row": 986366,
+      "update": 4122,
+      "epoch": 101.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_39_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "f584a1d21ea1a0a601dc727b337c28e94140bf3ed7a5592e4a3c3bbd319571d3",
+        "nll": 4.162040407548363
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_39_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "01dfae821c11b76e9b220179607e538e8b02e1d6b98939d1a6166b345c634757",
+        "nll": 4.1207422809661045
+      }
+    },
+    {
+      "cycle": 40,
+      "row": 996132,
+      "update": 4163,
+      "epoch": 102.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_40_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "17fd8e295ef72e8b151ee72e7de02adf71e385cfd5a78ae9a4c4aa735f29702e",
+        "nll": 4.161503652024672
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_40_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "026d5c090166f48fb1b13f6c3c8c91499f8820aa3905bfa59d0d5af4f09b4ee3",
+        "nll": 4.12021542813361
+      }
+    },
+    {
+      "cycle": 41,
+      "row": 1005898,
+      "update": 4204,
+      "epoch": 103.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_41_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "45c562c93bc2519b7fc82e6ecde48d643d4b8c9f22bf3f4ab4d38bc2ba9ce025",
+        "nll": 4.1607900434838925
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_41_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "b41f5eed3835a660bd68eb8f2189b2fd2005a567efb2fbdf12f6ebf099d0b486",
+        "nll": 4.120054257053492
+      }
+    },
+    {
+      "cycle": 42,
+      "row": 1015664,
+      "update": 4245,
+      "epoch": 104.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_42_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "0c07a1c38f69b82b559da40d3f1743a19b074c8db43c862dc412dbb54bf4411a",
+        "nll": 4.16237383596729
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_42_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "b4889af7f3df76d40752e507abdde6043f1b7a848803dd14aa28910b1154320b",
+        "nll": 4.120974870133205
+      }
+    },
+    {
+      "cycle": 43,
+      "row": 1025430,
+      "update": 4286,
+      "epoch": 105.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_43_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "359e564b925d2f0d43f1d21835feb1d6eb39e16ab415d79ea10b87eae35f50db",
+        "nll": 4.160881569194561
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_43_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "482a20657bf4f974dba96c8f5006d298c056b32dc72203599178fbf59abb6446",
+        "nll": 4.119883721650146
+      }
+    },
+    {
+      "cycle": 44,
+      "row": 1035196,
+      "update": 4327,
+      "epoch": 106.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_44_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "6afe09af584f0852f4a9c36a3237cd1ed3253f1a57fc12e8a2451f5e8f68effe",
+        "nll": 4.162162137755253
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_44_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "1a19dc815aac13122b2694cdc92cfae024b5fbc06039c7b6b6e8702a2971f227",
+        "nll": 4.121593696917873
+      }
+    },
+    {
+      "cycle": 45,
+      "row": 1044962,
+      "update": 4368,
+      "epoch": 107.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_45_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "5c2657d111e794f3ba9f3269042e15df2651d82341f08def445210c65db122b3",
+        "nll": 4.165566795917075
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_45_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "673f381f1f4817edca6fbc601e730c0766b696453ba003839e21630512fcaa6e",
+        "nll": 4.124519741566855
+      }
+    },
+    {
+      "cycle": 46,
+      "row": 1054728,
+      "update": 4409,
+      "epoch": 108.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_46_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "6feace10ac6a09e6b626e6898560afcafa1c4434baa9da772da24f5ec6ae3904",
+        "nll": 4.1651191953090425
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_46_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "3b0b4ecc078fe5ed75c70b6e27ff90286a9ac33df8275de426d340a157993b11",
+        "nll": 4.122995432015809
+      }
+    },
+    {
+      "cycle": 47,
+      "row": 1064494,
+      "update": 4450,
+      "epoch": 109.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_47_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "5d0441ab0d27aba1317eb9f90cfcdaf9dd6c89bbd5f9854f6baa15962985f569",
+        "nll": 4.164936664115169
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_47_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "100f0b5ec8da9e2aa94b7bf77e99ceb5b339f6552121678ff8314c81709f4883",
+        "nll": 4.123419775793078
+      }
+    },
+    {
+      "cycle": 48,
+      "row": 1074260,
+      "update": 4491,
+      "epoch": 110.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_48_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "99974c418594a191a6af6d5a62dc8ad47906badc29ff8abdfa6f1c628925f4e9",
+        "nll": 4.163955024800806
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_48_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "d415914c015326ef04550f1f8411d9139212cdfcf66080eb5d2cf74877e6fef1",
+        "nll": 4.123624857615307
+      }
+    },
+    {
+      "cycle": 49,
+      "row": 1084026,
+      "update": 4532,
+      "epoch": 111.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_49_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "482f9f3f45812a60767e9b0610203ce41e41d9810077f8f83943cab516364936",
+        "nll": 4.163097974820411
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_49_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "9fc6869799826407d0c48e08675a181fd894d76147a9740ba00ac42f3035eb5b",
+        "nll": 4.12211453229144
+      }
+    },
+    {
+      "cycle": 50,
+      "row": 1093792,
+      "update": 4573,
+      "epoch": 112.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_50_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "14d51511f68c2ac25de94db983b4225c67fe66cc06eaea30de936b8b8e5eec9e",
+        "nll": 4.1641350458646835
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_50_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "4862f6ff1b9779cc4af0015718be87ac5bf75e42ea07ec01792da3a1726d2ec2",
+        "nll": 4.122029559034829
+      }
+    },
+    {
+      "cycle": 51,
+      "row": 1103558,
+      "update": 4614,
+      "epoch": 113.0,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_51_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "035a694df03f423d2bcb2381902543224fd92495f12472da3306f352b361c074",
+        "nll": 4.164108719013702
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/m2-s1/cycle_51_validation_logp.f32",
+        "dtype": "float32",
+        "sha256": "f74a81d87f519abf16c024ffd6e993984e1c9e8d0fa3797ad7703b742c0ab41d",
+        "nll": 4.12249140792139
+      }
+    }
+  ],
+  "elapsed_seconds": 5478.603554820642
+}

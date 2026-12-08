@@ -1,0 +1,19 @@
+2026-12-03T18:10:59+08:00
+Command: sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:15:00 --signal=TERM@90 --job-name=u20-2ep-wd1 /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch_wd1/run.sh train 
+Project commit: 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit: 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv + project .venv, torch 2.14.0+cu130
+Shared prefix checkpoint (Slurm 40204), baseline WD ramp experiment (Slurm 41075/41088/41089)
+a41fd4e02cda703659a49e7f3731bb0af60fb2dbc0b9c1d754955038d4b3e8a3  reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch_wd1/run.sh
+4c395f3a6b20f03e0eee6066cd715f4272b2654c4de68ce6e85310e0129460c1  reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch_wd1/source/train_plateau_decay.py
+99623d30cf50b08a06ac9059598ecafe0d961cc8614915413baf33946436f138  reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch_wd1/source/cycle_spec.py
+Submitted batch job 41156
+Log: /mnt/oss/user/xcyle/project/slurm-41156.out
+
+Scoring command: sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=24G -t 00:45:00 --dependency=afterok:41156 --kill-on-invalid-dep=yes --job-name=u20-2ep-wdscore /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch_wd1/run.sh compare 
+59d6625b59ec6596d10504fa64fb0621b7f8ca9667854c428528181ffa7fa0d0  reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch_wd1/source/compare_plateau_decay.py
+dad4fcd912e0ed5d22f795bc87ce7c7b194551a49ec9e930258b10500724684d  reproduction/outputs/u20_c5e17_cycle_peak/source/fit.py
+f0027098017b1728931f1b8893d3f08e64840b8aacb617cb9f3c1d9352b072aa  reproduction/outputs/u20_c5e17_cycle_peak/source/report.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+Submitted batch job 41158
+Scoring log: /mnt/oss/user/xcyle/project/slurm-41158.out

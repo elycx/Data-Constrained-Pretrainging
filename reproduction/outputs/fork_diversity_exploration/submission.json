@@ -1,0 +1,94 @@
+{
+  "commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv project .venv, BF16 SDPA on H100",
+  "source_sha256": {
+    "reproduction/fork_explore.py": "ccf040b86a5e09120341849d16480681acb520ad78278988ba0af3714bdc74bd",
+    "reproduction/prefix_freeze_experiments.py": "7f1d6182f0a4232a087c43c9b2091db905d2366d9debdb75051fb47852d4d108",
+    "reproduction/slurm/fork_explore.sh": "dce7afa394e42ce6a0d4a8c4272cfa9150e9f304ef1d03a042fd0bce2c6596a8"
+  },
+  "array_order": [
+    "tail1",
+    "tail2",
+    "tail3",
+    "tail1_balanced",
+    "reverse_steps",
+    "tail1_reverse_steps",
+    "tail1_fork_perturb"
+  ],
+  "jobs": {
+    "train": {
+      "id": "35098",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "fork-explore",
+        "-t",
+        "00:45:00",
+        "--array=0-6%2",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=48G",
+        "--gres=gpu:h100:1",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/fork_explore.sh",
+        "train"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-35098_<task>.out"
+    },
+    "screen": {
+      "id": "35099",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "fork-explore-score",
+        "-p",
+        "dev",
+        "--qos=dev",
+        "-N1",
+        "-n1",
+        "-c4",
+        "--mem=12G",
+        "-t",
+        "00:20:00",
+        "--dependency=afterok:35098",
+        "--kill-on-invalid-dep=yes",
+        "reproduction/slurm/fork_explore.sh",
+        "screen"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-35099.out"
+    },
+    "confirm": {
+      "id": "35100",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "fork-explore-confirm",
+        "-t",
+        "01:30:00",
+        "--dependency=afterok:35099",
+        "--kill-on-invalid-dep=yes",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=48G",
+        "--gres=gpu:h100:1",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/fork_explore.sh",
+        "confirm"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-35100.out"
+    }
+  }
+}

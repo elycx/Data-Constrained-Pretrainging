@@ -1,0 +1,351 @@
+{
+  "primary": "equal weights on probabilities; mean NLL over two seed assignments",
+  "same_trajectory": "mean within-seed pair NLL over seeds 0 and 1; 16+16 is a single snapshot",
+  "training": "common 32-epoch parent recipe, one identical LR cycle until each recorded endpoint",
+  "rows": [
+    {
+      "r": 4,
+      "other": 28,
+      "independent_equal_validation_nll": 4.33923858665584,
+      "independent_equal_calibration_nll": 4.3752249094449915,
+      "independent_fitted_validation_nll": 4.207430948280242,
+      "independent_fitted_early_weight": 0.08121441908906996,
+      "same_trajectory_equal_validation_nll": 4.339588856525372,
+      "same_trajectory_equal_calibration_nll": 4.3755366325586635,
+      "same_trajectory_fitted_validation_nll": 4.207626140033556,
+      "same_trajectory_fitted_early_weight": 0.08081336063907288,
+      "independent_minus_same_equal_val": -0.00035026986953212713
+    },
+    {
+      "r": 8,
+      "other": 24,
+      "independent_equal_validation_nll": 4.231786105146855,
+      "independent_equal_calibration_nll": 4.269620123453173,
+      "independent_fitted_validation_nll": 4.192218164852656,
+      "independent_fitted_early_weight": 0.20034356529386685,
+      "same_trajectory_equal_validation_nll": 4.237076976872553,
+      "same_trajectory_equal_calibration_nll": 4.274969659042207,
+      "same_trajectory_fitted_validation_nll": 4.1960719798779085,
+      "same_trajectory_fitted_early_weight": 0.19102210376759257,
+      "independent_minus_same_equal_val": -0.005290871725697421
+    },
+    {
+      "r": 12,
+      "other": 20,
+      "independent_equal_validation_nll": 4.189711985971191,
+      "independent_equal_calibration_nll": 4.228219337044071,
+      "independent_fitted_validation_nll": 4.1825625379149525,
+      "independent_fitted_early_weight": 0.34711572136127644,
+      "same_trajectory_equal_validation_nll": 4.209277407744407,
+      "same_trajectory_equal_calibration_nll": 4.247760830351437,
+      "same_trajectory_fitted_validation_nll": 4.2003778226904975,
+      "same_trajectory_fitted_early_weight": 0.3149044231397974,
+      "independent_minus_same_equal_val": -0.019565421773216407
+    },
+    {
+      "r": 16,
+      "other": 16,
+      "independent_equal_validation_nll": 4.179700357616079,
+      "independent_equal_calibration_nll": 4.21834058144108,
+      "independent_fitted_validation_nll": 4.1797003795960155,
+      "independent_fitted_early_weight": 0.5000000001368949,
+      "same_trajectory_equal_validation_nll": 4.266893526851392,
+      "same_trajectory_equal_calibration_nll": 4.305522182164502,
+      "same_trajectory_fitted_validation_nll": 4.266893526851392,
+      "same_trajectory_fitted_early_weight": 0.5,
+      "independent_minus_same_equal_val": -0.08719316923531295
+    }
+  ],
+  "details": [
+    {
+      "r": 4,
+      "other": 28,
+      "arm": "independent",
+      "early_seed": 0,
+      "late_seed": 1,
+      "equal_calibration_nll": 4.372256272303498,
+      "equal_validation_nll": 4.336475446114097,
+      "fitted_early_weight": 0.08352249009164901,
+      "fitted_calibration_nll": 4.2469830272401605,
+      "fitted_validation_nll": 4.206421537232766
+    },
+    {
+      "r": 4,
+      "other": 28,
+      "arm": "independent",
+      "early_seed": 1,
+      "late_seed": 0,
+      "equal_calibration_nll": 4.378193546586484,
+      "equal_validation_nll": 4.342001727197583,
+      "fitted_early_weight": 0.0789063480864909,
+      "fitted_calibration_nll": 4.249443150152203,
+      "fitted_validation_nll": 4.208440359327718
+    },
+    {
+      "r": 4,
+      "other": 28,
+      "arm": "same_trajectory",
+      "early_seed": 0,
+      "late_seed": 0,
+      "equal_calibration_nll": 4.37615487131924,
+      "equal_validation_nll": 4.339991276500617,
+      "fitted_early_weight": 0.0801258003190116,
+      "fitted_calibration_nll": 4.24929533078751,
+      "fitted_validation_nll": 4.208358154744732
+    },
+    {
+      "r": 4,
+      "other": 28,
+      "arm": "same_trajectory",
+      "early_seed": 1,
+      "late_seed": 1,
+      "equal_calibration_nll": 4.374918393798088,
+      "equal_validation_nll": 4.339186436550127,
+      "fitted_early_weight": 0.08150092095913417,
+      "fitted_calibration_nll": 4.247478587943792,
+      "fitted_validation_nll": 4.206894125322379
+    },
+    {
+      "r": 8,
+      "other": 24,
+      "arm": "independent",
+      "early_seed": 0,
+      "late_seed": 1,
+      "equal_calibration_nll": 4.267206985585361,
+      "equal_validation_nll": 4.229278399061739,
+      "fitted_early_weight": 0.20617724053651665,
+      "fitted_calibration_nll": 4.231454820502961,
+      "fitted_validation_nll": 4.191212742546209
+    },
+    {
+      "r": 8,
+      "other": 24,
+      "arm": "independent",
+      "early_seed": 1,
+      "late_seed": 0,
+      "equal_calibration_nll": 4.272033261320984,
+      "equal_validation_nll": 4.2342938112319715,
+      "fitted_early_weight": 0.19450989005121705,
+      "fitted_calibration_nll": 4.232864099754908,
+      "fitted_validation_nll": 4.193223587159104
+    },
+    {
+      "r": 8,
+      "other": 24,
+      "arm": "same_trajectory",
+      "early_seed": 0,
+      "late_seed": 0,
+      "equal_calibration_nll": 4.2742628226046175,
+      "equal_validation_nll": 4.236377425223774,
+      "fitted_early_weight": 0.19098630936880795,
+      "fitted_calibration_nll": 4.235980027372152,
+      "fitted_validation_nll": 4.196251855252099
+    },
+    {
+      "r": 8,
+      "other": 24,
+      "arm": "same_trajectory",
+      "early_seed": 1,
+      "late_seed": 1,
+      "equal_calibration_nll": 4.275676495479797,
+      "equal_validation_nll": 4.237776528521333,
+      "fitted_early_weight": 0.1910578981663772,
+      "fitted_calibration_nll": 4.2362688966798325,
+      "fitted_validation_nll": 4.195892104503717
+    },
+    {
+      "r": 12,
+      "other": 20,
+      "arm": "independent",
+      "early_seed": 0,
+      "late_seed": 1,
+      "equal_calibration_nll": 4.227942417654967,
+      "equal_validation_nll": 4.189592115893664,
+      "fitted_early_weight": 0.3504528465589904,
+      "fitted_calibration_nll": 4.221488673335712,
+      "fitted_validation_nll": 4.182612931481271
+    },
+    {
+      "r": 12,
+      "other": 20,
+      "arm": "independent",
+      "early_seed": 1,
+      "late_seed": 0,
+      "equal_calibration_nll": 4.228496256433175,
+      "equal_validation_nll": 4.189831856048718,
+      "fitted_early_weight": 0.3437785961635625,
+      "fitted_calibration_nll": 4.221460641293732,
+      "fitted_validation_nll": 4.1825121443486335
+    },
+    {
+      "r": 12,
+      "other": 20,
+      "arm": "same_trajectory",
+      "early_seed": 0,
+      "late_seed": 0,
+      "equal_calibration_nll": 4.2474846811336855,
+      "equal_validation_nll": 4.209539438903351,
+      "fitted_early_weight": 0.3130029200451847,
+      "fitted_calibration_nll": 4.238968741524843,
+      "fitted_validation_nll": 4.2004645510223595
+    },
+    {
+      "r": 12,
+      "other": 20,
+      "arm": "same_trajectory",
+      "early_seed": 1,
+      "late_seed": 1,
+      "equal_calibration_nll": 4.248036979569189,
+      "equal_validation_nll": 4.209015376585463,
+      "fitted_early_weight": 0.3168059262344101,
+      "fitted_calibration_nll": 4.239762479841282,
+      "fitted_validation_nll": 4.200291094358636
+    },
+    {
+      "r": 16,
+      "other": 16,
+      "arm": "independent",
+      "early_seed": 0,
+      "late_seed": 1,
+      "equal_calibration_nll": 4.21834058144108,
+      "equal_validation_nll": 4.179700357616079,
+      "fitted_early_weight": 0.5022312459335435,
+      "fitted_calibration_nll": 4.218339318565166,
+      "fitted_validation_nll": 4.1797003795960945
+    },
+    {
+      "r": 16,
+      "other": 16,
+      "arm": "independent",
+      "early_seed": 1,
+      "late_seed": 0,
+      "equal_calibration_nll": 4.21834058144108,
+      "equal_validation_nll": 4.179700357616079,
+      "fitted_early_weight": 0.4977687543402464,
+      "fitted_calibration_nll": 4.218339318565166,
+      "fitted_validation_nll": 4.179700379595936
+    },
+    {
+      "r": 16,
+      "other": 16,
+      "arm": "same_trajectory",
+      "early_seed": 0,
+      "late_seed": 0,
+      "equal_calibration_nll": 4.304688092319395,
+      "equal_validation_nll": 4.266525545743845,
+      "fitted_early_weight": 0.5,
+      "fitted_calibration_nll": 4.304688092319395,
+      "fitted_validation_nll": 4.266525545743845
+    },
+    {
+      "r": 16,
+      "other": 16,
+      "arm": "same_trajectory",
+      "early_seed": 1,
+      "late_seed": 1,
+      "equal_calibration_nll": 4.306356272009608,
+      "equal_validation_nll": 4.267261507958938,
+      "fitted_early_weight": 0.5,
+      "fitted_calibration_nll": 4.306356272009608,
+      "fitted_validation_nll": 4.267261507958938
+    }
+  ],
+  "singles": [
+    {
+      "seed": 0,
+      "epoch": 4,
+      "calibration_nll": 5.2757281562545,
+      "validation_nll": 5.254827616922485
+    },
+    {
+      "seed": 0,
+      "epoch": 8,
+      "calibration_nll": 4.6018332415035665,
+      "validation_nll": 4.5697350717363
+    },
+    {
+      "seed": 0,
+      "epoch": 12,
+      "calibration_nll": 4.382811882870699,
+      "validation_nll": 4.346699534669579
+    },
+    {
+      "seed": 0,
+      "epoch": 16,
+      "calibration_nll": 4.304688092319395,
+      "validation_nll": 4.266525545743845
+    },
+    {
+      "seed": 0,
+      "epoch": 20,
+      "calibration_nll": 4.2738830603430955,
+      "validation_nll": 4.234332074174599
+    },
+    {
+      "seed": 0,
+      "epoch": 24,
+      "calibration_nll": 4.263397153347425,
+      "validation_nll": 4.222414712353892
+    },
+    {
+      "seed": 0,
+      "epoch": 28,
+      "calibration_nll": 4.263490129305312,
+      "validation_nll": 4.221374444251643
+    },
+    {
+      "seed": 0,
+      "epoch": 32,
+      "calibration_nll": 4.263731851851489,
+      "validation_nll": 4.222922841646066
+    },
+    {
+      "seed": 1,
+      "epoch": 4,
+      "calibration_nll": 5.289817651992076,
+      "validation_nll": 5.2694445455355705
+    },
+    {
+      "seed": 1,
+      "epoch": 8,
+      "calibration_nll": 4.619809181077364,
+      "validation_nll": 4.587874916076893
+    },
+    {
+      "seed": 1,
+      "epoch": 12,
+      "calibration_nll": 4.385030352245519,
+      "validation_nll": 4.347212277120585
+    },
+    {
+      "seed": 1,
+      "epoch": 16,
+      "calibration_nll": 4.306356272009608,
+      "validation_nll": 4.267261507958938
+    },
+    {
+      "seed": 1,
+      "epoch": 20,
+      "calibration_nll": 4.27599812078344,
+      "validation_nll": 4.23559755100306
+    },
+    {
+      "seed": 1,
+      "epoch": 24,
+      "calibration_nll": 4.264814522853163,
+      "validation_nll": 4.222561065274451
+    },
+    {
+      "seed": 1,
+      "epoch": 28,
+      "calibration_nll": 4.262371916832716,
+      "validation_nll": 4.22052910320309
+    },
+    {
+      "seed": 1,
+      "epoch": 32,
+      "calibration_nll": 4.264870927112821,
+      "validation_nll": 4.223353801858842
+    }
+  ]
+}

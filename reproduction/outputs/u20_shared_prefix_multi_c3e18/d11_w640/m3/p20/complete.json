@@ -1,0 +1,42 @@
+{
+  "spec": {
+    "depth": 11,
+    "heads": 10,
+    "width": 640,
+    "N": 86261760,
+    "gates": 1920,
+    "train_flops_per_position": 588418560,
+    "decode_flops_per_token": 209398771,
+    "U": 20000000,
+    "C": 3000000000000000000,
+    "M": 3,
+    "prefix_percent": 20,
+    "prefix_rows": 498066,
+    "prefix_epochs": 51,
+    "recipe_rows": 1161863,
+    "recipe_epochs": 118.97024,
+    "branch_rows": 663797,
+    "branch_epochs": 67.97024,
+    "total_rows": 2489458,
+    "executed_rows": 2489457,
+    "actual_flops": 2999997855993692160,
+    "unused_flops": 2144006307840,
+    "prefix_compute_fraction": 0.40014027155319415,
+    "inference_budget": 4800000000,
+    "k_cap": 22,
+    "run_id": "d11_w640_m3_p20"
+  },
+  "prefix": "prefix/complete.json",
+  "branches": [
+    "branch0/complete.json",
+    "branch1/complete.json",
+    "branch2/complete.json"
+  ],
+  "source_sha256": {
+    "reproduction/shared_prefix/multi_train.py": "9050d57713ab88a9c6b723f1cf5eb8798e08bcadf09eb830326a5662af6c3b81",
+    "reproduction/shared_prefix/multi_plan.py": "7e5c1fe5dda256b6e989d4c0475a23d6eed0f3ea3cbba3eac5b3edf07f5f8d26",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "reproduction/cim_high/cim_common.py": "7942215e6b2b539245293674a740ec99afd63a7b5acf3994be0e7775afbf9d05"
+  }
+}

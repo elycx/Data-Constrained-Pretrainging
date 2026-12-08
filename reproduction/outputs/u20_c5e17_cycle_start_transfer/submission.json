@@ -1,0 +1,51 @@
+{
+  "git_commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + project .venv",
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "sha256": {
+    "reproduction/cycle_start_transfer.py": "935b96ac950604cbb623ce2a104b775610ce759a812ba3d91d378351fcc8686f",
+    "reproduction/slurm/cycle_start_transfer.sh": "b8548f19d7a828f3fe6955406ed8753e0c491ee66d9b0985ce9ec142b7677817",
+    "reproduction/cim_train.py": "5205861e8704ba72aaf3ed58b5fd03c4846240918845c2ba2c1518df4826f582",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cycle_start_transfer_score.py": "e23a8a408c45a8198b07eeda164e132b723888cad85899a3a9a9a9765b1bec5a",
+    "reproduction/cim_fine/cim_select.py": "1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db",
+    "reproduction/cim_select.py": "d1ac7429d92ed0070057f117fa4d6df3093645ca086683ed504d3aba5830f6c3"
+  },
+  "jobs": [
+    {
+      "id": 47666,
+      "stage": "train",
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=48G --gres=gpu:1 -t 01:40:00 --signal=TERM@90 --array=0-3 -J u20-p-transfer -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_start_transfer.sh train",
+      "log": "slurm-47666_%a.out"
+    },
+    {
+      "id": 47678,
+      "stage": "score_new",
+      "command": "sbatch --parsable -N1 -n1 -p gpu --qos=normal -c8 --mem=24G --gres=gpu:1 -t 00:50:00 --array=0-3 --dependency=aftercorr:47666 -J u20-p-fit -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_start_transfer.sh score",
+      "log": "slurm-47678_%a.out"
+    },
+    {
+      "id": 47679,
+      "stage": "score_reference",
+      "command": "sbatch --parsable -N1 -n1 -p gpu --qos=normal -c8 --mem=24G --gres=gpu:1 -t 00:50:00 -J u20-p-baseline -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_start_transfer.sh score 4",
+      "log": "slurm-47679.out"
+    },
+    {
+      "id": 47680,
+      "stage": "report",
+      "command": "sbatch --parsable -N1 -n1 -p dev --qos=dev -c2 --mem=8G -t 00:12:00 --dependency=afterok:47678:47679 -J u20-p-report -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_start_transfer.sh report",
+      "log": "slurm-47680.out"
+    },
+    {
+      "id": 47686,
+      "stage": "score_reference_cpu",
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c2 --mem=12G -t 00:35:00 -J u20-p-baseline-cpu -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_start_transfer.sh score-cpu 4",
+      "log": "slurm-47686.out"
+    }
+  ],
+  "score_wrapper_sha256": "e10bb1126b3cd97a6d1031d148f1aac67a3633bb1b9d05efb94373b75cfd005c",
+  "dependency_update": "47680 afterok:47678:47686",
+  "superseded_jobs": [
+    47679
+  ]
+}

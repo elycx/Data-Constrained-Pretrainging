@@ -1,0 +1,213 @@
+{
+  "commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "source_sha256": {
+    "reproduction/domain_mixture/common.py": "44372575fb88b2056b55de2c43e24052f71d4d9813bfb156ceaed6d5c714eb3c",
+    "reproduction/domain_mixture/prepare.py": "840ff8cadcdd309d6c268984e60d5d1baad8ccf1e1fc0bf1131e2e6b9fe34dae",
+    "reproduction/domain_mixture/train.py": "ca70f0f65e3b3abdb07b88455d5a675f17db7230cf013a3ab12bbd82475636d9",
+    "reproduction/domain_mixture/score.py": "7b3fcb51eb2a2c4558e331d815c636f0e90422f90f8f49cba0cee778209afceb",
+    "reproduction/domain_mixture/diagnose.py": "79e399396093f4a9aa6c5fd90dedb278196bfada41e851adbf459a9211492509",
+    "reproduction/domain_mixture/inspect_restart.py": "138159a444126fd0b4385ae421944cf00b50af457cbdf5cb3e375af200232378",
+    "reproduction/domain_mixture/fetch_german.py": "f2ba551b447d6540d32f4162b02d62e4fffaf83096d588ee458b6aef4486c6c7",
+    "reproduction/slurm/domain_mixture.sh": "093ecf83ca9a2050ac4199417b3d9e6c65d3d0567412468a69d4354611bde5b9",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_high/cim_select.py": "4945616442319267712ed7445a78e6847a839527e91097250644096d87fbb01d"
+  },
+  "environment": "llmenv project .venv, BF16 SDPA and FP32 AdamW for BF16 parameters",
+  "training_array": [
+    {
+      "group": "d7_m1",
+      "seed": 0
+    },
+    {
+      "group": "d7_m2",
+      "seed": 0
+    },
+    {
+      "group": "d7_m2",
+      "seed": 1
+    },
+    {
+      "group": "d8_m1",
+      "seed": 0
+    },
+    {
+      "group": "d8_m2",
+      "seed": 0
+    },
+    {
+      "group": "d8_m2",
+      "seed": 1
+    },
+    {
+      "group": "d9_m1",
+      "seed": 0
+    },
+    {
+      "group": "d9_m2",
+      "seed": 0
+    },
+    {
+      "group": "d9_m2",
+      "seed": 1
+    },
+    {
+      "group": "d11_m1",
+      "seed": 0
+    },
+    {
+      "group": "d11_m2",
+      "seed": 0
+    },
+    {
+      "group": "d11_m2",
+      "seed": 1
+    }
+  ],
+  "scoring_array": [
+    "d7_m1",
+    "d7_m2",
+    "d8_m1",
+    "d8_m2",
+    "d9_m1",
+    "d9_m2",
+    "d11_m1",
+    "d11_m2"
+  ],
+  "data_receipt": "/mnt/oss/user/xcyle/project/reproduction/outputs/domain_mixture_de_8e17/source/manifest.json",
+  "jobs": {
+    "first_prepare": {
+      "id": 36075,
+      "log": "/mnt/oss/user/xcyle/project/slurm-36075.out",
+      "issue": "Belebele files needed alignment by passage and question rather than file order"
+    },
+    "prepare": {
+      "id": "36076",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL,MIX_DOMAIN=de",
+        "-J",
+        "de-mix-data",
+        "-p",
+        "dev",
+        "--qos=dev",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=16G",
+        "-t",
+        "00:25:00",
+        "reproduction/slurm/domain_mixture.sh",
+        "prepare"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-36076.out"
+    },
+    "gate": {
+      "id": "36077",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL,MIX_DOMAIN=de",
+        "-J",
+        "de-mix-gate",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "00:25:00",
+        "--dependency=afterok:36076",
+        "--kill-on-invalid-dep=yes",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/domain_mixture.sh",
+        "gate"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-36077.out"
+    },
+    "train": {
+      "id": "36078",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL,MIX_DOMAIN=de",
+        "-J",
+        "de-mix-train",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "03:00:00",
+        "--array=0-11%3",
+        "--dependency=afterok:36077",
+        "--kill-on-invalid-dep=yes",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/domain_mixture.sh",
+        "train"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-36078_<task>.out"
+    },
+    "score": {
+      "id": "36079",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL,MIX_DOMAIN=de",
+        "-J",
+        "de-mix-score",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "00:50:00",
+        "--array=0-7%3",
+        "--dependency=afterok:36078",
+        "--kill-on-invalid-dep=yes",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/domain_mixture.sh",
+        "score"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-36079_<task>.out"
+    },
+    "report": {
+      "id": "36080",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--export=ALL,MIX_DOMAIN=de",
+        "-J",
+        "de-mix-report",
+        "-p",
+        "dev",
+        "--qos=dev",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=16G",
+        "-t",
+        "00:20:00",
+        "--dependency=afterok:36079",
+        "--kill-on-invalid-dep=yes",
+        "reproduction/slurm/domain_mixture.sh",
+        "report"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-36080.out"
+    }
+  }
+}

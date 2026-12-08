@@ -1,0 +1,28 @@
+{
+  "slurm_job": "31686",
+  "points": 227,
+  "single_baselines": 57,
+  "base_C_cv_RMSE": 0.07067568044347379,
+  "gain_C_cv_RMSE": 0.047484149580804456,
+  "total_C_cv_RMSE": 0.06387772969511393,
+  "base_gain_error_correlation": 0.3941468484008928,
+  "k_effective_over_k_median": 0.9840715109616739,
+  "M_not_all_used_points": 28,
+  "M_effective_over_M_median": 0.9998373543385096,
+  "M_controlled_pairs": 52,
+  "B_unique": [
+    12500000000000000,
+    25000000000000000,
+    50000000000000000,
+    100000000000000000,
+    200000000000000000,
+    400000000000000000,
+    800000000000000000
+  ],
+  "caveats": [
+    "Best single baseline is selected using calibration, then evaluated on validation.",
+    "Effective counts and selected ages use fitted weights; diagnostic oracles, unavailable from C/M/k/N alone.",
+    "Identical per-trajectory budgets B=C/M can share training trajectories across C splits. Leave-B-out prevents that recipe reuse.",
+    "Total error = baseline error - gain error; components are correlated, not causal variance attribution."
+  ]
+}

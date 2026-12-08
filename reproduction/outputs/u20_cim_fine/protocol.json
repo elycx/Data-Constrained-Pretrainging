@@ -1,0 +1,77 @@
+{
+  "status": "COMPLETE",
+  "N_paper": [
+    16023552,
+    22241280,
+    29933568,
+    39395328,
+    50921472
+  ],
+  "new_depths": [
+    4,
+    5,
+    7
+  ],
+  "reused_depths": [
+    6,
+    8
+  ],
+  "U": 20000000,
+  "C": [
+    50000000000000000,
+    100000000000000000,
+    200000000000000000
+  ],
+  "M": [
+    1,
+    2,
+    4
+  ],
+  "I": [
+    600000000,
+    1200000000,
+    2400000000
+  ],
+  "parent_protocol": "/mnt/oss/user/xcyle/project/reproduction/plans/u20_cim_20261117/PLAN.md",
+  "unchanged": "Full-data loader, fractional endpoint, LR/WD schedule, attention/output-layer cost conventions, paired seed bundles, snapshot cadence, matched/native candidates, all three selection methods and optimizer specification",
+  "mup_base_width": 384,
+  "small_model_readout": [
+    1.5,
+    1.2,
+    0.8571428571428571
+  ],
+  "HP_caveat": "Depth4/5 models are below paper muP base size and HP fit grid; same formulas, no per-size tuning based on validation.",
+  "new_training_runs": 45,
+  "reused_training_runs": 30,
+  "new_snapshots": 395,
+  "combined_snapshots": 557,
+  "new_nominal_canonical_flops": 2250000000000000000,
+  "estimated_new_GPU_hours_low": 3.93475,
+  "estimated_new_GPU_hours_high": 7.911555555555555,
+  "GPU_margin_fraction": 0.35,
+  "GPU_hard_cap_hours": 12,
+  "CPU_selection_job_hours": 4,
+  "CPU_soft_stop_seconds": 13500,
+  "CPU_workers": 4,
+  "CPU_cores_per_worker": 4,
+  "CPU_memory_per_worker_GiB": 32,
+  "CPU_core_hour_cap": 128,
+  "CPU_selection_wall_hour_cap": 8,
+  "GPU_workers": 4,
+  "GPU_memory_per_worker_GiB": 64,
+  "GPU_job_hours": 1.5,
+  "estimated_new_disk_reserve_GiB": 350,
+  "old_outputs_untouched": true,
+  "weight_fit_backend": {
+    "precision": "FP64",
+    "validation_job": 31327,
+    "CPU_running_tasks": [
+      3,
+      15,
+      33
+    ],
+    "pending_GPU_workers": 2,
+    "same_objective_optimizer_and_stopping": true,
+    "included_in_GPU_hard_cap": true
+  }
+}

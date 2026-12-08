@@ -1,0 +1,45 @@
+{
+  "tasks": [
+    [
+      20000000,
+      7
+    ],
+    [
+      20000000,
+      11
+    ],
+    [
+      30000000,
+      7
+    ],
+    [
+      30000000,
+      11
+    ]
+  ],
+  "git_head": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "source_hashes": {
+    "reproduction/slurm/shared_prefix_nk_short.sh": "359cc52a827700dc2084de03b1f7b07cb0a6b7c8016567df235fed825b6810d6",
+    "reproduction/shared_prefix/plot_nk.py": "5a86afb5308c5d44aef6ae941a351b44e417abdc38a40bbae240e5ebd0d991e3",
+    "reproduction/shared_prefix/train.py": "7119907c8af9dfae92c52b8e06e6d140df65ad43b0e06e5912e89c5b2dafd3eb",
+    "reproduction/shared_prefix/plan.py": "e460f57a04fd9cd6a85d19c30a5c109fccc53162a11dd8152347badbca6d3062",
+    "reproduction/shared_prefix/score.py": "18dfefbe197c15f0c50b1b12ce5cc0733fc39501f898bce707c5340dbd1891c6",
+    "reproduction/shared_prefix/rescore_matched.py": "cb9a2a9d826236a1509707160dad1cdcc136e9151b493b43ca8b311887f34acd"
+  },
+  "environment": "llmenv-backed .venv, H100 BF16 SDPA, CPU scoring and plot",
+  "log_pattern": "slurm-<jobid>[_<arrayindex>].out",
+  "jobs": {
+    "train": {
+      "id": "32909",
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 03:40:00 --exclude=llm-node02 --array=0-3%2 -J nk-p10-train /cfs/software/slurm/session.sbatch bash reproduction/slurm/shared_prefix_nk_short.sh train"
+    },
+    "score": {
+      "id": "32910",
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 02:00:00 --array=0-3%2 -J nk-p10-score --dependency=aftercorr:32909 --kill-on-invalid-dep=yes reproduction/slurm/shared_prefix_nk_short.sh score"
+    },
+    "report": {
+      "id": "32911",
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c1 --mem=2G -t 00:10:00 -J nk-p10-plot --dependency=afterok:32910 --kill-on-invalid-dep=yes reproduction/slurm/shared_prefix_nk_short.sh report"
+    }
+  }
+}

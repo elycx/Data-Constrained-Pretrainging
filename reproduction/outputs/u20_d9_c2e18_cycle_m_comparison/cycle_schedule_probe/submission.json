@@ -1,0 +1,40 @@
+{
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "git_commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + project .venv",
+  "prefix_sha256": "288875de133b17da96be69d58bceff01778a83f0c95200afc1c1423f19e642ce",
+  "arms": {
+    "0": "flat_wd",
+    "1": "early_wd",
+    "2": "cosine_lr",
+    "3": "lr_plateaus",
+    "4": "higher_lr_peak"
+  },
+  "jobs": [
+    {
+      "stage": "train",
+      "id": 66378,
+      "command": "sbatch --parsable -N1 -n1 -p gpu --qos=normal -c8 --gres=gpu:h100:1 --mem=48G -t 00:23:00 --time-min=00:07:00 --signal=TERM@120 --array=0-4%5 -o slurm-%A_%a.out -J d9-cycle-schedules /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_d9_schedules.sh train"
+    },
+    {
+      "stage": "report",
+      "id": 66379,
+      "command": "sbatch --parsable -N1 -n1 -p dev --qos=dev -c2 --mem=8G -t 00:12:00 -o slurm-%j.out --dependency=afterok:66378 -J d9-cycle-schedule-report /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_d9_schedules.sh report"
+    }
+  ],
+  "source_sha256": {
+    "reproduction/cycle_compute_curve.py": "2fa2f0fa0af772ec92c683c20da1310579c2175c62aa5ef83b9d65e60c35019c",
+    "reproduction/cim_high/cim_train.py": "fde36796106027e09782893a55f55e5399dc88a71a2ce65d3c4705b19a191075",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+    "reproduction/cycle_budget_d9_m.py": "554af7489deb0011d3cca73a25040267ac04b818f2129afbec78e5abd676a361",
+    "reproduction/cycle_budget_followup.py": "d67479c471fa9790d953a28383d53b0552847c4177afd607fe5fb684ec19ec83",
+    "reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/plan.json": "04d34df57eb5c251fd09e0293af35f98841aff0028aa466e5591ffb9675a1b45",
+    "reproduction/slurm/cycle_budget_d9_schedules.sh": "13237cad3c3c27bb1b2fe68736004e33cf079cdf77619b37eadd656b29f2c03c",
+    "reproduction/cycle_budget_d9_schedules.py": "5f60c516b9ee96376df7cf2235bd316a032971e6e90b6e2e50a49afe0e679ce4",
+    "reproduction/cycle_budget_d9_lr_floor.py": "5d6bcb6825342377814c3c826a6794842c667caea1508acac87ecd4a9cfcd6b2",
+    "reproduction/cycle_budget_d9_peak_wd.py": "2b3dd1c29c4a578277f4993327c06cf0b8d13a2edf08cf57a2d3c8927fd53c30",
+    "reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/cycle_schedule_probe/plan.json": "3e4169d8b739b2e26007a65d66347e155a2b36c1fb3b0b0715ddbcaebf1b0c15",
+    "reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/peak_wd_probe/wd_00/complete.json": "1b34e7e35663d9487c2663f5f9cd1130a5e2681f264e8643afc6ceab961d1537"
+  }
+}

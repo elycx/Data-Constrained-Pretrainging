@@ -1,0 +1,44 @@
+{
+  "spec": {
+    "fraction": 10,
+    "prefix_rows": 87894,
+    "prefix_epochs": 9,
+    "recipe_rows": 485854,
+    "recipe_epochs": 49.749568,
+    "branch_rows": 397960,
+    "executed_rows": 883814,
+    "actual_flops": 799998669225197568,
+    "N": 64806912
+  },
+  "weighting": "complementary",
+  "training_weights": [
+    0.8,
+    1.2
+  ],
+  "weight_seed": 20261121,
+  "unit": "training sequence ID",
+  "denominator": "unweighted valid target-token count per optimizer update",
+  "reference": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_c8e17/p10/prefix/state.pt",
+  "reference_sha256": "5195a1bbfa090b6800696377533aea7413ab5ab1cb49876f8bfc7d8dafc0d575",
+  "data": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "code": {
+    "reproduction/shared_prefix/reweight.py": "65156343f5e77b5d6832a99cd7858aade46586edc31a50b64eb3608163b7741c",
+    "reproduction/shared_prefix/train.py": "7119907c8af9dfae92c52b8e06e6d140df65ad43b0e06e5912e89c5b2dafd3eb",
+    "reproduction/shared_prefix/plan.py": "e460f57a04fd9cd6a85d19c30a5c109fccc53162a11dd8152347badbca6d3062",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb"
+  }
+}

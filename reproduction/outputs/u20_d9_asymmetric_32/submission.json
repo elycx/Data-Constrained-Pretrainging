@@ -1,0 +1,21 @@
+{
+  "jobs": [
+    {
+      "id": 34889,
+      "log": "/mnt/oss/user/xcyle/project/slurm-34889.out",
+      "command": "sbatch --parsable -J asymmetric32-train -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 02:30:00 /cfs/software/slurm/session.sbatch bash reproduction/slurm/asymmetric_budget.sh train"
+    },
+    {
+      "id": 34890,
+      "log": "/mnt/oss/user/xcyle/project/slurm-34890.out",
+      "command": "sbatch --parsable -J asymmetric32-score -p dev --qos=dev -N1 -n1 -c4 --mem=12G -t 00:25:00 --dependency=afterok:34889 --kill-on-invalid-dep=yes reproduction/slurm/asymmetric_budget.sh score"
+    }
+  ],
+  "commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv via project .venv",
+  "source_sha256": {
+    "reproduction/shared_prefix/asymmetric_budget.py": "c96ba7154a9c0bce73bda4c55493ff5d273be4b12197b269c506a4d21cbfec9a",
+    "reproduction/shared_prefix/train.py": "cd484a30affeed933cf4c2c4201353cb5daedb88ba4d634d7ea6f98195705fe3",
+    "reproduction/slurm/asymmetric_budget.sh": "678249b44eaa6e39381f0cf7242185844cc8c2389cd08fa810c19cc5f311632c"
+  }
+}

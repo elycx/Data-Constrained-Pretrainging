@@ -1,0 +1,58 @@
+{
+  "peak_070": {
+    "schedule": {
+      "label": "Peak 0.70\u00d7",
+      "peak": 0.7
+    },
+    "lr_mass_ratio": 0.7232482468012994,
+    "min_lr": 0.08,
+    "max_lr": 0.6847634650829407
+  },
+  "anneal_100_070": {
+    "schedule": {
+      "label": "Peak annealing 1.00\u00d7 to 0.70\u00d7",
+      "peak_end": 0.7
+    },
+    "lr_mass_ratio": 0.8616241234006504,
+    "min_lr": 0.08,
+    "max_lr": 0.9773909481875895
+  },
+  "ramp_010": {
+    "schedule": {
+      "label": "10% linear restart ramp",
+      "ramp": 0.1
+    },
+    "lr_mass_ratio": 1.0210158472724389,
+    "min_lr": 0.08,
+    "max_lr": 0.984362072496416
+  },
+  "pulse_140": {
+    "schedule": {
+      "label": "1.40\u00d7 peak, 0.79\u00d7 shoulder at 16%",
+      "peak": 1.4,
+      "shoulder_at": 0.16,
+      "shoulder": 0.79
+    },
+    "lr_mass_ratio": 0.9922539203078723,
+    "min_lr": 0.08,
+    "max_lr": 1.3063075977882448
+  },
+  "hold_020": {
+    "schedule": {
+      "label": "20% high plateau, 60% decay, 20% low plateau",
+      "hold": 0.2
+    },
+    "lr_mass_ratio": 1.0000044194513575,
+    "min_lr": 0.08,
+    "max_lr": 1.0
+  },
+  "double_restart": {
+    "schedule": {
+      "label": "Two LR restarts per snapshot interval",
+      "restarts": 2
+    },
+    "lr_mass_ratio": 0.9935155428991862,
+    "min_lr": 0.08,
+    "max_lr": 0.970419823878763
+  }
+}

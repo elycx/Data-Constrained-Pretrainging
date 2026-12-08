@@ -1,0 +1,97 @@
+{
+  "training_runs": 4,
+  "saved_snapshots": 32,
+  "nll_files": 8,
+  "checked_snapshot_splits": 64,
+  "validation_targets_per_snapshot": 9998336,
+  "calibration_targets_per_snapshot": 2097152,
+  "nominal_train_tokens": 10000000,
+  "actual_train_targets_per_epoch": 9830400,
+  "processed_train_targets": 629145600,
+  "per_arm": {
+    "fixed": {
+      "arm": "fixed",
+      "final_seed0_nll": 6.527896404266357,
+      "final_seed1_nll": 6.514695644378662,
+      "final_single_mean_nll": 6.521296043568727,
+      "final_single_seed_range": 0.013200759887695312,
+      "final_single_geometric_mean_ppl": 679.458422651803,
+      "calib_best_single_mean_nll": 5.312946319580078,
+      "calib_best_single_epochs": "9,9",
+      "final_two_seed_equal_nll": 5.953412553966425,
+      "final_two_seed_equal_ppl": 385.06515508888276,
+      "final_ensemble_gain_nats": 0.567883489602302,
+      "final_ensemble_ppl_reduction_pct": 43.327635326670425,
+      "snapshot_seed0_nll": 5.29428,
+      "snapshot_two_seed_nll": 5.113297,
+      "snapshot_two_seed_ppl": 166.2174714598347,
+      "epoch9_val_mean": 5.312946319580078,
+      "epoch16_val_mean": 6.52129602432251,
+      "saved_window_val_change": 1.2083497047424316,
+      "training_plus_eval_minutes": 8.171631499131522
+    },
+    "transfer": {
+      "arm": "transfer",
+      "final_seed0_nll": 4.838754653930664,
+      "final_seed1_nll": 4.883039951324463,
+      "final_single_mean_nll": 4.860897301378996,
+      "final_single_seed_range": 0.04428529739379883,
+      "final_single_geometric_mean_ppl": 129.14002765929533,
+      "calib_best_single_mean_nll": 4.8608973026275635,
+      "calib_best_single_epochs": "16,16",
+      "final_two_seed_equal_nll": 4.755543430895664,
+      "final_two_seed_equal_ppl": 116.22679723814822,
+      "final_ensemble_gain_nats": 0.10535387048333167,
+      "final_ensemble_ppl_reduction_pct": 9.999401932308349,
+      "snapshot_seed0_nll": 4.789692,
+      "snapshot_two_seed_nll": 4.738853,
+      "snapshot_two_seed_ppl": 114.30302089739232,
+      "epoch9_val_mean": 5.1087868213653564,
+      "epoch16_val_mean": 4.8608973026275635,
+      "saved_window_val_change": -0.24788951873779297,
+      "training_plus_eval_minutes": 7.54716028769811
+    }
+  },
+  "score_audit": [
+    {
+      "arm": "fixed",
+      "members": 1,
+      "original_strategy": "last8-fitted",
+      "audit_strategy": "last8-fitted",
+      "original_val_nll": 5.29428,
+      "audit_val_nll": 5.29428,
+      "delta_nats": 0.0
+    },
+    {
+      "arm": "fixed",
+      "members": 2,
+      "original_strategy": "last8-fitted",
+      "audit_strategy": "last8-fitted",
+      "original_val_nll": 5.113297,
+      "audit_val_nll": 5.113297,
+      "delta_nats": 0.0
+    },
+    {
+      "arm": "transfer",
+      "members": 1,
+      "original_strategy": "last7-age-decay2",
+      "audit_strategy": "last7-age-decay2",
+      "original_val_nll": 4.789692,
+      "audit_val_nll": 4.789692,
+      "delta_nats": 0.0
+    },
+    {
+      "arm": "transfer",
+      "members": 2,
+      "original_strategy": "last4-fitted",
+      "audit_strategy": "last4-fitted",
+      "original_val_nll": 4.738853,
+      "audit_val_nll": 4.738853,
+      "delta_nats": 0.0
+    }
+  ],
+  "transfer_gain_final_single_nats": 1.6603987421897308,
+  "transfer_gain_calib_best_single_nats": 0.45204901695251465,
+  "transfer_gain_selected_snapshot_two_seed_nats": 0.37444400000000044,
+  "selected_snapshot_two_seed_ppl_reduction_pct": 31.232848211739984
+}

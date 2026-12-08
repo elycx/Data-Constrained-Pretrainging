@@ -1,0 +1,35 @@
+{
+  "run": {
+    "run_id": "d6_B25000000000000000_s3",
+    "depth": "6",
+    "N": "29933568",
+    "budget_per_trajectory": "25000000000000000",
+    "seed": "3",
+    "sequence_rows": "60069",
+    "R": "6.1508352",
+    "updates": "253",
+    "snapshots": "4",
+    "reuse_for": "C=100000000000000000,M=4"
+  },
+  "code_sha256": {
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_train.py": "5205861e8704ba72aaf3ed58b5fd03c4846240918845c2ba2c1518df4826f582",
+    "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+    "reproduction/plans/u20_cim_20261117/trajectory_reuse.csv": "7cac8f7563184f4d807ac6f8e006de1add85e8a0bb26d617e55769fecfc6bc90"
+  },
+  "data_manifest": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "attention_backend": "SDPA; effective-edge FLOPs primary, dense-mask upper bound reported separately"
+}

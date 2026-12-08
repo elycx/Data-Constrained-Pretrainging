@@ -1,0 +1,74 @@
+{
+  "commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv project .venv, BF16 SDPA on H100",
+  "array_order": [
+    [
+      [
+        4,
+        5
+      ],
+      "fully_shared"
+    ],
+    [
+      [
+        4,
+        5
+      ],
+      "tail1"
+    ],
+    [
+      [
+        4,
+        5
+      ],
+      "tail1_balanced"
+    ],
+    [
+      [
+        6,
+        7
+      ],
+      "fully_shared"
+    ],
+    [
+      [
+        6,
+        7
+      ],
+      "tail1"
+    ],
+    [
+      [
+        6,
+        7
+      ],
+      "tail1_balanced"
+    ]
+  ],
+  "source_sha256": {
+    "reproduction/fork_seed_replication.py": "100b82f62c19401d6f574d2921635a007301a2f56c35e44650815ff992381766",
+    "reproduction/slurm/fork_seed_replication.sh": "975243dac697ccab1eb872b4562b4d77be3150cb3f2745a3261f5e408cadc3a3",
+    "reproduction/fork_explore.py": "ccf040b86a5e09120341849d16480681acb520ad78278988ba0af3714bdc74bd",
+    "reproduction/prefix_freeze_experiments.py": "7f1d6182f0a4232a087c43c9b2091db905d2366d9debdb75051fb47852d4d108"
+  },
+  "jobs": [
+    {
+      "id": 35341,
+      "command": "sbatch --parsable -J fork-seed-repeat -p gpu --qos=normal -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -t 00:45:00 --array=0-5%2 /cfs/software/slurm/session.sbatch bash reproduction/slurm/fork_seed_replication.sh train",
+      "log": "/mnt/oss/user/xcyle/project/slurm-35341_<task>.out"
+    },
+    {
+      "id": 35342,
+      "command": "sbatch --parsable -J fork-seed-summary -p dev --qos=dev -N1 -n1 -c4 --mem=12G -t 00:20:00 --dependency=afterok:35341 --kill-on-invalid-dep=yes reproduction/slurm/fork_seed_replication.sh summarize",
+      "log": "/mnt/oss/user/xcyle/project/slurm-35342.out"
+    }
+  ],
+  "summary_retry": {
+    "id": 35569,
+    "replaces": 35342,
+    "reason": "Convert numpy boolean to native bool before counting wins, ensuring JSON serialization",
+    "command": "sbatch --parsable -J fork-seed-summary-retry -p dev --qos=dev -N1 -n1 -c4 --mem=12G -t 00:20:00 reproduction/slurm/fork_seed_replication.sh summarize",
+    "log": "/mnt/oss/user/xcyle/project/slurm-35569.out",
+    "source_sha256": "2e55153434846cde59455cbda4ec85e94d2ad1fe4ed4b85f6bf776ab44efe4e6"
+  }
+}

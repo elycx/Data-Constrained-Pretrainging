@@ -1,0 +1,34 @@
+2026-12-03T19:46:30+08:00
+Command: sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:15:00 --signal=TERM@90 --array=0-8%4 --job-name=u20-sched-grid /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_explore/run.sh train 
+Project commit: 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit: 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv + project .venv, torch 2.14.0+cu130
+Shared prefix checkpoint from Slurm 40204; original control Slurm 40205_0
+790cdba0e2242904e80bcad1221ecdac003d2b9adb5f264f04fe50e2ac73fe1c  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_explore/run.sh
+c2c411a32019b470aabe27a7ee7d34a09b7239d960bdd2bdd4b39e9a8a6fc850  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_explore/source/train_explore.py
+33ffc001d5ead1d8e96803f8d91421e009408c14aa7ea6f59c3b9bc282604a23  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_explore/source/variants.py
+Submitted batch job 41210
+Logs: /mnt/oss/user/xcyle/project/slurm-41210_%a.out
+
+CPU scoring command: sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=24G -t 00:45:00 --array=0-8%4 --dependency=aftercorr:41210 --kill-on-invalid-dep=yes --job-name=u20-sched-score /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_explore/run.sh fit 
+e6884e290a399549f7812e35fcc31869afecc3605bcab0689c60d00135b06f1d  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_explore/source/fit_explore.py
+dad4fcd912e0ed5d22f795bc87ce7c7b194551a49ec9e930258b10500724684d  reproduction/outputs/u20_c5e17_cycle_peak/source/fit.py
+f0027098017b1728931f1b8893d3f08e64840b8aacb617cb9f3c1d9352b072aa  reproduction/outputs/u20_c5e17_cycle_peak/source/report.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+Submitted batch job 41214
+Scoring logs: /mnt/oss/user/xcyle/project/slurm-41214_%a.out
+
+Report command: sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=16G -t 00:25:00 --dependency=afterok:41214 --kill-on-invalid-dep=yes --job-name=u20-sched-report /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_explore/run.sh report 
+aa99c9bab9b3aaa2c295f6b8e778e9878c4d7a6567688fb4f03d41d701b2cd16  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_explore/source/report_explore.py
+Submitted batch job 41224
+Report log: /mnt/oss/user/xcyle/project/slurm-41224.out
+Scheduling update: scontrol update JobId=41210_2 Partition=dev QOS=dev
+Scheduling update: scontrol update JobId=41210_5 Partition=dev QOS=dev
+Scheduling update: scontrol update JobId=41210_8 Partition=dev QOS=dev
+Scheduling update: scontrol update JobId=41210_0 Partition=dev QOS=dev
+Scheduling update: scontrol update JobId=41210_1 Partition=dev QOS=dev
+Scheduling update: scontrol update JobId=41210_3 Partition=dev QOS=dev
+Scheduling update: scontrol update JobId=41210_4 Partition=dev QOS=dev
+Scheduling update: scontrol update JobId=41210_6 Partition=dev QOS=dev
+Scheduling update: scontrol update JobId=41210_7 Partition=dev QOS=dev
+Array throttle verified at 5 in scontrol; update reported some earlier tasks had already finished.

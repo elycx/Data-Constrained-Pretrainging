@@ -1,0 +1,57 @@
+{
+  "config": {
+    "case": "k16",
+    "shared_epochs": 16,
+    "epochs": 24,
+    "tail_epochs": 8,
+    "members": 2,
+    "shared_seed": 0,
+    "branch_seeds": [
+      0,
+      1
+    ],
+    "eLR": 0.511,
+    "WD": 0.6683,
+    "optimizer_updates": 640,
+    "processed_training_tokens": 314572800,
+    "snapshots_per_member": 12,
+    "shared_snapshots": 4,
+    "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+    "device_batch_size": 10,
+    "schedule": "complete member recipe from step 1; no restart at fork",
+    "calibration": "full second-half snapshot history, shared snapshots included in each member"
+  },
+  "final_single_nll": [
+    4.7332777126960455,
+    4.732539301997967
+  ],
+  "final_single_mean_nll": 4.732908507347006,
+  "final_equal_ensemble_nll": 4.656198551534195,
+  "final_equal_ensemble_ppl": 105.2352743420105,
+  "ensemble_gain_nats": 0.07670995581281126,
+  "calibration_selected_snapshot_scores": [
+    {
+      "U": "10",
+      "d": "6",
+      "R": "24",
+      "M": "1",
+      "eLR": "0.511",
+      "WD": "0.6683",
+      "val_loss": "4.632799",
+      "calib_loss": "4.666362",
+      "strategy": "last12-age-decay4"
+    },
+    {
+      "U": "10",
+      "d": "6",
+      "R": "24",
+      "M": "2",
+      "eLR": "0.511",
+      "WD": "0.6683",
+      "val_loss": "4.613088",
+      "calib_loss": "4.647151",
+      "strategy": "last7-age-decay4"
+    }
+  ],
+  "integrity": "all snapshot sizes, steps and finite values verified; inherited shared NLL arrays exactly match prefix"
+}

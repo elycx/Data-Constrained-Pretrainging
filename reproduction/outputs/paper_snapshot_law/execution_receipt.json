@@ -1,0 +1,33 @@
+{
+  "jobs": {
+    "failed_pilot": 31668,
+    "main_array": 31669,
+    "bounds_and_objective_array": 31675,
+    "reduced_array": 31679,
+    "report": 31681,
+    "final_report": 31682
+  },
+  "successful_array_tasks": 12,
+  "successful_reports": 2,
+  "GPU_hours": 0,
+  "allocated_CPU_core_hours_including_failed_pilot": 0.3355555555555556,
+  "environment": "project .venv on llmenv; BLAS/OMP threads 1; unchanged dependencies",
+  "code_head": "15954f3d83bbe6007c5b150cccedaaf89502a48e",
+  "source_sha256": {
+    "reproduction/analysis/fit_paper_snapshot_law.py": "bd7d8d1afc31e58e51dca95c7aeac603f40ac26f37bb9034fdceda360cfbed2b",
+    "reproduction/analysis/report_paper_snapshot_law.py": "e746a49a43d791f79fa002f246021ca54673ad7cfa7cbd311bfb1382242e8595",
+    "reproduction/analysis/predict_paper_snapshot_law.py": "10a48cf7964b02dd46b8abd387184d927c3137f7c3dc01c1c7f857426673f6ed",
+    "reproduction/slurm/fit_paper_snapshot_array.sh": "853910a8dd191f2ebeade9a73d1d00c2161485e15e518a5b4e80266ceb6c1829",
+    "reproduction/slurm/fit_paper_snapshot_refine.sh": "9c43a7fbef0aa12458bb6bcf3c4054cbde775f21f24cdc91c436d36e94a3f905",
+    "reproduction/slurm/fit_paper_snapshot_reduce.sh": "61446b6eaae8c0f926c482b95f9f302776dfad220ebe060597dd1aa9a01d5c12"
+  },
+  "earlier_source": "source/fit_paper_snapshot_law_v1.py records initial bounds; first six array fits used kappa upper bound 2, later refined fits used 3",
+  "commands": {
+    "arrays": "sbatch -p dev --qos=dev -N1 -n1 -c2 --mem=4G -t 00:20:00 --array=<0-5|0-3|0-1> reproduction/slurm/<array script>",
+    "report": "sbatch -p dev --qos=dev -N1 -n1 -c2 --mem=4G -t 00:10:00 --wrap=\"cd project && OPENBLAS_NUM_THREADS=1 .venv/bin/python -u reproduction/analysis/report_paper_snapshot_law.py\""
+  },
+  "logs": "/mnt/oss/user/xcyle/project/slurm-<JobID>[_<TaskID>].out",
+  "selected_model": "paper_k_gated_huber_reduced",
+  "no_retraining": true,
+  "shared_environment_unchanged": true
+}

@@ -1,0 +1,196 @@
+{
+  "summaries": [
+    {
+      "schedule": "original",
+      "first_three_mean": 4.111394039366286,
+      "mean_nll": 4.111543180720713,
+      "last_five_mean": 4.112565527290501,
+      "best_nll": 4.1069220695349875,
+      "best_cycle": 3,
+      "worst_nll": 4.117604706695378,
+      "final_nll": 4.11337960916847,
+      "rise_to_cycle_10": 0.006457539633482057,
+      "mean_delta": 0.0,
+      "late_delta": 0.0,
+      "cycles_better": 0
+    },
+    {
+      "schedule": "flat_wd",
+      "first_three_mean": 4.112685470757204,
+      "mean_nll": 4.1115362546233865,
+      "last_five_mean": 4.112006766641661,
+      "best_nll": 4.107655720512198,
+      "best_cycle": 3,
+      "worst_nll": 4.11850362818786,
+      "final_nll": 4.112598201424949,
+      "rise_to_cycle_10": 0.004942480912751179,
+      "mean_delta": -6.9260973267759596e-06,
+      "late_delta": -0.0005587606488397512,
+      "cycles_better": 6
+    },
+    {
+      "schedule": "early_wd",
+      "first_three_mean": 4.1110384629770405,
+      "mean_nll": 4.110187483383376,
+      "last_five_mean": 4.1107596767881684,
+      "best_nll": 4.106013393445327,
+      "best_cycle": 4,
+      "worst_nll": 4.116672543475918,
+      "final_nll": 4.10975134973134,
+      "rise_to_cycle_10": 0.0037379562860131443,
+      "mean_delta": -0.0013556973373374248,
+      "late_delta": -0.0018058505023326177,
+      "cycles_better": 9
+    },
+    {
+      "schedule": "cosine_lr",
+      "first_three_mean": 4.111627079605755,
+      "mean_nll": 4.110722115472295,
+      "last_five_mean": 4.111439485036005,
+      "best_nll": 4.106544346064551,
+      "best_cycle": 3,
+      "worst_nll": 4.118258567408631,
+      "final_nll": 4.1110449793534665,
+      "rise_to_cycle_10": 0.004500633288915701,
+      "mean_delta": -0.0008210652484184067,
+      "late_delta": -0.0011260422544960846,
+      "cycles_better": 7
+    },
+    {
+      "schedule": "lr_plateaus",
+      "first_three_mean": 4.116173841943973,
+      "mean_nll": 4.114608050793124,
+      "last_five_mean": 4.114758129188427,
+      "best_nll": 4.111462905803681,
+      "best_cycle": 4,
+      "worst_nll": 4.122557370643789,
+      "final_nll": 4.115620407874042,
+      "rise_to_cycle_10": 0.004157502070360586,
+      "mean_delta": 0.0030648700724107414,
+      "late_delta": 0.0021926018979261386,
+      "cycles_better": 0
+    },
+    {
+      "schedule": "higher_lr_peak",
+      "first_three_mean": 4.115174300260572,
+      "mean_nll": 4.113442950798672,
+      "last_five_mean": 4.113293008367284,
+      "best_nll": 4.110704367694496,
+      "best_cycle": 4,
+      "worst_nll": 4.119961517072504,
+      "final_nll": 4.11550430313892,
+      "rise_to_cycle_10": 0.004799935444423475,
+      "mean_delta": 0.0018997700779586069,
+      "late_delta": 0.0007274810767832207,
+      "cycles_better": 1
+    }
+  ],
+  "schedules": {
+    "original": {
+      "label": "Original",
+      "start": [
+        1.0,
+        0.7
+      ],
+      "end": [
+        0.07999999999999996,
+        1.0
+      ],
+      "lr_sum_ratio": 1.0,
+      "lr_wd_sum_ratio": 1.0
+    },
+    "flat_wd": {
+      "label": "Flat WD 0.85\u00d7",
+      "start": [
+        1.0,
+        0.85
+      ],
+      "end": [
+        0.07999999999999996,
+        0.85
+      ],
+      "lr_sum_ratio": 1.0,
+      "lr_wd_sum_ratio": 1.0488068069317933
+    },
+    "early_wd": {
+      "label": "Front-loaded WD, matched total",
+      "start": [
+        1.0,
+        0.9208895563647463
+      ],
+      "end": [
+        0.07999999999999996,
+        0.6208895563647463
+      ],
+      "lr_sum_ratio": 1.0,
+      "lr_wd_sum_ratio": 1.0000000000000007
+    },
+    "cosine_lr": {
+      "label": "Cosine LR",
+      "start": [
+        1.0,
+        0.7
+      ],
+      "end": [
+        0.08,
+        1.0
+      ],
+      "lr_sum_ratio": 0.9998889461125925,
+      "lr_wd_sum_ratio": 0.9883233527356738
+    },
+    "lr_plateaus": {
+      "label": "High and low LR plateaus",
+      "start": [
+        1.0,
+        0.7
+      ],
+      "end": [
+        0.07999999999999996,
+        1.0
+      ],
+      "lr_sum_ratio": 0.9999999999999992,
+      "lr_wd_sum_ratio": 0.9828592352668474
+    },
+    "higher_lr_peak": {
+      "label": "LR peak 1.05\u00d7",
+      "start": [
+        1.05,
+        0.7
+      ],
+      "end": [
+        0.08000000000000007,
+        1.0
+      ],
+      "lr_sum_ratio": 1.046072241579029,
+      "lr_wd_sum_ratio": 1.0456196559075386
+    }
+  },
+  "hardware": {
+    "original": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "host": "token-qhyb-gpu-h100-0007.host.platform.shaipower.com"
+    },
+    "flat_wd": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "host": "token-qhyb-gpu-h100-0007.host.platform.shaipower.com"
+    },
+    "early_wd": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "host": "token-qhyb-gpu-h100-0007.host.platform.shaipower.com"
+    },
+    "cosine_lr": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "host": "token-qhyb-gpu-h100-0007.host.platform.shaipower.com"
+    },
+    "lr_plateaus": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "host": "token-qhyb-gpu-h100-0007.host.platform.shaipower.com"
+    },
+    "higher_lr_peak": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "host": "token-qhyb-gpu-h100-0008.host.platform.shaipower.com"
+    }
+  },
+  "cycle_flops": 88398543173713920,
+  "prefix_sha256": "288875de133b17da96be69d58bceff01778a83f0c95200afc1c1423f19e642ce"
+}

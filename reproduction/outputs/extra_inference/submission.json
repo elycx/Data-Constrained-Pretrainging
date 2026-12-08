@@ -1,0 +1,31 @@
+{
+  "jobs": {
+    "fine_i015": 31541,
+    "fine_i030": 31546,
+    "high_i030_i480": 31547,
+    "report": 31654,
+    "plot_layout": 31656
+  },
+  "cancelled_erroneous_submission": 31536,
+  "git_head": "15954f3d83bbe6007c5b150cccedaaf89502a48e",
+  "source_sha256": {
+    "reproduction/cim_fine/cim_select.py": "1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db",
+    "reproduction/cim_high/cim_select.py": "4945616442319267712ed7445a78e6847a839527e91097250644096d87fbb01d",
+    "reproduction/analysis/report_extra_inference.py": "9249e0e5431a52cb22fc09852954cfdcc5160082c867e1e5e15c9d8a265b0d52",
+    "reproduction/slurm/cim_fine_i015_array.sh": "3ee0bf7adb6ae4322ee4e1cc88b14e888bea426b9a7d045bc450cb3074506b2f",
+    "reproduction/slurm/cim_fine_i030_array.sh": "959d2d5e32c1a2759adc6d55dd48c81cda197a1c20a5b509827b834318ab1514",
+    "reproduction/slurm/cim_high_extra_i_array.sh": "51a69b5f31cd95418ead950845846b82338693b7a7cf57c97d346fd028d1aace",
+    "reproduction/analysis/render_extra_inference.py": "7d7197d01385487f13195afa70a71768f13e440fe217166b50b20e70e10ce2e8"
+  },
+  "environment": ".venv via llmenv; unchanged shared dependencies",
+  "resources": {
+    "fine": "1 GPU, 4 CPU, 16G, 30min per item; 4 concurrent per array",
+    "high": "1 GPU, 4 CPU, 32G, 2h per item; 4 concurrent",
+    "report": "dev CPU 4, 8G, 15min"
+  },
+  "command_template": "sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=<16G|32G> --gres=gpu:1 -t <00:30:00|02:00:00> --array=<0-44%4|0-11%4> /cfs/software/slurm/session.sbatch bash <array_script>",
+  "log_template": "/mnt/oss/user/xcyle/project/slurm-<JobID>_<ArrayTaskID>.out",
+  "resource_adjustment": "31547 ArrayTaskThrottle raised from 4 to 8 after fine arrays completed; all 12 tasks eventually started",
+  "source_snapshot_note": "Final report script archived after adding certificate checks, delta table, shared y axes; selection sources unchanged since submission.",
+  "cancelled_serial_report": 31560
+}

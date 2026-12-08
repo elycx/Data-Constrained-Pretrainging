@@ -1,0 +1,15 @@
+{
+  "job": 31382,
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 6,
+  "GPU": 0,
+  "CPUs": 2,
+  "memory": "4G",
+  "command": "sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:10:00 --job-name=cim-fine-plot-k /cfs/software/slurm/session.sbatch bash reproduction/slurm/cim_fine_plot_k.sh",
+  "script_sha256": "8209ea36385fb4c8af78922b8149c780ee38f2dd9acb2a1f4ca433e00aeb172f",
+  "environment": "llmenv + project .venv; unchanged",
+  "log": "/mnt/oss/user/xcyle/project/slurm-31382.out",
+  "labels": "k_greedy/k_paper, positive-weight snapshots",
+  "training_or_refitting": false
+}

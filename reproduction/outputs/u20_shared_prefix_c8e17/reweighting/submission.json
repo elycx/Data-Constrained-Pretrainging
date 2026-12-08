@@ -1,0 +1,41 @@
+{
+  "git_head": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "source_hashes": {
+    "reproduction/slurm/shared_prefix_reweight.sh": "dd37876e0dd8a3dd357ae98c74f0295651f5bb96ac1d334e68ac39c0d60f9abd",
+    "reproduction/shared_prefix/reweight.py": "65156343f5e77b5d6832a99cd7858aade46586edc31a50b64eb3608163b7741c",
+    "reproduction/shared_prefix/train.py": "7119907c8af9dfae92c52b8e06e6d140df65ad43b0e06e5912e89c5b2dafd3eb",
+    "reproduction/shared_prefix/plan.py": "e460f57a04fd9cd6a85d19c30a5c109fccc53162a11dd8152347badbca6d3062",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb"
+  },
+  "environment": "llmenv-backed project .venv, H100 BF16 / SDPA, CPU scoring",
+  "log_pattern": "slurm-<jobid>_<arrayindex>.out",
+  "jobs": {
+    "cycle_train": {
+      "id": "32826",
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 04:00:00 -J rw-cycle-train --array=2 /cfs/software/slurm/session.sbatch bash reproduction/slurm/shared_prefix_reweight.sh train --seconds 13500"
+    },
+    "cycle_score": {
+      "id": "32827",
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 02:00:00 -J rw-cycle-score --array=2 --dependency=aftercorr:32826 --kill-on-invalid-dep=yes reproduction/slurm/shared_prefix_reweight.sh score"
+    },
+    "cycle_train_retry": {
+      "id": "32828",
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 04:00:00 --exclude=llm-node02 -J rw-cycle-train --array=2 /cfs/software/slurm/session.sbatch bash reproduction/slurm/shared_prefix_reweight.sh train --seconds 13500"
+    },
+    "cycle_score_retry": {
+      "id": "32829",
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 02:00:00 -J rw-cycle-score --array=2 --dependency=aftercorr:32828 --kill-on-invalid-dep=yes reproduction/slurm/shared_prefix_reweight.sh score"
+    },
+    "complementary_train": {
+      "id": "32830",
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 04:00:00 --exclude=llm-node02 -J rw-complement-train --array=0-1%2 /cfs/software/slurm/session.sbatch bash reproduction/slurm/shared_prefix_reweight.sh train --seconds 13500 --high 1.2"
+    },
+    "complementary_score": {
+      "id": "32831",
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 02:00:00 -J rw-complement-score --array=0-1%2 --dependency=aftercorr:32830 --kill-on-invalid-dep=yes reproduction/slurm/shared_prefix_reweight.sh score"
+    }
+  },
+  "retry_reason": "32826_2: project interpreter permission denied on llm-node02, before experiment initialization",
+  "complementary_high": 1.2
+}

@@ -1,0 +1,4415 @@
+{
+  "fit": {
+    "base": {
+      "success": true,
+      "cost": 8.099881483160914e-05,
+      "condition": 2021.9262455206426,
+      "active_mask": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "starts": 16,
+      "near_optimal_starts": 16,
+      "parameters": {
+        "E": 1.940401241924936,
+        "A": 1.2825426306168715,
+        "alpha": 0.24529181458174049,
+        "B": 0.19852415843531793,
+        "beta": 0.8573634003950608,
+        "P": 0.9834177381206576,
+        "delta": 1.4380624543745487e-44,
+        "kappa": 0.15174364790897432,
+        "overfit_U_exponent": 0.387334664200373
+      }
+    },
+    "gain": {
+      "success": true,
+      "cost": 0.029719754255449465,
+      "condition": 202.92558706318965,
+      "active_mask": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "starts": 16,
+      "near_optimal_starts": 16,
+      "parameters": {
+        "D": 0.20829484503024587,
+        "snapshot_N_exponent": -0.08449169000243971,
+        "snapshot_R_exponent": 0.20653545010941837,
+        "zeta": 1.1572484595097658,
+        "F": 0.2199961662902479,
+        "deep_N_exponent": 0.16527764501553086,
+        "deep_R_exponent": 0.425339321496871,
+        "mu": 0.9749555727486506,
+        "eta_M": 0.0,
+        "R_gate_shift": 0.6729252702496621,
+        "snapshot_U_exponent": 0.1556103559153827,
+        "deep_U_exponent": -0.1849824333628763
+      },
+      "free_parameters": [
+        "D",
+        "snapshot_N_exponent",
+        "snapshot_R_exponent",
+        "zeta",
+        "F",
+        "deep_N_exponent",
+        "deep_R_exponent",
+        "mu",
+        "R_gate_shift",
+        "snapshot_U_exponent",
+        "deep_U_exponent"
+      ]
+    },
+    "selection_H": 0.010894892154419085,
+    "base_recipes": 61,
+    "configurations": 97
+  },
+  "train": {
+    "n": 547,
+    "RMSE": 0.041303748315669846,
+    "MAE": 0.020869267036112384,
+    "max_abs": 0.23637529280535574,
+    "bias": -0.005882580514790151,
+    "R2": 0.9801743358647718
+  },
+  "cv": {
+    "U": {
+      "metrics": {
+        "n": 547,
+        "RMSE": 0.14484580012783632,
+        "MAE": 0.05839376460856378,
+        "max_abs": 1.0159876605515912,
+        "bias": -0.02352320865897572,
+        "R2": 0.7561848839476933
+      },
+      "folds": [
+        {
+          "held": "20000000",
+          "metrics": {
+            "n": 227,
+            "RMSE": 0.2234722389572582,
+            "MAE": 0.11969774750563592,
+            "max_abs": 1.0159876605515912,
+            "bias": -0.0611260021042767,
+            "R2": 0.4171727740077309
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 2.1294052312213904e-05,
+              "condition": 68423.32078696972,
+              "active_mask": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 3.555876652426852e-11,
+                "A": 0.2991422532847837,
+                "alpha": 0.9489338994651845,
+                "B": 2.3424360811136413,
+                "beta": 0.11391044669602443,
+                "P": 1.7565232593991118,
+                "delta": 0.09187060905672907,
+                "kappa": 5.681142987712923e-51,
+                "overfit_U_exponent": 0.08812745581470217
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.0070865199823301785,
+              "condition": 175.12903750093545,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.1885009889468866,
+                "snapshot_N_exponent": -0.0007663785190238204,
+                "snapshot_R_exponent": 0.13046554729095036,
+                "zeta": 1.1567542933347148,
+                "F": 0.15464000982788367,
+                "deep_N_exponent": 0.025421773740382993,
+                "deep_R_exponent": 0.40505343081709033,
+                "mu": 1.0325371520220081,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.3674175985107197,
+                "snapshot_U_exponent": 0.15355588402920814,
+                "deep_U_exponent": -0.19756170649025248
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.005016242176792169,
+            "base_recipes": 28,
+            "configurations": 40
+          }
+        },
+        {
+          "held": "30000000",
+          "metrics": {
+            "n": 165,
+            "RMSE": 0.015197753325828517,
+            "MAE": 0.01204510722188531,
+            "max_abs": 0.04839444047820063,
+            "bias": -0.003598264011836123,
+            "R2": 0.97167531437302
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 6.292292173217178e-05,
+              "condition": 77369.77196551107,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 2,
+              "parameters": {
+                "E": 1.716897401627076e-10,
+                "A": 2.271453958898868,
+                "alpha": 0.18305823969949403,
+                "B": 0.19211025669786944,
+                "beta": 0.9087079979244206,
+                "P": 1.9400612251695626,
+                "delta": 2.6118969283573456e-45,
+                "kappa": 0.1270158315771003,
+                "overfit_U_exponent": 0.1900673186709414
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.021781093308087404,
+              "condition": 208.4802412896619,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21195447820549934,
+                "snapshot_N_exponent": -0.08552363332115517,
+                "snapshot_R_exponent": 0.21244052510334094,
+                "zeta": 1.1742382179862274,
+                "F": 0.2394307559784381,
+                "deep_N_exponent": 0.1275009237823077,
+                "deep_R_exponent": 0.4209723692464394,
+                "mu": 0.9958093928971194,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.7346314543194138,
+                "snapshot_U_exponent": 0.15201880482847455,
+                "deep_U_exponent": -0.13762661948376287
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.012392793690591835,
+            "base_recipes": 47,
+            "configurations": 77
+          }
+        },
+        {
+          "held": "40000000",
+          "metrics": {
+            "n": 155,
+            "RMSE": 0.025624195900979023,
+            "MAE": 0.017951986228993282,
+            "max_abs": 0.09090829246161247,
+            "bias": 0.010336263891380976,
+            "R2": 0.924078502041784
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 5.162212423202619e-05,
+              "condition": 89153.16383507197,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 4.4141685573634053e-10,
+                "A": 3.622194366121365,
+                "alpha": 0.09644277594450222,
+                "B": 0.1888117342909428,
+                "beta": 0.9190728938627291,
+                "P": 0.5908787004663522,
+                "delta": 2.6391033023065625e-44,
+                "kappa": 0.311288382868051,
+                "overfit_U_exponent": 0.5940616399782015
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.023902253263960137,
+              "condition": 202.8384514649946,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21379893021409307,
+                "snapshot_N_exponent": -0.0893437744493647,
+                "snapshot_R_exponent": 0.2183468677214237,
+                "zeta": 1.1590987226179492,
+                "F": 0.24048176922338146,
+                "deep_N_exponent": 0.1430591544370864,
+                "deep_R_exponent": 0.41477918454367996,
+                "mu": 1.0259692421063809,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.7335100902211075,
+                "snapshot_U_exponent": 0.1569018228816995,
+                "deep_U_exponent": -0.04128215883482259
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011940120310356909,
+            "base_recipes": 47,
+            "configurations": 77
+          }
+        }
+      ],
+      "ranking": {
+        "n": 48,
+        "joint_hit": 36,
+        "mean_regret": 0.001718071498768477,
+        "max_regret": 0.015402633977487312
+      }
+    },
+    "C": {
+      "metrics": {
+        "n": 547,
+        "RMSE": 0.06724117574995954,
+        "MAE": 0.028699691474132743,
+        "max_abs": 0.40935781343154254,
+        "bias": -0.00988248771465978,
+        "R2": 0.9474564501247921
+      },
+      "folds": [
+        {
+          "held": "100000000000000000",
+          "metrics": {
+            "n": 53,
+            "RMSE": 0.07252343401765263,
+            "MAE": 0.045910743082524734,
+            "max_abs": 0.20614724595321832,
+            "bias": -0.01009608477598851,
+            "R2": 0.8784210025610792
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 8.099881497455144e-05,
+              "condition": 2021.8469525355442,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9404245218329355,
+                "A": 1.2825399874086858,
+                "alpha": 0.24529158948161184,
+                "B": 0.19852415876049864,
+                "beta": 0.8573630878069276,
+                "P": 0.9833970438212567,
+                "delta": 6.473666979474826e-43,
+                "kappa": 0.15174596740885507,
+                "overfit_U_exponent": 0.38734281402157295
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.021998360085767416,
+              "condition": 183.30115968703282,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.19543223233572488,
+                "snapshot_N_exponent": -0.08048197233680225,
+                "snapshot_R_exponent": 0.17338117365320946,
+                "zeta": 1.1285019390670974,
+                "F": 0.24051611526091685,
+                "deep_N_exponent": 0.11889626052428508,
+                "deep_R_exponent": 0.4246116794373393,
+                "mu": 1.1442920303027044,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.5905211660455725,
+                "snapshot_U_exponent": 0.12204064248537888,
+                "deep_U_exponent": -0.06631275736775101
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.006737520490080273,
+            "base_recipes": 61,
+            "configurations": 82
+          }
+        },
+        {
+          "held": "1600000000000000000",
+          "metrics": {
+            "n": 88,
+            "RMSE": 0.01411983265075035,
+            "MAE": 0.012566991018503533,
+            "max_abs": 0.024767214427954265,
+            "bias": -0.0027553929964255815,
+            "R2": 0.9634164566584572
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 8.261005690401517e-05,
+              "condition": 6551.395426817477,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 0.8957998926447767,
+                "A": 2.248433193079147,
+                "alpha": 0.1767012397189767,
+                "B": 0.18511929866146767,
+                "beta": 0.9267681281438934,
+                "P": 1.071782970893044,
+                "delta": 1.1919639988833988e-39,
+                "kappa": 0.20628417222012851,
+                "overfit_U_exponent": 0.32925364302655985
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.0252455052723232,
+              "condition": 210.4500788086707,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.206634537105864,
+                "snapshot_N_exponent": -0.08457927327206358,
+                "snapshot_R_exponent": 0.21090352786916491,
+                "zeta": 1.2004811221937528,
+                "F": 0.2366579185076705,
+                "deep_N_exponent": 0.126165049099075,
+                "deep_R_exponent": 0.37232632854851755,
+                "mu": 1.0665598629928619,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6824708378440777,
+                "snapshot_U_exponent": 0.15078568706938786,
+                "deep_U_exponent": -0.2119414085677144
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011053552041568502,
+            "base_recipes": 55,
+            "configurations": 87
+          }
+        },
+        {
+          "held": "200000000000000000",
+          "metrics": {
+            "n": 137,
+            "RMSE": 0.031135637265707134,
+            "MAE": 0.023185207140337647,
+            "max_abs": 0.08399026762037032,
+            "bias": 0.020368530322015018,
+            "R2": 0.9433577102195536
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 5.85829305095479e-05,
+              "condition": 2133.564019042962,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9360464729083697,
+                "A": 1.352165233741726,
+                "alpha": 0.26399675537132045,
+                "B": 0.2000482310641358,
+                "beta": 0.8923313421478462,
+                "P": 0.9248107486698266,
+                "delta": 7.243661930891722e-43,
+                "kappa": 0.18668485002362312,
+                "overfit_U_exponent": 0.3962272317887715
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.020784643536144558,
+              "condition": 201.76051245529985,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21080622072371105,
+                "snapshot_N_exponent": -0.05400366530855523,
+                "snapshot_R_exponent": 0.16496137999703694,
+                "zeta": 1.1155015180680543,
+                "F": 0.19339941490347046,
+                "deep_N_exponent": 0.08585912299325463,
+                "deep_R_exponent": 0.5411319164820475,
+                "mu": 0.820461544413977,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6999705591699344,
+                "snapshot_U_exponent": 0.20458972667523234,
+                "deep_U_exponent": -0.33754619379183964
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.01238185245566703,
+            "base_recipes": 51,
+            "configurations": 72
+          }
+        },
+        {
+          "held": "400000000000000000",
+          "metrics": {
+            "n": 109,
+            "RMSE": 0.012181537423994472,
+            "MAE": 0.009342006002946336,
+            "max_abs": 0.041707104156559094,
+            "bias": -0.001973191862291484,
+            "R2": 0.9870757309227005
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.358880783603849e-05,
+              "condition": 1799.8994162673955,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.013929607828388,
+                "A": 1.3075785699729485,
+                "alpha": 0.2456158105855058,
+                "B": 0.19702091929389096,
+                "beta": 0.86679792968383,
+                "P": 0.8861143458094118,
+                "delta": 1.2592511492925465e-42,
+                "kappa": 0.1723474381342003,
+                "overfit_U_exponent": 0.42535961914852266
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.025692209941805672,
+              "condition": 198.2992656650088,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21114792543212385,
+                "snapshot_N_exponent": -0.09169495887794245,
+                "snapshot_R_exponent": 0.2100013667718432,
+                "zeta": 1.1724979781593492,
+                "F": 0.22219161623581088,
+                "deep_N_exponent": 0.2269334636230807,
+                "deep_R_exponent": 0.4350005847949552,
+                "mu": 0.996369477196786,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.7009652653074734,
+                "snapshot_U_exponent": 0.16989486279117225,
+                "deep_U_exponent": -0.2350967974692616
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011825288882527547,
+            "base_recipes": 57,
+            "configurations": 81
+          }
+        },
+        {
+          "held": "50000000000000000",
+          "metrics": {
+            "n": 42,
+            "RMSE": 0.21838616625801743,
+            "MAE": 0.15660347994730364,
+            "max_abs": 0.40935781343154254,
+            "bias": -0.1475058700045468,
+            "R2": 0.6575069776930812
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 6.818894917413128e-05,
+              "condition": 1692.1106714965026,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.066679442184917,
+                "A": 1.2079339377445126,
+                "alpha": 0.24902419136543966,
+                "B": 0.20669895559061555,
+                "beta": 0.7234504633642981,
+                "P": 0.9191540897484876,
+                "delta": 2.664753060689323e-43,
+                "kappa": 0.14842618703016658,
+                "overfit_U_exponent": 0.41889379281947015
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.022663113353079873,
+              "condition": 170.84297646332672,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.19143986600609442,
+                "snapshot_N_exponent": -0.09012123800744476,
+                "snapshot_R_exponent": 0.18131636209027252,
+                "zeta": 1.1439212969824708,
+                "F": 0.16696202916264194,
+                "deep_N_exponent": 0.24530770278207237,
+                "deep_R_exponent": 0.30221407664914063,
+                "mu": 0.8026960723256964,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.4645927111188635,
+                "snapshot_U_exponent": 0.17542919579588862,
+                "deep_U_exponent": -0.22917160214759266
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011168713350284439,
+            "base_recipes": 56,
+            "configurations": 82
+          }
+        },
+        {
+          "held": "800000000000000000",
+          "metrics": {
+            "n": 118,
+            "RMSE": 0.014501536655942341,
+            "MAE": 0.011759054686562104,
+            "max_abs": 0.03380928383420834,
+            "bias": -0.008545066983401513,
+            "R2": 0.9832998371894021
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 8.03613865894356e-05,
+              "condition": 4793.697986733872,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.3307732010963058,
+                "A": 1.351287302783038,
+                "alpha": 0.23650805241449416,
+                "B": 0.20356012183970587,
+                "beta": 0.8839672495136378,
+                "P": 1.5241033148333756,
+                "delta": 2.966486288847846e-42,
+                "kappa": 0.10117391385505813,
+                "overfit_U_exponent": 0.2465045282104086
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.024255096567307993,
+              "condition": 260.1699606056364,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.2411668670567602,
+                "snapshot_N_exponent": -0.09098339028986692,
+                "snapshot_R_exponent": 0.2978951972442682,
+                "zeta": 1.2025130617725415,
+                "F": 0.26065259423729736,
+                "deep_N_exponent": 0.16317174901015158,
+                "deep_R_exponent": 0.47448026068236415,
+                "mu": 0.9737903346651674,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.9561267622922449,
+                "snapshot_U_exponent": 0.10580614384730876,
+                "deep_U_exponent": -0.08854770001706432
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.01216361157792314,
+            "base_recipes": 56,
+            "configurations": 81
+          }
+        }
+      ],
+      "ranking": {
+        "n": 48,
+        "joint_hit": 36,
+        "mean_regret": 0.0016275377435209515,
+        "max_regret": 0.014884745240333785
+      }
+    },
+    "N": {
+      "metrics": {
+        "n": 547,
+        "RMSE": 0.04015857465642276,
+        "MAE": 0.02286923395523702,
+        "max_abs": 0.20542033729631992,
+        "bias": -0.005703234964128661,
+        "R2": 0.9812584548588803
+      },
+      "folds": [
+        {
+          "held": "100835328",
+          "metrics": {
+            "n": 67,
+            "RMSE": 0.016581985767666712,
+            "MAE": 0.01471251125357954,
+            "max_abs": 0.025792663177830022,
+            "bias": -0.011965862991922564,
+            "R2": 0.9883458450795859
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.795780158295538e-05,
+              "condition": 13909.07515820351,
+              "active_mask": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.716967333097888e-35,
+                "A": 3.1657954810760756,
+                "alpha": 0.12407608031648609,
+                "B": 0.192998095358789,
+                "beta": 0.907124258032723,
+                "P": 1.0468294086351053,
+                "delta": 1.2691145834065264e-42,
+                "kappa": 0.21504311508925153,
+                "overfit_U_exponent": 0.3473454504506708
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.026800341264403862,
+              "condition": 215.22771668047412,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21534375274717535,
+                "snapshot_N_exponent": -0.1234538111406676,
+                "snapshot_R_exponent": 0.2220246037705965,
+                "zeta": 1.203634695191907,
+                "F": 0.23130501147883983,
+                "deep_N_exponent": 0.22621275339408903,
+                "deep_R_exponent": 0.4540185039214468,
+                "mu": 0.9794947646296441,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.7546582574849912,
+                "snapshot_U_exponent": 0.1852985577473288,
+                "deep_U_exponent": -0.26204550228259654
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.01111312084558041,
+            "base_recipes": 54,
+            "configurations": 87
+          }
+        },
+        {
+          "held": "16023552",
+          "metrics": {
+            "n": 33,
+            "RMSE": 0.035885746457061884,
+            "MAE": 0.026464180331220943,
+            "max_abs": 0.09053227558037502,
+            "bias": 0.014103552367171843,
+            "R2": 0.824120215227925
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.1042340145074e-05,
+              "condition": 2153.11883285788,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9457985936172746,
+                "A": 1.2585586157257553,
+                "alpha": 0.27612641785361275,
+                "B": 0.19557685498571933,
+                "beta": 0.8716014707276313,
+                "P": 1.0078533326794095,
+                "delta": 5.27939137516022e-43,
+                "kappa": 0.16530642748586316,
+                "overfit_U_exponent": 0.3710134981114976
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.027738239573043298,
+              "condition": 192.1634517118156,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21179350300254093,
+                "snapshot_N_exponent": -0.04003149115896981,
+                "snapshot_R_exponent": 0.18894187187637482,
+                "zeta": 1.142063657498484,
+                "F": 0.2104155344892285,
+                "deep_N_exponent": 0.11067820999027538,
+                "deep_R_exponent": 0.4610177007123098,
+                "mu": 0.9463766022272021,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.664582142688578,
+                "snapshot_U_exponent": 0.1464254567278131,
+                "deep_U_exponent": -0.18029060944531491
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.009597209383488667,
+            "base_recipes": 56,
+            "configurations": 88
+          }
+        },
+        {
+          "held": "22241280",
+          "metrics": {
+            "n": 34,
+            "RMSE": 0.03670417712206112,
+            "MAE": 0.024251057204832553,
+            "max_abs": 0.12419969188446611,
+            "bias": 0.0008127713710820113,
+            "R2": 0.952233065547612
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.228736796612783e-05,
+              "condition": 2050.6648785663197,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9165158273463638,
+                "A": 1.3149673823228751,
+                "alpha": 0.23519979708478528,
+                "B": 0.1985328980658108,
+                "beta": 0.8588645659317311,
+                "P": 0.9736085598287565,
+                "delta": 3.1895704588090845e-42,
+                "kappa": 0.15153534989825868,
+                "overfit_U_exponent": 0.39192447760047744
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.025736058058306772,
+              "condition": 190.24143911357308,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20103545743046447,
+                "snapshot_N_exponent": -0.08924238881496649,
+                "snapshot_R_exponent": 0.18769952253615937,
+                "zeta": 1.1444883718793324,
+                "F": 0.20590152844332418,
+                "deep_N_exponent": 0.16094091381330766,
+                "deep_R_exponent": 0.42603336994064456,
+                "mu": 0.9194363446464612,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6224137055226053,
+                "snapshot_U_exponent": 0.1552174253713909,
+                "deep_U_exponent": -0.20118172208761134
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.010774966956360458,
+            "base_recipes": 56,
+            "configurations": 88
+          }
+        },
+        {
+          "held": "29933568",
+          "metrics": {
+            "n": 34,
+            "RMSE": 0.07643741309798716,
+            "MAE": 0.052829989534411814,
+            "max_abs": 0.20542033729631992,
+            "bias": -0.013245668914373385,
+            "R2": 0.9230469638680789
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.110479285485123e-05,
+              "condition": 1887.8923438885809,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.009561879282279,
+                "A": 1.203186074190224,
+                "alpha": 0.26163493596561715,
+                "B": 0.200890713950889,
+                "beta": 0.833634135048791,
+                "P": 0.9933747519572432,
+                "delta": 3.616068164464767e-43,
+                "kappa": 0.14647334941665932,
+                "overfit_U_exponent": 0.38486035153840864
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.021896297420902853,
+              "condition": 177.0005551689873,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.1965406479298834,
+                "snapshot_N_exponent": -0.08263524964686803,
+                "snapshot_R_exponent": 0.18126114367553592,
+                "zeta": 1.1450869308057627,
+                "F": 0.20551187551315192,
+                "deep_N_exponent": 0.15907194105500488,
+                "deep_R_exponent": 0.39475280807383784,
+                "mu": 0.9699472346524474,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.562709618896318,
+                "snapshot_U_exponent": 0.14985498126207783,
+                "deep_U_exponent": -0.1478629103243512
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.009381618456579175,
+            "base_recipes": 56,
+            "configurations": 88
+          }
+        },
+        {
+          "held": "39395328",
+          "metrics": {
+            "n": 115,
+            "RMSE": 0.055023518596399576,
+            "MAE": 0.031115516302176186,
+            "max_abs": 0.19719024807253493,
+            "bias": -0.006783042711977475,
+            "R2": 0.9628021800048908
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 5.649014178367076e-05,
+              "condition": 2403.895560166774,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.884874141543569,
+                "A": 1.2304481816070352,
+                "alpha": 0.2507646386242179,
+                "B": 0.2002135783634832,
+                "beta": 0.8533670247528442,
+                "P": 1.089108905223713,
+                "delta": 8.718673008754961e-43,
+                "kappa": 0.13388010715943063,
+                "overfit_U_exponent": 0.352445368493098
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.024138627692767912,
+              "condition": 248.7431227673729,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.2200805384019995,
+                "snapshot_N_exponent": -0.09629015710797327,
+                "snapshot_R_exponent": 0.2553423784654912,
+                "zeta": 1.148031240198143,
+                "F": 0.23184658460774815,
+                "deep_N_exponent": 0.1840455031722248,
+                "deep_R_exponent": 0.3964928667095538,
+                "mu": 1.0160056018884134,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.7505077747625849,
+                "snapshot_U_exponent": 0.1505046339915106,
+                "deep_U_exponent": -0.14109695347327023
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.012147029129958695,
+            "base_recipes": 48,
+            "configurations": 76
+          }
+        },
+        {
+          "held": "50921472",
+          "metrics": {
+            "n": 113,
+            "RMSE": 0.0427218448832833,
+            "MAE": 0.02538590605186884,
+            "max_abs": 0.19258315334126674,
+            "bias": -0.011310291866896503,
+            "R2": 0.9869570300339524
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 5.458706069974762e-05,
+              "condition": 2371.7837064253577,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.0012612077171084,
+                "A": 0.9784428434940463,
+                "alpha": 0.293754883601477,
+                "B": 0.19665630088363628,
+                "beta": 0.8987433705202302,
+                "P": 1.2292107462099062,
+                "delta": 4.822378707135752e-36,
+                "kappa": 0.10236277699538696,
+                "overfit_U_exponent": 0.3208903158234944
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.024835050153089174,
+              "condition": 208.48831863962414,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20531842783465978,
+                "snapshot_N_exponent": -0.0807044248920598,
+                "snapshot_R_exponent": 0.19688662910723187,
+                "zeta": 1.132576169007225,
+                "F": 0.2248629353519221,
+                "deep_N_exponent": 0.16118494685620738,
+                "deep_R_exponent": 0.3972955320068539,
+                "mu": 1.0364093619712718,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6476712967501077,
+                "snapshot_U_exponent": 0.13886034852303497,
+                "deep_U_exponent": -0.18043125167135904
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011183810074256086,
+            "base_recipes": 48,
+            "configurations": 78
+          }
+        },
+        {
+          "held": "64806912",
+          "metrics": {
+            "n": 151,
+            "RMSE": 0.012169498330965775,
+            "MAE": 0.010481903449329682,
+            "max_abs": 0.028734788858423954,
+            "bias": -0.0020035928723683167,
+            "R2": 0.9875928021381049
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 6.900122263352851e-05,
+              "condition": 474.82976819076634,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.815063436198089,
+                "A": 0.8902457175250394,
+                "alpha": 0.2932355957658494,
+                "B": 0.19082048389874604,
+                "beta": 0.9107737468107828,
+                "P": 0.5066578006172038,
+                "delta": 4.233885761237571e-31,
+                "kappa": 0.1971540159122374,
+                "overfit_U_exponent": 0.8200240709647046
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.024269201128236148,
+              "condition": 224.17617295417026,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.22098344732314618,
+                "snapshot_N_exponent": -0.07976082104419994,
+                "snapshot_R_exponent": 0.23597417496849124,
+                "zeta": 1.1934965253812184,
+                "F": 0.2436745507912762,
+                "deep_N_exponent": 0.14701380071288972,
+                "deep_R_exponent": 0.45423108615808094,
+                "mu": 0.9791718308715225,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.8044586993354427,
+                "snapshot_U_exponent": 0.1672162263022926,
+                "deep_U_exponent": -0.16895814025690434
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.012284909766934448,
+            "base_recipes": 48,
+            "configurations": 77
+          }
+        }
+      ],
+      "ranking": {
+        "n": 48,
+        "joint_hit": 39,
+        "mean_regret": 0.0012733825998017072,
+        "max_regret": 0.020244251009376324
+      }
+    },
+    "U_B": {
+      "metrics": {
+        "n": 547,
+        "RMSE": 0.06491639010236257,
+        "MAE": 0.028842782375424127,
+        "max_abs": 0.40696109046480977,
+        "bias": -0.010340920268111575,
+        "R2": 0.9510269067372896
+      },
+      "folds": [
+        {
+          "held": "(20000000, 100000000000000000)",
+          "metrics": {
+            "n": 45,
+            "RMSE": 0.018307943308056823,
+            "MAE": 0.015405463671141737,
+            "max_abs": 0.03170208037978561,
+            "bias": 0.0019357943378003266,
+            "R2": 0.9100610448249926
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.313680322139911e-05,
+              "condition": 1962.6713083041193,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9601381034290402,
+                "A": 1.2462705072513545,
+                "alpha": 0.24234852633294518,
+                "B": 0.2001358210548932,
+                "beta": 0.8640287198336528,
+                "P": 0.9993470795877875,
+                "delta": 2.3418355443899036e-42,
+                "kappa": 0.1408592947085506,
+                "overfit_U_exponent": 0.38506282266464487
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.028869340224281052,
+              "condition": 198.1172691609905,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20206280988218583,
+                "snapshot_N_exponent": -0.08766559516764381,
+                "snapshot_R_exponent": 0.1921749544310598,
+                "zeta": 1.149706572955925,
+                "F": 0.22235754883624745,
+                "deep_N_exponent": 0.1670565705100962,
+                "deep_R_exponent": 0.43022075754083805,
+                "mu": 1.017680410139409,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6494106441887382,
+                "snapshot_U_exponent": 0.1389972614807116,
+                "deep_U_exponent": -0.2003696402542614
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011169280840037365,
+            "base_recipes": 56,
+            "configurations": 87
+          }
+        },
+        {
+          "held": "(20000000, 12500000000000000)",
+          "metrics": {
+            "n": 12,
+            "RMSE": 0.333318976748435,
+            "MAE": 0.32205578266428353,
+            "max_abs": 0.40696109046480977,
+            "bias": -0.32205578266428353,
+            "R2": -0.8884244682706199
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 6.818894917413128e-05,
+              "condition": 1692.1106714965026,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.066679442184917,
+                "A": 1.2079339377445126,
+                "alpha": 0.24902419136543966,
+                "B": 0.20669895559061555,
+                "beta": 0.7234504633642981,
+                "P": 0.9191540897484876,
+                "delta": 2.664753060689323e-43,
+                "kappa": 0.14842618703016658,
+                "overfit_U_exponent": 0.41889379281947015
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.02832008389562417,
+              "condition": 197.33277958439422,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20376949563125224,
+                "snapshot_N_exponent": -0.09027736805813043,
+                "snapshot_R_exponent": 0.2006872596677521,
+                "zeta": 1.1593579848202724,
+                "F": 0.21099370757147654,
+                "deep_N_exponent": 0.19905014752104094,
+                "deep_R_exponent": 0.3752161248749095,
+                "mu": 0.968553936422735,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6312966366225098,
+                "snapshot_U_exponent": 0.16061774514459276,
+                "deep_U_exponent": -0.2204659653584047
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.010794935210071938,
+            "base_recipes": 56,
+            "configurations": 92
+          }
+        },
+        {
+          "held": "(20000000, 200000000000000000)",
+          "metrics": {
+            "n": 40,
+            "RMSE": 0.009275561782626101,
+            "MAE": 0.00721161962636041,
+            "max_abs": 0.020153928714723435,
+            "bias": -0.003280834996247939,
+            "R2": 0.9835734805993618
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.19790028480304e-05,
+              "condition": 2354.578593685879,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.8788194853907654,
+                "A": 1.3243267995523202,
+                "alpha": 0.2733526270460862,
+                "B": 0.19317309836377428,
+                "beta": 0.8847790424711636,
+                "P": 1.0110836210268608,
+                "delta": 1.6443191777362018e-43,
+                "kappa": 0.1751610807747473,
+                "overfit_U_exponent": 0.365585222791143
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.027015385935086008,
+              "condition": 198.61701046339002,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20933279509354522,
+                "snapshot_N_exponent": -0.03913242826308782,
+                "snapshot_R_exponent": 0.179011894223867,
+                "zeta": 1.1745794405422978,
+                "F": 0.21604799408942324,
+                "deep_N_exponent": 0.12948366876196157,
+                "deep_R_exponent": 0.46356320171775667,
+                "mu": 1.0041517967530507,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6709207657616723,
+                "snapshot_U_exponent": 0.1497507538940084,
+                "deep_U_exponent": -0.23747911023472304
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011248833168636506,
+            "base_recipes": 54,
+            "configurations": 89
+          }
+        },
+        {
+          "held": "(20000000, 25000000000000000)",
+          "metrics": {
+            "n": 30,
+            "RMSE": 0.1576741572718903,
+            "MAE": 0.12797365336768737,
+            "max_abs": 0.2831782883293812,
+            "bias": -0.10105303100460811,
+            "R2": 0.5781799950983653
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 6.690502441423757e-05,
+              "condition": 1941.031848581028,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9687986559791688,
+                "A": 1.279366452084243,
+                "alpha": 0.24791890275838124,
+                "B": 0.20015495826415636,
+                "beta": 0.8172059073153296,
+                "P": 0.9555759595563932,
+                "delta": 5.4500945347963885e-43,
+                "kappa": 0.15664250360261872,
+                "overfit_U_exponent": 0.3975062532554755
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.017799138522297534,
+              "condition": 160.11567915110794,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.18475741867761306,
+                "snapshot_N_exponent": -0.07937164203713035,
+                "snapshot_R_exponent": 0.1532961455682068,
+                "zeta": 1.1369039501275895,
+                "F": 0.19602577081259467,
+                "deep_N_exponent": 0.15937379761619377,
+                "deep_R_exponent": 0.40151108491850457,
+                "mu": 0.8721300050744321,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.47314024614940275,
+                "snapshot_U_exponent": 0.13096709869055403,
+                "deep_U_exponent": -0.023764496627849525
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.006919063696267135,
+            "base_recipes": 56,
+            "configurations": 87
+          }
+        },
+        {
+          "held": "(20000000, 400000000000000000)",
+          "metrics": {
+            "n": 30,
+            "RMSE": 0.005790113368291136,
+            "MAE": 0.004700102410881716,
+            "max_abs": 0.013612560685513309,
+            "bias": -0.00234266664118065,
+            "R2": 0.9895139519448715
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.800609913308904e-05,
+              "condition": 1898.948773431639,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9524582833252622,
+                "A": 1.3299655842512352,
+                "alpha": 0.23546158569125555,
+                "B": 0.20019584764861575,
+                "beta": 0.8487465664120178,
+                "P": 0.9217114196456768,
+                "delta": 6.870375462438152e-43,
+                "kappa": 0.16299907550294035,
+                "overfit_U_exponent": 0.41285280942299457
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.029287315513647227,
+              "condition": 219.5599000746949,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21601104062135856,
+                "snapshot_N_exponent": -0.10150911830498108,
+                "snapshot_R_exponent": 0.22638993781596023,
+                "zeta": 1.1781994264483622,
+                "F": 0.22667775383851152,
+                "deep_N_exponent": 0.19429709914072157,
+                "deep_R_exponent": 0.44757871604587574,
+                "mu": 0.9828008597723991,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.734837576784829,
+                "snapshot_U_exponent": 0.18480744965541204,
+                "deep_U_exponent": -0.24106983063842785
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011177223556570852,
+            "base_recipes": 58,
+            "configurations": 91
+          }
+        },
+        {
+          "held": "(20000000, 50000000000000000)",
+          "metrics": {
+            "n": 55,
+            "RMSE": 0.04064890698126584,
+            "MAE": 0.035330248585350464,
+            "max_abs": 0.07997311333201651,
+            "bias": 0.035194645894994284,
+            "R2": 0.7786967055744644
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.160574683558498e-05,
+              "condition": 2121.8936086039644,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9441145461327147,
+                "A": 1.2175269165378224,
+                "alpha": 0.2666036760957244,
+                "B": 0.19956830222446884,
+                "beta": 0.8925938614011907,
+                "P": 1.048943515463381,
+                "delta": 1.8014636024501284e-43,
+                "kappa": 0.14580797909720802,
+                "overfit_U_exponent": 0.36234239697415926
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.025418624404473712,
+              "condition": 192.6961558001148,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.1970668641721519,
+                "snapshot_N_exponent": -0.08907588162962338,
+                "snapshot_R_exponent": 0.1798067212031103,
+                "zeta": 1.1216579690420425,
+                "F": 0.1708160996881094,
+                "deep_N_exponent": 0.16584918575263893,
+                "deep_R_exponent": 0.3792663884246623,
+                "mu": 0.8590559143744616,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.5326598341164788,
+                "snapshot_U_exponent": 0.17460737898542927,
+                "deep_U_exponent": -0.3131405723741634
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011314418926248793,
+            "base_recipes": 56,
+            "configurations": 82
+          }
+        },
+        {
+          "held": "(20000000, 800000000000000000)",
+          "metrics": {
+            "n": 15,
+            "RMSE": 0.01884439076822912,
+            "MAE": 0.01655600817451166,
+            "max_abs": 0.031280286692386916,
+            "bias": 0.004609404522977911,
+            "R2": 0.8242165404358714
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 8.49968983928583e-05,
+              "condition": 3869.2969651203493,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.5056269188999625,
+                "A": 1.3054610986762891,
+                "alpha": 0.24108882227840905,
+                "B": 0.20439636773119757,
+                "beta": 0.8820189339174096,
+                "P": 1.3944414462398942,
+                "delta": 8.444333740937935e-42,
+                "kappa": 0.10693275858154484,
+                "overfit_U_exponent": 0.2693336590333084
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.02780755377050004,
+              "condition": 252.95146408969342,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.22958005411396568,
+                "snapshot_N_exponent": -0.08568156924340369,
+                "snapshot_R_exponent": 0.27146514167935226,
+                "zeta": 1.1744311594263686,
+                "F": 0.24486386174759917,
+                "deep_N_exponent": 0.16726693454753735,
+                "deep_R_exponent": 0.45240521257988436,
+                "mu": 0.9877522934508616,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.8446796529239033,
+                "snapshot_U_exponent": 0.1341270997223231,
+                "deep_U_exponent": -0.14349588285626394
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.010894892154419088,
+            "base_recipes": 58,
+            "configurations": 94
+          }
+        },
+        {
+          "held": "(30000000, 100000000000000000)",
+          "metrics": {
+            "n": 13,
+            "RMSE": 0.022519300962778214,
+            "MAE": 0.016663871042309434,
+            "max_abs": 0.04577379793244063,
+            "bias": 0.01497072855170327,
+            "R2": 0.8244210922778195
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.612535391881809e-05,
+              "condition": 2080.162429169954,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9240203306767765,
+                "A": 1.2852936026326047,
+                "alpha": 0.24250655732068582,
+                "B": 0.19895132471244895,
+                "beta": 0.8587686082759829,
+                "P": 0.9966354968764973,
+                "delta": 1.88973181821006e-43,
+                "kappa": 0.14832672235869218,
+                "overfit_U_exponent": 0.3829765560675069
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.02893890852184811,
+              "condition": 200.11694592533578,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20804052004322146,
+                "snapshot_N_exponent": -0.08487668023792101,
+                "snapshot_R_exponent": 0.20543847171143875,
+                "zeta": 1.1502077172714125,
+                "F": 0.22055290022758334,
+                "deep_N_exponent": 0.16098121988864372,
+                "deep_R_exponent": 0.4224837221858001,
+                "mu": 0.9883650771885967,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6679495232738131,
+                "snapshot_U_exponent": 0.15571119778577217,
+                "deep_U_exponent": -0.17740499293032908
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.01115750756624305,
+            "base_recipes": 59,
+            "configurations": 95
+          }
+        },
+        {
+          "held": "(30000000, 133333333333333333)",
+          "metrics": {
+            "n": 8,
+            "RMSE": 0.007424597552553144,
+            "MAE": 0.005254125292817768,
+            "max_abs": 0.018452422741621177,
+            "bias": -0.0015949625570521597,
+            "R2": 0.9877080279429128
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.900892060688063e-05,
+              "condition": 2012.3118128940034,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.956391637565146,
+                "A": 1.2502760161376345,
+                "alpha": 0.25180822896305943,
+                "B": 0.19725936564508975,
+                "beta": 0.8611959601335251,
+                "P": 1.000440462674095,
+                "delta": 7.464179350569611e-44,
+                "kappa": 0.1487915876452089,
+                "overfit_U_exponent": 0.38183106316404064
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.028690651575666734,
+              "condition": 201.37095456513728,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20738543402803927,
+                "snapshot_N_exponent": -0.08567919488554221,
+                "snapshot_R_exponent": 0.2043780885531875,
+                "zeta": 1.1560381785658045,
+                "F": 0.21571846471105524,
+                "deep_N_exponent": 0.1758354295155315,
+                "deep_R_exponent": 0.4237527401270167,
+                "mu": 0.9445082170795811,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6672831077110973,
+                "snapshot_U_exponent": 0.15409035525936074,
+                "deep_U_exponent": -0.17183716505138655
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011002938605205402,
+            "base_recipes": 60,
+            "configurations": 96
+          }
+        },
+        {
+          "held": "(30000000, 1600000000000000000)",
+          "metrics": {
+            "n": 17,
+            "RMSE": 0.015578760192561344,
+            "MAE": 0.013955182136279084,
+            "max_abs": 0.023497572330362093,
+            "bias": 0.013887303496835254,
+            "R2": 0.8952144820923665
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.54249830029269e-05,
+              "condition": 11288.87193138748,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 0.5144050233558668,
+                "A": 2.05255831958777,
+                "alpha": 0.20015855331808308,
+                "B": 0.1925594087119018,
+                "beta": 0.9021419967727309,
+                "P": 1.6451160592237912,
+                "delta": 3.4610481676924053e-40,
+                "kappa": 0.14324288876501662,
+                "overfit_U_exponent": 0.22267703387239035
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.029030656964202872,
+              "condition": 216.5989225822422,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.2148005554722449,
+                "snapshot_N_exponent": -0.08236455029065018,
+                "snapshot_R_exponent": 0.22545160851991045,
+                "zeta": 1.1614324770836695,
+                "F": 0.22608141368169307,
+                "deep_N_exponent": 0.16184081765956626,
+                "deep_R_exponent": 0.434283580087755,
+                "mu": 0.9801403856895855,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.719981419234092,
+                "snapshot_U_exponent": 0.16123553008982544,
+                "deep_U_exponent": -0.19227554755435777
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.010894892154419088,
+            "base_recipes": 59,
+            "configurations": 95
+          }
+        },
+        {
+          "held": "(30000000, 200000000000000000)",
+          "metrics": {
+            "n": 31,
+            "RMSE": 0.012170874218682825,
+            "MAE": 0.010581543458682644,
+            "max_abs": 0.019381842331147592,
+            "bias": -0.00874317272823493,
+            "R2": 0.9553755144397985
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.712603057108335e-05,
+              "condition": 2057.5329460301336,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9811911323885893,
+                "A": 1.161272718466451,
+                "alpha": 0.2636074233338329,
+                "B": 0.19550140855842632,
+                "beta": 0.8719744922659619,
+                "P": 1.065308329683334,
+                "delta": 2.427916673892142e-43,
+                "kappa": 0.13356970751227532,
+                "overfit_U_exponent": 0.3633154994800146
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.028376645320592423,
+              "condition": 205.33937422655882,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20803559548284217,
+                "snapshot_N_exponent": -0.08467230709054888,
+                "snapshot_R_exponent": 0.20140020337672168,
+                "zeta": 1.157121472170866,
+                "F": 0.22407752364779032,
+                "deep_N_exponent": 0.16662566856717662,
+                "deep_R_exponent": 0.44014323465646077,
+                "mu": 0.9658996328098449,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6882233781961862,
+                "snapshot_U_exponent": 0.17038063848656615,
+                "deep_U_exponent": -0.2059394303335572
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011020402561648488,
+            "base_recipes": 59,
+            "configurations": 93
+          }
+        },
+        {
+          "held": "(30000000, 266666666666666666)",
+          "metrics": {
+            "n": 9,
+            "RMSE": 0.0057080472327929715,
+            "MAE": 0.004830430230469535,
+            "max_abs": 0.010763145122352658,
+            "bias": -0.0036312976628407353,
+            "R2": 0.9908447083278502
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.898991846989687e-05,
+              "condition": 2186.581117576424,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.872061245072841,
+                "A": 1.3309360910355206,
+                "alpha": 0.23516660286341293,
+                "B": 0.20067567223122296,
+                "beta": 0.8468796909334892,
+                "P": 1.0016477226859215,
+                "delta": 4.314331526602161e-43,
+                "kappa": 0.14927043316812988,
+                "overfit_U_exponent": 0.37966713790031553
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.02933381644713276,
+              "condition": 203.19715686953245,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20970472726558587,
+                "snapshot_N_exponent": -0.08369326474091651,
+                "snapshot_R_exponent": 0.20964724119259717,
+                "zeta": 1.1552682832505294,
+                "F": 0.22405992164128327,
+                "deep_N_exponent": 0.15501840029703623,
+                "deep_R_exponent": 0.4257657420413199,
+                "mu": 0.9964668550358853,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6826820235454417,
+                "snapshot_U_exponent": 0.15496621785797457,
+                "deep_U_exponent": -0.1823032009598268
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011127704541024366,
+            "base_recipes": 60,
+            "configurations": 96
+          }
+        },
+        {
+          "held": "(30000000, 400000000000000000)",
+          "metrics": {
+            "n": 36,
+            "RMSE": 0.01430697125761677,
+            "MAE": 0.012298818399998222,
+            "max_abs": 0.024190605194145842,
+            "bias": -0.012145143494717995,
+            "R2": 0.9277133378261719
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.965199789868916e-05,
+              "condition": 2277.9641984206505,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9056521716806358,
+                "A": 1.2257467613084632,
+                "alpha": 0.2515159647069861,
+                "B": 0.19870618059121709,
+                "beta": 0.8588621346986992,
+                "P": 1.074453272584679,
+                "delta": 6.922042878730336e-42,
+                "kappa": 0.13511933569519402,
+                "overfit_U_exponent": 0.35796661988161016
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.02834807676530071,
+              "condition": 205.6370549069909,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21126475260777633,
+                "snapshot_N_exponent": -0.08394706828979633,
+                "snapshot_R_exponent": 0.21268627609717336,
+                "zeta": 1.1602225198710094,
+                "F": 0.22332919898164968,
+                "deep_N_exponent": 0.15852018888164784,
+                "deep_R_exponent": 0.43077844367201756,
+                "mu": 0.9632222082505867,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6984469013994491,
+                "snapshot_U_exponent": 0.14645100863246496,
+                "deep_U_exponent": -0.16938290258985894
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011137234015166505,
+            "base_recipes": 59,
+            "configurations": 93
+          }
+        },
+        {
+          "held": "(30000000, 533333333333333333)",
+          "metrics": {
+            "n": 10,
+            "RMSE": 0.00786132109007287,
+            "MAE": 0.007521422419231616,
+            "max_abs": 0.010102888479111005,
+            "bias": -0.0072661737371846336,
+            "R2": 0.9816869622184206
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 8.14011500407229e-05,
+              "condition": 2230.4180610007597,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.8733622650422954,
+                "A": 1.3957018549258453,
+                "alpha": 0.23024926440424387,
+                "B": 0.1991269438589262,
+                "beta": 0.8508658435081219,
+                "P": 0.9370020723805698,
+                "delta": 9.199401917440003e-43,
+                "kappa": 0.16554479004300027,
+                "overfit_U_exponent": 0.40164033908919106
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.029273905988465805,
+              "condition": 200.9993419147781,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20577219100783375,
+                "snapshot_N_exponent": -0.0835932369887802,
+                "snapshot_R_exponent": 0.2011927953775839,
+                "zeta": 1.160743344017175,
+                "F": 0.22146811324006196,
+                "deep_N_exponent": 0.1591470145739505,
+                "deep_R_exponent": 0.4084402689670918,
+                "mu": 1.0033695953941395,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6545756134763085,
+                "snapshot_U_exponent": 0.15311842420171662,
+                "deep_U_exponent": -0.17998447196815126
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.0109628602674817,
+            "base_recipes": 60,
+            "configurations": 96
+          }
+        },
+        {
+          "held": "(30000000, 66666666666666666)",
+          "metrics": {
+            "n": 7,
+            "RMSE": 0.03630652288939221,
+            "MAE": 0.03492692617316173,
+            "max_abs": 0.05048252082153226,
+            "bias": 0.03492692617316173,
+            "R2": 0.5584235600937815
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.832428852938077e-05,
+              "condition": 2021.8483854123876,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.935254320851531,
+                "A": 1.3058198476989433,
+                "alpha": 0.24294535989386196,
+                "B": 0.19887216581357614,
+                "beta": 0.8595913269353989,
+                "P": 0.9655015037607663,
+                "delta": 2.6016996614881318e-42,
+                "kappa": 0.1564675883287747,
+                "overfit_U_exponent": 0.39292282212364377
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.029348629634435155,
+              "condition": 202.25642197392608,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20866385170713775,
+                "snapshot_N_exponent": -0.08464607925676308,
+                "snapshot_R_exponent": 0.20695991582713905,
+                "zeta": 1.1511691297183781,
+                "F": 0.21985272967437255,
+                "deep_N_exponent": 0.16507242124184146,
+                "deep_R_exponent": 0.42528580020780055,
+                "mu": 0.9735263095821298,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6733940263149708,
+                "snapshot_U_exponent": 0.15516844112134134,
+                "deep_U_exponent": -0.18210936667143587
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011060942761346022,
+            "base_recipes": 60,
+            "configurations": 96
+          }
+        },
+        {
+          "held": "(30000000, 800000000000000000)",
+          "metrics": {
+            "n": 34,
+            "RMSE": 0.013841158035989865,
+            "MAE": 0.012305963852736615,
+            "max_abs": 0.02402374196431678,
+            "bias": -0.012305963852736615,
+            "R2": 0.930702779131189
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 8.27095441523296e-05,
+              "condition": 959.7520133874165,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.4349949108633266,
+                "A": 1.086309168922788,
+                "alpha": 0.2606970467642801,
+                "B": 0.19513712916687534,
+                "beta": 0.8969938081304156,
+                "P": 0.6885458738299812,
+                "delta": 4.2326112187457195e-43,
+                "kappa": 0.17543895058866082,
+                "overfit_U_exponent": 0.5716873703352328
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.02833103578644585,
+              "condition": 200.45355619789106,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.2050990134620359,
+                "snapshot_N_exponent": -0.08852103305356722,
+                "snapshot_R_exponent": 0.19896258702191544,
+                "zeta": 1.1746525415620577,
+                "F": 0.22092568647601576,
+                "deep_N_exponent": 0.15505617052216686,
+                "deep_R_exponent": 0.4154700119256251,
+                "mu": 0.9705632863836894,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6625215421878009,
+                "snapshot_U_exponent": 0.14890714724432708,
+                "deep_U_exponent": -0.1608041222614682
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.010949213252361163,
+            "base_recipes": 59,
+            "configurations": 93
+          }
+        },
+        {
+          "held": "(40000000, 100000000000000000)",
+          "metrics": {
+            "n": 12,
+            "RMSE": 0.03349497171075931,
+            "MAE": 0.03248973206777953,
+            "max_abs": 0.048031889972923736,
+            "bias": 0.03248973206777953,
+            "R2": 0.5870795773301272
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.570845619031366e-05,
+              "condition": 1777.5167909342822,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.0130676036923094,
+                "A": 1.3187025653510673,
+                "alpha": 0.2386658590201811,
+                "B": 0.1998485987541915,
+                "beta": 0.8573123506396679,
+                "P": 0.8742051581907831,
+                "delta": 1.1270638057193521e-42,
+                "kappa": 0.16994190700106712,
+                "overfit_U_exponent": 0.43223800058366263
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.028899434746850233,
+              "condition": 204.26580643186793,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21059608656068632,
+                "snapshot_N_exponent": -0.08390488906823748,
+                "snapshot_R_exponent": 0.21073749959469484,
+                "zeta": 1.1465499182964893,
+                "F": 0.2270514983049642,
+                "deep_N_exponent": 0.1541615331082972,
+                "deep_R_exponent": 0.4209865902152406,
+                "mu": 1.0126785862878744,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6875576734483633,
+                "snapshot_U_exponent": 0.15308686369785085,
+                "deep_U_exponent": -0.1432233465516066
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011060494204782265,
+            "base_recipes": 59,
+            "configurations": 95
+          }
+        },
+        {
+          "held": "(40000000, 133333333333333333)",
+          "metrics": {
+            "n": 7,
+            "RMSE": 0.03199720285259986,
+            "MAE": 0.031389226057664095,
+            "max_abs": 0.0420217809248129,
+            "bias": 0.031389226057664095,
+            "R2": 0.6891798196017564
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.698784311512845e-05,
+              "condition": 1779.1834245840246,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.012014770099846,
+                "A": 1.3050342984689118,
+                "alpha": 0.23867468020465626,
+                "B": 0.19971922274510578,
+                "beta": 0.8536239576997671,
+                "P": 0.888487268847491,
+                "delta": 1.1277634146364565e-42,
+                "kappa": 0.16498269255679754,
+                "overfit_U_exponent": 0.4270237209665912
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.02954369806987709,
+              "condition": 201.84956598235343,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.208490129652191,
+                "snapshot_N_exponent": -0.08466993805824506,
+                "snapshot_R_exponent": 0.2066239597236666,
+                "zeta": 1.1531552928861066,
+                "F": 0.21989380882910314,
+                "deep_N_exponent": 0.16554052713362802,
+                "deep_R_exponent": 0.4257256534532582,
+                "mu": 0.9753026596917792,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6726298921510764,
+                "snapshot_U_exponent": 0.15602851630776443,
+                "deep_U_exponent": -0.18712861840351055
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011050633668303252,
+            "base_recipes": 60,
+            "configurations": 96
+          }
+        },
+        {
+          "held": "(40000000, 1600000000000000000)",
+          "metrics": {
+            "n": 17,
+            "RMSE": 0.014087504741046915,
+            "MAE": 0.011622346499517674,
+            "max_abs": 0.02558277431708511,
+            "bias": 0.008431467438092428,
+            "R2": 0.897994390884016
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 8.125122797605234e-05,
+              "condition": 1315.898392784028,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.2798974518584836,
+                "A": 1.2680088379381513,
+                "alpha": 0.23272566499721137,
+                "B": 0.19248855793602526,
+                "beta": 0.907897794719829,
+                "P": 0.6631366227396442,
+                "delta": 1.3900769393955887e-42,
+                "kappa": 0.19976699453926056,
+                "overfit_U_exponent": 0.5801165022474984
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.029179123698802604,
+              "condition": 205.40093040781437,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.2103753125371248,
+                "snapshot_N_exponent": -0.08567631169088738,
+                "snapshot_R_exponent": 0.21312995965901807,
+                "zeta": 1.16569182108924,
+                "F": 0.22189800750286373,
+                "deep_N_exponent": 0.16783802172299983,
+                "deep_R_exponent": 0.4280812977974941,
+                "mu": 0.9767688400207325,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6894924740630901,
+                "snapshot_U_exponent": 0.16790081828952097,
+                "deep_U_exponent": -0.2048672063712026
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.010894892154419087,
+            "base_recipes": 59,
+            "configurations": 95
+          }
+        },
+        {
+          "held": "(40000000, 200000000000000000)",
+          "metrics": {
+            "n": 28,
+            "RMSE": 0.014953292889689728,
+            "MAE": 0.013842829520729334,
+            "max_abs": 0.022669773071728017,
+            "bias": -0.0058640921768023935,
+            "R2": 0.9354361044959332
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.646598473588327e-05,
+              "condition": 2291.14610023272,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.8956079974520785,
+                "A": 1.1980045877398866,
+                "alpha": 0.2543609581315409,
+                "B": 0.1992841030429736,
+                "beta": 0.8584481061660981,
+                "P": 1.1121859485675514,
+                "delta": 2.0921529122274206e-43,
+                "kappa": 0.12785046615733972,
+                "overfit_U_exponent": 0.3469648375280032
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.028946022262101377,
+              "condition": 209.35099401862504,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21002177574750616,
+                "snapshot_N_exponent": -0.08951380895027376,
+                "snapshot_R_exponent": 0.20632668288397377,
+                "zeta": 1.1525584480783222,
+                "F": 0.22517877267846148,
+                "deep_N_exponent": 0.17002382381479234,
+                "deep_R_exponent": 0.43745921960523515,
+                "mu": 0.9798470691132212,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6940344862324479,
+                "snapshot_U_exponent": 0.1794731838813046,
+                "deep_U_exponent": -0.20516477182793716
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.010989672322167545,
+            "base_recipes": 59,
+            "configurations": 93
+          }
+        },
+        {
+          "held": "(40000000, 266666666666666666)",
+          "metrics": {
+            "n": 9,
+            "RMSE": 0.011426377098061678,
+            "MAE": 0.01035265774948376,
+            "max_abs": 0.0208812851134339,
+            "bias": -0.01035265774948376,
+            "R2": 0.9682538826793494
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.844403851499193e-05,
+              "condition": 2754.227379969102,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.7626638195550244,
+                "A": 1.2875355283489514,
+                "alpha": 0.2532361655120852,
+                "B": 0.19569109484039843,
+                "beta": 0.8727745018294347,
+                "P": 1.1585655411419284,
+                "delta": 7.557310392028272e-43,
+                "kappa": 0.13678627281808994,
+                "overfit_U_exponent": 0.3293575327977842
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.029203621199415313,
+              "condition": 200.057681054532,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20668122487822366,
+                "snapshot_N_exponent": -0.08475053878713047,
+                "snapshot_R_exponent": 0.20337125293643304,
+                "zeta": 1.1581937684203758,
+                "F": 0.2164669604571374,
+                "deep_N_exponent": 0.1699694922915137,
+                "deep_R_exponent": 0.4208057858672428,
+                "mu": 0.9497470128342751,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6618908907132829,
+                "snapshot_U_exponent": 0.15224040546620407,
+                "deep_U_exponent": -0.15468713666505138
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011086081167216365,
+            "base_recipes": 60,
+            "configurations": 96
+          }
+        },
+        {
+          "held": "(40000000, 400000000000000000)",
+          "metrics": {
+            "n": 32,
+            "RMSE": 0.02026068932763647,
+            "MAE": 0.01963965974492804,
+            "max_abs": 0.027438986541835853,
+            "bias": -0.01963965974492804,
+            "R2": 0.872995957353032
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.372115117660705e-05,
+              "condition": 2989.6985197228178,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.7373883891010498,
+                "A": 1.1850073575117162,
+                "alpha": 0.26347688325121194,
+                "B": 0.1942745978327978,
+                "beta": 0.903308726371502,
+                "P": 1.287840729132044,
+                "delta": 1.975572590027443e-44,
+                "kappa": 0.11545890372675542,
+                "overfit_U_exponent": 0.300819341192802
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.02911118638699062,
+              "condition": 201.831851739394,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.2084056080924641,
+                "snapshot_N_exponent": -0.08530210463161257,
+                "snapshot_R_exponent": 0.20655850551615199,
+                "zeta": 1.162136792593881,
+                "F": 0.22026289260981097,
+                "deep_N_exponent": 0.16760184643557993,
+                "deep_R_exponent": 0.4280259465920072,
+                "mu": 0.9677488369915256,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6779117989648521,
+                "snapshot_U_exponent": 0.16117988010765613,
+                "deep_U_exponent": -0.20110956683794598
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011086381956412487,
+            "base_recipes": 59,
+            "configurations": 93
+          }
+        },
+        {
+          "held": "(40000000, 533333333333333333)",
+          "metrics": {
+            "n": 10,
+            "RMSE": 0.022877305716025545,
+            "MAE": 0.022578945923053918,
+            "max_abs": 0.02853567809910995,
+            "bias": -0.022578945923053918,
+            "R2": 0.8526884723589412
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.854001520250742e-05,
+              "condition": 2737.871793489079,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.8006312108997875,
+                "A": 1.157699828957056,
+                "alpha": 0.2640724431794445,
+                "B": 0.19630347983353116,
+                "beta": 0.8877166654748114,
+                "P": 1.2501969618338475,
+                "delta": 3.36850141938154e-44,
+                "kappa": 0.11458366116008055,
+                "overfit_U_exponent": 0.31048116139430587
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.029213553755977416,
+              "condition": 201.1129083594443,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20801973474593352,
+                "snapshot_N_exponent": -0.08414922104783575,
+                "snapshot_R_exponent": 0.20621598896398544,
+                "zeta": 1.1613647690397766,
+                "F": 0.22334175911053045,
+                "deep_N_exponent": 0.1660137315504842,
+                "deep_R_exponent": 0.4166190807814612,
+                "mu": 1.007103112049561,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6719239337500755,
+                "snapshot_U_exponent": 0.15600344677433695,
+                "deep_U_exponent": -0.2077349948593687
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.010915387741571879,
+            "base_recipes": 60,
+            "configurations": 96
+          }
+        },
+        {
+          "held": "(40000000, 66666666666666666)",
+          "metrics": {
+            "n": 7,
+            "RMSE": 0.05163486960464573,
+            "MAE": 0.050671673158112274,
+            "max_abs": 0.06739450564577831,
+            "bias": 0.050671673158112274,
+            "R2": -0.0320299891868121
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.786020805310768e-05,
+              "condition": 1836.7396259825455,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.9962937577225983,
+                "A": 1.3080855055757457,
+                "alpha": 0.2416287977401241,
+                "B": 0.1987936048433394,
+                "beta": 0.8595474092087606,
+                "P": 0.9021723826194629,
+                "delta": 4.575286078322547e-43,
+                "kappa": 0.1658292689852854,
+                "overfit_U_exponent": 0.41953006152003663
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.029307817552376023,
+              "condition": 202.13072799703394,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.2085522199540898,
+                "snapshot_N_exponent": -0.0838502764131977,
+                "snapshot_R_exponent": 0.20729688224170145,
+                "zeta": 1.152572750402348,
+                "F": 0.22034075741010425,
+                "deep_N_exponent": 0.16076183867664434,
+                "deep_R_exponent": 0.42212624547878136,
+                "mu": 0.9742398260120063,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6732374176536282,
+                "snapshot_U_exponent": 0.15191662898136088,
+                "deep_U_exponent": -0.16466809455229137
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.010949512078762668,
+            "base_recipes": 60,
+            "configurations": 96
+          }
+        },
+        {
+          "held": "(40000000, 800000000000000000)",
+          "metrics": {
+            "n": 33,
+            "RMSE": 0.007979033268058086,
+            "MAE": 0.006476505437910636,
+            "max_abs": 0.013832837439969214,
+            "bias": -0.0023363837090360413,
+            "R2": 0.9775624729012784
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 8.00538262599899e-05,
+              "condition": 1401.8309482312984,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.1805844737586586,
+                "A": 1.2524298817354385,
+                "alpha": 0.23912908286278448,
+                "B": 0.19731827717071154,
+                "beta": 0.8639920806496305,
+                "P": 0.7736576743247857,
+                "delta": 4.250232397541107e-45,
+                "kappa": 0.17648526894853625,
+                "overfit_U_exponent": 0.4948527678209502
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.028451746916664526,
+              "condition": 203.61050217834926,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20907677594877988,
+                "snapshot_N_exponent": -0.08573561377013982,
+                "snapshot_R_exponent": 0.21010879003646196,
+                "zeta": 1.163459658493106,
+                "F": 0.22280228834478064,
+                "deep_N_exponent": 0.15836875450283022,
+                "deep_R_exponent": 0.4264354054231546,
+                "mu": 0.9692230421776605,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6879885094617025,
+                "snapshot_U_exponent": 0.12938048714580683,
+                "deep_U_exponent": -0.15786686597278393
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.010899906953142652,
+            "base_recipes": 59,
+            "configurations": 93
+          }
+        }
+      ],
+      "ranking": {
+        "n": 48,
+        "joint_hit": 32,
+        "mean_regret": 0.0023384785175646814,
+        "max_regret": 0.020244251009376324
+      }
+    },
+    "recipe5": {
+      "metrics": {
+        "n": 547,
+        "RMSE": 0.04238901788798371,
+        "MAE": 0.02270108487200308,
+        "max_abs": 0.24757976851371222,
+        "bias": -0.004614524169958664,
+        "R2": 0.9791187966747031
+      },
+      "folds": [
+        {
+          "held": "0",
+          "metrics": {
+            "n": 168,
+            "RMSE": 0.0641407747139147,
+            "MAE": 0.03213409102131103,
+            "max_abs": 0.24757976851371222,
+            "bias": -0.0198029819694206,
+            "R2": 0.9631648523899887
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 3.862274679107444e-05,
+              "condition": 21615.55375530405,
+              "active_mask": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 5.937483538090354e-11,
+                "A": 2.3034435832872857,
+                "alpha": 0.18298229516617875,
+                "B": 0.19538113570489887,
+                "beta": 0.8587653086055665,
+                "P": 1.9040515090171513,
+                "delta": 3.540166053913974e-44,
+                "kappa": 0.13110414910399154,
+                "overfit_U_exponent": 0.192405037805672
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.021710658148791213,
+              "condition": 197.20705396016746,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20914687021445363,
+                "snapshot_N_exponent": -0.08630116126355046,
+                "snapshot_R_exponent": 0.2196767906204338,
+                "zeta": 1.1570502955508108,
+                "F": 0.2242292817915241,
+                "deep_N_exponent": 0.1317565762096716,
+                "deep_R_exponent": 0.37944180836181274,
+                "mu": 0.9874071454756729,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6817714102652427,
+                "snapshot_U_exponent": 0.14757476775649012,
+                "deep_U_exponent": -0.06421772099578615
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.013950401998687682,
+            "base_recipes": 40,
+            "configurations": 69
+          }
+        },
+        {
+          "held": "1",
+          "metrics": {
+            "n": 119,
+            "RMSE": 0.023957057783632815,
+            "MAE": 0.016686512849705896,
+            "max_abs": 0.0926859052242417,
+            "bias": -0.004967962324436203,
+            "R2": 0.989378242577474
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.310233683505707e-05,
+              "condition": 5522.046930639773,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 1.3350926167858896,
+                "A": 1.4788276689898776,
+                "alpha": 0.2547481097054853,
+                "B": 0.19165946606990286,
+                "beta": 0.9088016724366287,
+                "P": 1.405690273662676,
+                "delta": 1.0497856910693113e-43,
+                "kappa": 0.13764783666035624,
+                "overfit_U_exponent": 0.2695542702517688
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.018224026635883222,
+              "condition": 205.6632013723862,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.199552042111851,
+                "snapshot_N_exponent": -0.06935553536139429,
+                "snapshot_R_exponent": 0.18795855545050993,
+                "zeta": 1.1898107955993613,
+                "F": 0.21999567555860508,
+                "deep_N_exponent": 0.12387134261645551,
+                "deep_R_exponent": 0.3837662301304284,
+                "mu": 1.0370202608243881,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.5938349350912114,
+                "snapshot_U_exponent": 0.1435383326604091,
+                "deep_U_exponent": -0.09135994861249241
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.009671752921761458,
+            "base_recipes": 49,
+            "configurations": 78
+          }
+        },
+        {
+          "held": "2",
+          "metrics": {
+            "n": 43,
+            "RMSE": 0.021929328558586866,
+            "MAE": 0.015383146827532806,
+            "max_abs": 0.060635276536256555,
+            "bias": 0.011247789857210538,
+            "R2": 0.9925263305926441
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 7.409816053609537e-05,
+              "condition": 1051.1163274624985,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.3315091769961427,
+                "A": 1.0719452483848757,
+                "alpha": 0.2563815615391209,
+                "B": 0.20200547456387713,
+                "beta": 0.8868466266837363,
+                "P": 0.8048003108557861,
+                "delta": 3.500324603965451e-45,
+                "kappa": 0.13965186404607496,
+                "overfit_U_exponent": 0.4835102723173765
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.026727967759973048,
+              "condition": 195.66297576439993,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.20389364527463294,
+                "snapshot_N_exponent": -0.09062862400844966,
+                "snapshot_R_exponent": 0.19402134478120095,
+                "zeta": 1.1555585231123606,
+                "F": 0.22037665265251014,
+                "deep_N_exponent": 0.1976955837261949,
+                "deep_R_exponent": 0.42832444261919245,
+                "mu": 0.9703514169751009,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6503546540566246,
+                "snapshot_U_exponent": 0.15082571790007732,
+                "deep_U_exponent": -0.19842826596021854
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.00994508810787325,
+            "base_recipes": 56,
+            "configurations": 89
+          }
+        },
+        {
+          "held": "3",
+          "metrics": {
+            "n": 123,
+            "RMSE": 0.02832612905751512,
+            "MAE": 0.02055369826636591,
+            "max_abs": 0.08879243740292964,
+            "bias": 0.01041235889927038,
+            "R2": 0.9679361639362247
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 6.14730561437895e-05,
+              "condition": 1650.1229427823948,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.1325011526484596,
+                "A": 1.1026848607046662,
+                "alpha": 0.28072733342363965,
+                "B": 0.19854764925161716,
+                "beta": 0.8951009902936858,
+                "P": 0.9739807483180444,
+                "delta": 2.5754415879609495e-43,
+                "kappa": 0.1454292709042427,
+                "overfit_U_exponent": 0.39634942165089615
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.022684420657177542,
+              "condition": 199.26392783325335,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21004881160813035,
+                "snapshot_N_exponent": -0.07736533953765308,
+                "snapshot_R_exponent": 0.19814826725442758,
+                "zeta": 1.1394615204909688,
+                "F": 0.1935165244218099,
+                "deep_N_exponent": 0.12912101404751913,
+                "deep_R_exponent": 0.5023600366382949,
+                "mu": 0.8236011778744943,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.6976130179345624,
+                "snapshot_U_exponent": 0.16346054406854096,
+                "deep_U_exponent": -0.3077046342121517
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.011569568675935872,
+            "base_recipes": 50,
+            "configurations": 74
+          }
+        },
+        {
+          "held": "4",
+          "metrics": {
+            "n": 94,
+            "RMSE": 0.03326840047296886,
+            "MAE": 0.01961373302067567,
+            "max_abs": 0.14166610410347857,
+            "bias": -0.003940758957097134,
+            "R2": 0.9926115514618912
+          },
+          "diagnostics": {
+            "base": {
+              "success": true,
+              "cost": 5.999837758248341e-05,
+              "condition": 1079.320388368674,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "E": 2.324652830543276,
+                "A": 1.2170001619577242,
+                "alpha": 0.23451285763152233,
+                "B": 0.1951203316688279,
+                "beta": 0.8941821714230943,
+                "P": 0.6675692282257943,
+                "delta": 6.67680507005947e-44,
+                "kappa": 0.18793202918908392,
+                "overfit_U_exponent": 0.5810573018493488
+              }
+            },
+            "gain": {
+              "success": true,
+              "cost": 0.027395698688764424,
+              "condition": 221.42079729721235,
+              "active_mask": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "starts": 4,
+              "near_optimal_starts": 4,
+              "parameters": {
+                "D": 0.21459224989009176,
+                "snapshot_N_exponent": -0.09430137651628553,
+                "snapshot_R_exponent": 0.22326909491171276,
+                "zeta": 1.1468585071532014,
+                "F": 0.2300770630253,
+                "deep_N_exponent": 0.17480732394732948,
+                "deep_R_exponent": 0.43233631504015146,
+                "mu": 1.0462234859525197,
+                "eta_M": 0.0,
+                "R_gate_shift": 0.7113547200426767,
+                "snapshot_U_exponent": 0.16078672631731208,
+                "deep_U_exponent": -0.22672676993523802
+              },
+              "free_parameters": [
+                "D",
+                "snapshot_N_exponent",
+                "snapshot_R_exponent",
+                "zeta",
+                "F",
+                "deep_N_exponent",
+                "deep_R_exponent",
+                "mu",
+                "R_gate_shift",
+                "snapshot_U_exponent",
+                "deep_U_exponent"
+              ]
+            },
+            "selection_H": 0.0098766653920443,
+            "base_recipes": 49,
+            "configurations": 78
+          }
+        }
+      ],
+      "ranking": {
+        "n": 48,
+        "joint_hit": 34,
+        "mean_regret": 0.002284855081231709,
+        "max_regret": 0.01614859823262904
+      }
+    }
+  }
+}

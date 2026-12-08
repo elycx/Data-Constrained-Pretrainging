@@ -1,0 +1,32 @@
+{
+  "status": "COMPLETE",
+  "trained_trajectories": 48,
+  "groups": 32,
+  "evaluated_records": 576,
+  "snapshots": 202,
+  "canonical_architecture_training_flops_unique": 2799987795768901632,
+  "certified_simplex_fits": 2143,
+  "maximum_certified_gap": 9.994734839757768e-08,
+  "weight_solver": {
+    "initialization": "uniform",
+    "algorithm": "SLSQP, followed by active-simplex Newton polishing when necessary",
+    "primary_ftol": 1e-10,
+    "primary_maxiter": 2000,
+    "retry_ftol": 1e-13,
+    "retry_maxiter": 10000,
+    "maximum_newton_polish_steps": 20,
+    "KKT_gap_threshold": 1e-07,
+    "probability_floor": null,
+    "dtype": "float64"
+  },
+  "selection_methods": [
+    "weighted_greedy",
+    "paper_converged",
+    "paper30"
+  ],
+  "pools": [
+    "matched",
+    "native"
+  ],
+  "note": "C/I are frozen architecture FLOP conventions; N* is discrete, recipe/selection conditional; one seed bundle"
+}

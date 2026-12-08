@@ -1,0 +1,30 @@
+{
+  "job_id": "23301_7",
+  "array_parent": 23301,
+  "case": "b64_p32",
+  "status": "COMPLETED",
+  "submit_command": [
+    "sbatch",
+    "-p",
+    "gpu",
+    "--qos=normal",
+    "-N1",
+    "-n1",
+    "-c8",
+    "--mem=32G",
+    "--gres=gpu:h100:1",
+    "-t",
+    "00:30:00",
+    "--array=0-11%4",
+    "--job-name=snapshot-fast",
+    "/cfs/software/slurm/session.sbatch",
+    "bash",
+    "reproduction/slurm/snapshot_selection_fast.sh"
+  ],
+  "log": "/mnt/oss/user/xcyle/project/slurm-23301_7.out",
+  "code_sha256": "9ee2818e856131acc50bad8981fd58001845100ca7298ce85406b6fdea5c4382",
+  "exit_code": "0:0",
+  "elapsed": "00:00:26",
+  "node": "llm-node04",
+  "allocated_resources": "billing=1,cpu=8,gres/gpu=1,mem=32G,node=1"
+}

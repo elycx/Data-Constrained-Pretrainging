@@ -1,0 +1,1005 @@
+{
+  "rows": [
+    {
+      "seed_pair": "seed0_1",
+      "method": "independent_2x16",
+      "k_cap": 1,
+      "k_active": 1,
+      "calibration_nll": 4.87126816451746,
+      "validation_nll": 4.838754545140665,
+      "selected": [
+        {
+          "seed": 0,
+          "epoch": 16,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "seed_pair": "seed0_1",
+      "method": "independent_2x16",
+      "k_cap": 2,
+      "k_active": 2,
+      "calibration_nll": 4.787448886814316,
+      "validation_nll": 4.754617769247465,
+      "selected": [
+        {
+          "seed": 0,
+          "epoch": 16,
+          "weight": 0.5565007932351455
+        },
+        {
+          "seed": 1,
+          "epoch": 16,
+          "weight": 0.4434992067648545
+        }
+      ]
+    },
+    {
+      "seed_pair": "seed0_1",
+      "method": "independent_2x16",
+      "k_cap": 4,
+      "k_active": 4,
+      "calibration_nll": 4.771117349316868,
+      "validation_nll": 4.738595950627653,
+      "selected": [
+        {
+          "seed": 0,
+          "epoch": 15,
+          "weight": 0.2136284563101828
+        },
+        {
+          "seed": 0,
+          "epoch": 16,
+          "weight": 0.3557838880337606
+        },
+        {
+          "seed": 1,
+          "epoch": 15,
+          "weight": 0.16622715086860784
+        },
+        {
+          "seed": 1,
+          "epoch": 16,
+          "weight": 0.2643605047874487
+        }
+      ]
+    },
+    {
+      "seed_pair": "seed0_1",
+      "method": "independent_2x16",
+      "k_cap": 8,
+      "k_active": 8,
+      "calibration_nll": 4.769612212646397,
+      "validation_nll": 4.737299585282247,
+      "selected": [
+        {
+          "seed": 0,
+          "epoch": 13,
+          "weight": 0.01834198332720651
+        },
+        {
+          "seed": 0,
+          "epoch": 14,
+          "weight": 0.052976624134908355
+        },
+        {
+          "seed": 0,
+          "epoch": 15,
+          "weight": 0.17107600367634873
+        },
+        {
+          "seed": 0,
+          "epoch": 16,
+          "weight": 0.3307048405717857
+        },
+        {
+          "seed": 1,
+          "epoch": 13,
+          "weight": 0.015807110475037012
+        },
+        {
+          "seed": 1,
+          "epoch": 14,
+          "weight": 0.04467464119790725
+        },
+        {
+          "seed": 1,
+          "epoch": 15,
+          "weight": 0.12749823297623358
+        },
+        {
+          "seed": 1,
+          "epoch": 16,
+          "weight": 0.23892056364057304
+        }
+      ]
+    },
+    {
+      "seed_pair": "seed0_1",
+      "method": "independent_2x16",
+      "k_cap": 16,
+      "k_active": 9,
+      "calibration_nll": 4.769612212646397,
+      "validation_nll": 4.737299585282247,
+      "selected": [
+        {
+          "seed": 0,
+          "epoch": 13,
+          "weight": 0.018341983326758893
+        },
+        {
+          "seed": 0,
+          "epoch": 14,
+          "weight": 0.05297662413501195
+        },
+        {
+          "seed": 0,
+          "epoch": 15,
+          "weight": 0.1710760036765143
+        },
+        {
+          "seed": 0,
+          "epoch": 16,
+          "weight": 0.3307048405718253
+        },
+        {
+          "seed": 1,
+          "epoch": 11,
+          "weight": 2.3422611661174e-18
+        },
+        {
+          "seed": 1,
+          "epoch": 13,
+          "weight": 0.015807110474981678
+        },
+        {
+          "seed": 1,
+          "epoch": 14,
+          "weight": 0.04467464119808124
+        },
+        {
+          "seed": 1,
+          "epoch": 15,
+          "weight": 0.12749823297629834
+        },
+        {
+          "seed": 1,
+          "epoch": 16,
+          "weight": 0.23892056364052838
+        }
+      ]
+    }
+  ],
+  "path": [
+    {
+      "ids": [
+        "seed0:epoch16"
+      ],
+      "weights": [
+        1.0
+      ],
+      "loss": 4.87126816451746,
+      "gap": 0.0,
+      "iterations": 0,
+      "seconds": 0.2594988658092916,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        7
+      ],
+      "strategy": "greedy-1"
+    },
+    {
+      "ids": [
+        "seed0:epoch16",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.5565007932351455,
+        0.4434992067648545
+      ],
+      "loss": 4.787448886814316,
+      "gap": 5.273395586868901e-08,
+      "iterations": 4,
+      "seconds": 0.011282362043857574,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        7,
+        15
+      ],
+      "strategy": "greedy-2"
+    },
+    {
+      "ids": [
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.24029488292368562,
+        0.3740266680035622,
+        0.3856784490727521
+      ],
+      "loss": 4.776689562936163,
+      "gap": 7.741405472216911e-08,
+      "iterations": 10,
+      "seconds": 0.01800155220553279,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        6,
+        7,
+        15
+      ],
+      "strategy": "greedy-3"
+    },
+    {
+      "ids": [
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.2136284563101828,
+        0.3557838880337606,
+        0.16622715086860784,
+        0.2643605047874487
+      ],
+      "loss": 4.771117349316868,
+      "gap": 6.17284001691587e-14,
+      "iterations": 15,
+      "seconds": 0.024982810020446777,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        6,
+        7,
+        14,
+        15
+      ],
+      "strategy": "greedy-4"
+    },
+    {
+      "ids": [
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.06802105659001483,
+        0.1800266979368458,
+        0.33397685601463256,
+        0.1584757980420732,
+        0.25949959141643375
+      ],
+      "loss": 4.7702850205642715,
+      "gap": 2.5845992013273644e-13,
+      "iterations": 15,
+      "seconds": 0.030006155837327242,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        5,
+        6,
+        7,
+        14,
+        15
+      ],
+      "strategy": "greedy-5"
+    },
+    {
+      "ids": [
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.062288269484272935,
+        0.17687673923318217,
+        0.3331249730009816,
+        0.05303416031002353,
+        0.1330050853636044,
+        0.2416707726079355
+      ],
+      "loss": 4.769741253599857,
+      "gap": 5.062616992290714e-14,
+      "iterations": 20,
+      "seconds": 0.03703269874677062,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        5,
+        6,
+        7,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-6"
+    },
+    {
+      "ids": [
+        "seed0:epoch13",
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.019747121598676334,
+        0.053806539562822664,
+        0.17145874949906298,
+        0.3305707853292231,
+        0.051214979252593704,
+        0.1319483273935955,
+        0.24125349736402574
+      ],
+      "loss": 4.769663349308388,
+      "gap": 8.207042578867174e-08,
+      "iterations": 17,
+      "seconds": 0.04031900316476822,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        4,
+        5,
+        6,
+        7,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-7"
+    },
+    {
+      "ids": [
+        "seed0:epoch13",
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch13",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.01834198332720651,
+        0.052976624134908355,
+        0.17107600367634873,
+        0.3307048405717857,
+        0.015807110475037012,
+        0.04467464119790725,
+        0.12749823297623358,
+        0.23892056364057304
+      ],
+      "loss": 4.769612212646397,
+      "gap": 8.08242361927114e-14,
+      "iterations": 20,
+      "seconds": 0.06007604440674186,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        4,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-8"
+    },
+    {
+      "ids": [
+        "seed0:epoch13",
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch11",
+        "seed1:epoch13",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.018341983326758893,
+        0.05297662413501195,
+        0.1710760036765143,
+        0.3307048405718253,
+        2.3422611661174e-18,
+        0.015807110474981678,
+        0.04467464119808124,
+        0.12749823297629834,
+        0.23892056364052838
+      ],
+      "loss": 4.769612212646396,
+      "gap": 1.816324868286756e-13,
+      "iterations": 22,
+      "seconds": 0.05365084810182452,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        4,
+        5,
+        6,
+        7,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-9"
+    },
+    {
+      "ids": [
+        "seed0:epoch10",
+        "seed0:epoch13",
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch11",
+        "seed1:epoch13",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        3.961871124841611e-19,
+        0.018341864668820547,
+        0.0529766393629674,
+        0.17107613035671781,
+        0.33070454910803765,
+        1.1384760122358702e-18,
+        0.015807369681258978,
+        0.04467461554537707,
+        0.12749825704194376,
+        0.2389205742348769
+      ],
+      "loss": 4.76961221264643,
+      "gap": 7.516621858272288e-08,
+      "iterations": 21,
+      "seconds": 0.058133230078965425,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-10"
+    },
+    {
+      "ids": [
+        "seed0:epoch10",
+        "seed0:epoch12",
+        "seed0:epoch13",
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch11",
+        "seed1:epoch13",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.0,
+        2.3332985259053013e-18,
+        0.018341983326959136,
+        0.05297662413498733,
+        0.17107600367651105,
+        0.3307048405718053,
+        6.066577700229921e-19,
+        0.01580711047437641,
+        0.04467464119831116,
+        0.1274982329764189,
+        0.23892056364063075
+      ],
+      "loss": 4.769612212646396,
+      "gap": 2.6267876762631204e-13,
+      "iterations": 22,
+      "seconds": 0.0643205689266324,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-11"
+    },
+    {
+      "ids": [
+        "seed0:epoch10",
+        "seed0:epoch11",
+        "seed0:epoch12",
+        "seed0:epoch13",
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch11",
+        "seed1:epoch13",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        7.573614718797308e-18,
+        4.918857952147176e-18,
+        1.5191271600073223e-18,
+        0.018341983327155285,
+        0.05297662413491556,
+        0.1710760036763277,
+        0.3307048405718609,
+        0.0,
+        0.01580711047495573,
+        0.04467464119784632,
+        0.1274982329762972,
+        0.23892056364064135
+      ],
+      "loss": 4.769612212646397,
+      "gap": 1.1546319456101628e-13,
+      "iterations": 20,
+      "seconds": 0.06873350823298097,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-12"
+    },
+    {
+      "ids": [
+        "seed0:epoch10",
+        "seed0:epoch11",
+        "seed0:epoch12",
+        "seed0:epoch13",
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch10",
+        "seed1:epoch11",
+        "seed1:epoch13",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.0,
+        3.3435871223652554e-18,
+        0.0,
+        0.018341983327053474,
+        0.05297662413492347,
+        0.1710760036763499,
+        0.33070484057187016,
+        0.0,
+        0.0,
+        0.01580711047501101,
+        0.04467464119792419,
+        0.12749823297625368,
+        0.23892056364061418
+      ],
+      "loss": 4.769612212646397,
+      "gap": 8.149037000748649e-14,
+      "iterations": 20,
+      "seconds": 0.07458729669451714,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-13"
+    },
+    {
+      "ids": [
+        "seed0:epoch9",
+        "seed0:epoch10",
+        "seed0:epoch11",
+        "seed0:epoch12",
+        "seed0:epoch13",
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch10",
+        "seed1:epoch11",
+        "seed1:epoch13",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        7.033202544196015e-18,
+        0.0,
+        1.7715416921051536e-18,
+        0.0,
+        0.018341983327010522,
+        0.05297662413491758,
+        0.17107600367636122,
+        0.3307048405718805,
+        3.763573768346842e-19,
+        7.675013100089581e-19,
+        0.015807110475033054,
+        0.04467464119795458,
+        0.1274982329762386,
+        0.2389205636406038
+      ],
+      "loss": 4.769612212646397,
+      "gap": 9.459100169806334e-14,
+      "iterations": 20,
+      "seconds": 0.08038960630074143,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-14"
+    },
+    {
+      "ids": [
+        "seed0:epoch9",
+        "seed0:epoch10",
+        "seed0:epoch11",
+        "seed0:epoch12",
+        "seed0:epoch13",
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch10",
+        "seed1:epoch11",
+        "seed1:epoch12",
+        "seed1:epoch13",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        3.468556038598809e-18,
+        9.27694124901137e-18,
+        0.0,
+        0.0,
+        0.018341919160178584,
+        0.052976538398561146,
+        0.1710761549601601,
+        0.33070467460269093,
+        0.0,
+        0.0,
+        1.1097463158688468e-18,
+        0.015807298365803454,
+        0.0446744843479026,
+        0.1274982647126812,
+        0.238920665452022
+      ],
+      "loss": 4.769612212646415,
+      "gap": 4.598426528445998e-08,
+      "iterations": 20,
+      "seconds": 0.08437759894877672,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-15"
+    },
+    {
+      "ids": [
+        "seed0:epoch9",
+        "seed0:epoch10",
+        "seed0:epoch11",
+        "seed0:epoch12",
+        "seed0:epoch13",
+        "seed0:epoch14",
+        "seed0:epoch15",
+        "seed0:epoch16",
+        "seed1:epoch9",
+        "seed1:epoch10",
+        "seed1:epoch11",
+        "seed1:epoch12",
+        "seed1:epoch13",
+        "seed1:epoch14",
+        "seed1:epoch15",
+        "seed1:epoch16"
+      ],
+      "weights": [
+        0.0,
+        0.0,
+        1.07221478356396e-20,
+        0.0,
+        0.018342146461515833,
+        0.05297662130699201,
+        0.17107628622814658,
+        0.3307043804800187,
+        0.0,
+        0.0,
+        3.705988259361742e-18,
+        0.0,
+        0.015807544526649592,
+        0.04467439765493386,
+        0.12749812385661596,
+        0.23892049948512745
+      ],
+      "loss": 4.769612212646472,
+      "gap": 6.91287229681592e-08,
+      "iterations": 20,
+      "seconds": 0.09400752000510693,
+      "solver": {
+        "name": "SLSQP-simplex-newton-polish-v2",
+        "ftol": 1e-10,
+        "maxiter": 2000,
+        "gap_tol": 1e-07
+      },
+      "backend": "cuda",
+      "subset": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "strategy": "greedy-16"
+    }
+  ],
+  "trace": [
+    {
+      "size": 2,
+      "best": 4.787448886814316,
+      "runner_up": 4.795596139474101
+    },
+    {
+      "size": 3,
+      "best": 4.776689562936163,
+      "runner_up": 4.779438816105225
+    },
+    {
+      "size": 4,
+      "best": 4.771117349316868,
+      "runner_up": 4.773465636898218
+    },
+    {
+      "size": 5,
+      "best": 4.7702850205642715,
+      "runner_up": 4.770433362259804
+    },
+    {
+      "size": 6,
+      "best": 4.769741253599857,
+      "runner_up": 4.770025126704997
+    },
+    {
+      "size": 7,
+      "best": 4.769663349308388,
+      "runner_up": 4.769679100339745
+    },
+    {
+      "size": 8,
+      "best": 4.769612212646397,
+      "runner_up": 4.769663349308364
+    },
+    {
+      "size": 9,
+      "best": 4.769612212646396,
+      "runner_up": 4.769612212646397
+    },
+    {
+      "size": 10,
+      "best": 4.76961221264643,
+      "runner_up": 4.769612212646448
+    },
+    {
+      "size": 11,
+      "best": 4.769612212646396,
+      "runner_up": 4.769612212646434
+    },
+    {
+      "size": 12,
+      "best": 4.769612212646397,
+      "runner_up": 4.769612212646397
+    },
+    {
+      "size": 13,
+      "best": 4.769612212646397,
+      "runner_up": 4.769612212646397
+    },
+    {
+      "size": 14,
+      "best": 4.769612212646397,
+      "runner_up": 4.769612212646417
+    },
+    {
+      "size": 15,
+      "best": 4.769612212646415,
+      "runner_up": 4.769612212646472
+    },
+    {
+      "size": 16,
+      "best": 4.769612212646472,
+      "runner_up": null
+    }
+  ],
+  "candidates": [
+    "seed0:epoch9",
+    "seed0:epoch10",
+    "seed0:epoch11",
+    "seed0:epoch12",
+    "seed0:epoch13",
+    "seed0:epoch14",
+    "seed0:epoch15",
+    "seed0:epoch16",
+    "seed1:epoch9",
+    "seed1:epoch10",
+    "seed1:epoch11",
+    "seed1:epoch12",
+    "seed1:epoch13",
+    "seed1:epoch14",
+    "seed1:epoch15",
+    "seed1:epoch16"
+  ],
+  "solver": {
+    "name": "SLSQP-simplex-newton-polish-v2",
+    "ftol": 1e-10,
+    "maxiter": 2000,
+    "gap_tol": 1e-07
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "COMPLETE",
+  "trained_trajectories": 75,
+  "groups": 45,
+  "new_trained_trajectories": 45,
+  "reused_trajectories": 30,
+  "N_grid": [
+    16023552,
+    22241280,
+    29933568,
+    39395328,
+    50921472
+  ],
+  "mup_base_width": 384,
+  "new_small_model_HP_extrapolation": [
+    16023552,
+    22241280
+  ],
+  "evaluated_records": 810,
+  "snapshots": 557,
+  "canonical_architecture_training_flops_unique": 3749982979079405568,
+  "certified_simplex_fits": 9935,
+  "maximum_certified_gap": 9.997569305753018e-08,
+  "fitting_backends": [
+    "cpu",
+    "cuda"
+  ],
+  "backend_parity_audit": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/weight_backend_audit.json",
+  "weight_solver": {
+    "initialization": "uniform",
+    "algorithm": "SLSQP, followed by active-simplex Newton polishing when necessary",
+    "primary_ftol": 1e-10,
+    "primary_maxiter": 2000,
+    "retry_ftol": 1e-13,
+    "retry_maxiter": 10000,
+    "maximum_newton_polish_steps": 20,
+    "KKT_gap_threshold": 1e-07,
+    "probability_floor": null,
+    "dtype": "float64"
+  },
+  "selection_methods": [
+    "weighted_greedy",
+    "paper_converged",
+    "paper30"
+  ],
+  "pools": [
+    "matched",
+    "native"
+  ],
+  "note": "C/I are frozen architecture FLOP conventions; N* is discrete, recipe/selection conditional; one seed bundle"
+}

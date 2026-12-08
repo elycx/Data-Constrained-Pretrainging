@@ -1,0 +1,154 @@
+{
+  "commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv project .venv, BF16 SDPA H100 and FP64 SLSQP",
+  "array_order": [
+    [
+      [
+        0,
+        1
+      ],
+      "fully_shared"
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      "independent_2x16"
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      "tail1"
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      "tail1_balanced"
+    ],
+    [
+      [
+        2,
+        3
+      ],
+      "fully_shared"
+    ],
+    [
+      [
+        2,
+        3
+      ],
+      "tail1"
+    ],
+    [
+      [
+        2,
+        3
+      ],
+      "tail1_balanced"
+    ],
+    [
+      [
+        4,
+        5
+      ],
+      "fully_shared"
+    ],
+    [
+      [
+        4,
+        5
+      ],
+      "tail1"
+    ],
+    [
+      [
+        4,
+        5
+      ],
+      "tail1_balanced"
+    ],
+    [
+      [
+        6,
+        7
+      ],
+      "fully_shared"
+    ],
+    [
+      [
+        6,
+        7
+      ],
+      "tail1"
+    ],
+    [
+      [
+        6,
+        7
+      ],
+      "tail1_balanced"
+    ]
+  ],
+  "source_sha256": {
+    "reproduction/fork_weighted_greedy.py": "374422c2fa400f1ff2d0f1ec9dd490102a8102c044305255cc8e0fe3b66104e4",
+    "reproduction/fork_explore.py": "73027cde7b8003896777707e3bdbd3565725017240b7d24cf6107c24a8c989c3",
+    "reproduction/prefix_freeze_experiments.py": "0297de965d5e933ad7a4fc6710e9499e45e759ad4d49eed41410380d3a2e755b",
+    "reproduction/cim_high/cim_select.py": "4945616442319267712ed7445a78e6847a839527e91097250644096d87fbb01d",
+    "reproduction/slurm/fork_weighted_greedy.sh": "eec64342d7c53aa33132453aa0c8c0d040bddbaafa05e62fae3b822d1f9916fe"
+  },
+  "jobs": {
+    "train_and_score": {
+      "id": "35604",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "fork-weight-greedy",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=48G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "00:50:00",
+        "--array=0-12%3",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/fork_weighted_greedy.sh",
+        "train"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-35604_<task>.out"
+    },
+    "summary": {
+      "id": "35605",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "fork-weight-report",
+        "-p",
+        "dev",
+        "--qos=dev",
+        "-N1",
+        "-n1",
+        "-c4",
+        "--mem=12G",
+        "-t",
+        "00:20:00",
+        "--dependency=afterok:35604",
+        "--kill-on-invalid-dep=yes",
+        "reproduction/slurm/fork_weighted_greedy.sh",
+        "summarize"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-35605.out"
+    }
+  }
+}

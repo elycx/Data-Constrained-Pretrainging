@@ -1,0 +1,30 @@
+{
+  "job_id": "22204_5",
+  "array_parent": 22204,
+  "case": "b32_p28",
+  "status": "COMPLETED",
+  "submit_command": [
+    "sbatch",
+    "-p",
+    "gpu",
+    "--qos=normal",
+    "-N1",
+    "-n1",
+    "-c8",
+    "--mem=32G",
+    "--gres=gpu:h100:1",
+    "-t",
+    "01:00:00",
+    "--array=0-10%4",
+    "--job-name=snapshot-select",
+    "/cfs/software/slurm/session.sbatch",
+    "bash",
+    "reproduction/slurm/snapshot_selection_array.sh"
+  ],
+  "log": "/mnt/oss/user/xcyle/project/slurm-22204_5.out",
+  "code_sha256": "da5795ce05275b4cdce4a2e2c123073f860958a05ecfc2d4fd0f19b74b0c3dbc",
+  "exit_code": "0:0",
+  "elapsed": "00:00:39",
+  "node": "llm-node04",
+  "allocated_resources": "billing=1,cpu=8,gres/gpu=1,mem=32G,node=1"
+}

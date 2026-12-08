@@ -1,0 +1,16 @@
+{
+  "jobs": [
+    31659,
+    31661
+  ],
+  "state": "COMPLETED",
+  "exit_codes": [
+    "0:0",
+    "0:0"
+  ],
+  "source_sha256": "5ab68b0551b9a08a501bce2679b7994c848321b4d0486c5ed969d241e7da73fa",
+  "command": "sbatch -p dev --qos=dev -N1 -n1 -c2 --mem=4G -t 00:10:00 --wrap=cd project && OPENBLAS_NUM_THREADS=2 .venv/bin/python reproduction/analysis/analyze_inference_n.py",
+  "no_retraining": true,
+  "primary_selection": "calibration NLL; validation only reported",
+  "bootstrap": "2000 paired validation-block resamples, fixed weights/selection, RNG 20261117"
+}

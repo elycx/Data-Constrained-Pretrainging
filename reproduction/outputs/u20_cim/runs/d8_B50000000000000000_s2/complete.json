@@ -1,0 +1,116 @@
+{
+  "identity": {
+    "run": {
+      "run_id": "d8_B50000000000000000_s2",
+      "depth": "8",
+      "N": "50921472",
+      "budget_per_trajectory": "50000000000000000",
+      "seed": "2",
+      "sequence_rows": "70466",
+      "R": "7.2154496",
+      "updates": "295",
+      "snapshots": "4",
+      "reuse_for": "C=200000000000000000,M=4"
+    },
+    "code_sha256": {
+      "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+      "reproduction/cim_train.py": "5205861e8704ba72aaf3ed58b5fd03c4846240918845c2ba2c1518df4826f582",
+      "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+      "reproduction/plans/u20_cim_20261117/trajectory_reuse.csv": "7cac8f7563184f4d807ac6f8e006de1add85e8a0bb26d617e55769fecfc6bc90"
+    },
+    "data_manifest": {
+      "train": {
+        "tokens": 20000000,
+        "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+      },
+      "val": {
+        "tokens": 10000000,
+        "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+      },
+      "calib": {
+        "tokens": 2098374,
+        "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+      }
+    },
+    "attention_backend": "SDPA; effective-edge FLOPs primary, dense-mask upper bound reported separately"
+  },
+  "snapshots": [
+    {
+      "index": 0,
+      "row": 44999,
+      "epoch": 4.607744,
+      "update": 188,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d8_B50000000000000000_s2/snapshot_000_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "8823590535014765c4b85feec21f666f7c5c566d0c827729d9518fc390de9b1f"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d8_B50000000000000000_s2/snapshot_000_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "e51f2fadc3be3b6c675c2f907fa2afc60e768a9410b7a5f636605be94ed7f3a0"
+      }
+    },
+    {
+      "index": 1,
+      "row": 54765,
+      "epoch": 5.607744,
+      "update": 229,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d8_B50000000000000000_s2/snapshot_001_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "07fac060d1d53b14d904ef3a97553bb1ef9faae379716bb56b5a5deb00b42513"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d8_B50000000000000000_s2/snapshot_001_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "f8282a3250b59114478965113f488616b5dce7c4160512238b8e1a42d3197c1e"
+      }
+    },
+    {
+      "index": 2,
+      "row": 64531,
+      "epoch": 6.607744,
+      "update": 270,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d8_B50000000000000000_s2/snapshot_002_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "26132db000262288a91b1f020f223716b06d03362f07b97c96599f65da2d162a"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d8_B50000000000000000_s2/snapshot_002_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "2f352aa5cb21e11b5351358c6eb891f4534b63318aea729c93f0a931622ebf82"
+      }
+    },
+    {
+      "index": 3,
+      "row": 70466,
+      "epoch": 7.2154496,
+      "update": 295,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d8_B50000000000000000_s2/snapshot_003_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "185e29890105bdf49c5ff3e8e5fd700a9e40a9b9a069d9530ec8918d7435b5d2"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d8_B50000000000000000_s2/snapshot_003_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "237e57d9b67262f3b4e7e215c18dbb162faf680e2fc0e3551c7870d5c4a1f8a1"
+      }
+    }
+  ],
+  "updates": 295,
+  "rows": 70466,
+  "training_target_tokens": 144308992,
+  "R": 7.2154496,
+  "elapsed_seconds": 352.8966947281733
+}

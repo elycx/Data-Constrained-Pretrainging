@@ -1,0 +1,61 @@
+{
+  "linear_2e": {
+    "spec": {
+      "label": "Two-epoch linear decay"
+    },
+    "branch_start_rows": [],
+    "lr_mass_vs_1e_floor_002": 1.0120099464841512
+  },
+  "hold_cool_2e": {
+    "spec": {
+      "label": "Half-epoch peak and floor holds",
+      "hold": 0.25
+    },
+    "branch_start_rows": [],
+    "lr_mass_vs_1e_floor_002": 1.012009946484147
+  },
+  "pulse_2e": {
+    "spec": {
+      "label": "Short high peak with longer cooldown",
+      "peak": 1.35,
+      "power": 1.7
+    },
+    "branch_start_rows": [],
+    "lr_mass_vs_1e_floor_002": 1.0129408301351306
+  },
+  "reset_momentum_2e": {
+    "spec": {
+      "label": "Reset first moments at each two-epoch restart",
+      "reset": true
+    },
+    "branch_start_rows": [],
+    "lr_mass_vs_1e_floor_002": 1.0120099464841512
+  },
+  "fork2_2e": {
+    "spec": {
+      "label": "Two 16-epoch tails after four shared epochs",
+      "shared": 4,
+      "tail": 16,
+      "branches": 2
+    },
+    "branch_start_rows": [
+      391396,
+      547652
+    ],
+    "lr_mass_vs_1e_floor_002": 1.0120099464841512
+  },
+  "fork3_2e": {
+    "spec": {
+      "label": "Three 10-epoch tails after six shared epochs",
+      "shared": 6,
+      "tail": 10,
+      "branches": 3
+    },
+    "branch_start_rows": [
+      410928,
+      508588,
+      606248
+    ],
+    "lr_mass_vs_1e_floor_002": 1.0120099464841512
+  }
+}

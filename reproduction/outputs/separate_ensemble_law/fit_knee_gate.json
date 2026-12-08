@@ -1,0 +1,1507 @@
+{
+  "model": "knee_gate",
+  "specification": {
+    "mode": "knee",
+    "gate": true
+  },
+  "gain": {
+    "parameters": {
+      "D": 0.21335916269598826,
+      "snapshot_N_exponent": -0.1155316511356339,
+      "snapshot_R_exponent": 0.17996124445118653,
+      "zeta": 1.0857709605681893,
+      "F": 0.40432367810153175,
+      "deep_N_exponent": 0.04802914217970682,
+      "deep_R_exponent": 0.49540405884344657,
+      "mu": 1.1415365930241346,
+      "eta_M": 0.0,
+      "R_gate_shift": 0.9841078296253883
+    },
+    "free_parameters": [
+      "D",
+      "snapshot_N_exponent",
+      "snapshot_R_exponent",
+      "zeta",
+      "F",
+      "deep_N_exponent",
+      "deep_R_exponent",
+      "mu",
+      "R_gate_shift"
+    ],
+    "success": true,
+    "condition": 195.1417922445754,
+    "active_bounds": {
+      "D": 0,
+      "snapshot_N_exponent": 0,
+      "snapshot_R_exponent": 0,
+      "zeta": 0,
+      "F": 0,
+      "deep_N_exponent": 0,
+      "deep_R_exponent": 0,
+      "mu": 0,
+      "R_gate_shift": 0
+    },
+    "starts": 20,
+    "near_optimal_starts": 20
+  },
+  "train_loss": {
+    "RMSE": 0.045431876582948345,
+    "MAE": 0.030176238599716448,
+    "max_abs_error": 0.15800797478722384,
+    "R2": 0.975911263419228,
+    "min_prediction": 3.9636912233318955
+  },
+  "train_gain": {
+    "RMSE": 0.01451236766352294,
+    "MAE": 0.010537573156616534,
+    "max_abs_error": 0.06097072431824732,
+    "R2": 0.9402609407646778,
+    "min_prediction": 0.0
+  },
+  "cv": {
+    "C": {
+      "loss": {
+        "RMSE": 0.04660107312582074,
+        "MAE": 0.03074923720330342,
+        "max_abs_error": 0.17483254577913154,
+        "R2": 0.9746554545821122,
+        "min_prediction": 3.954920538078327
+      },
+      "gain": {
+        "RMSE": 0.017201424494617118,
+        "MAE": 0.012565167920347852,
+        "max_abs_error": 0.06755377121490685,
+        "R2": 0.9160712681536277,
+        "min_prediction": 0.0
+      },
+      "folds": [
+        {
+          "held_group": 50000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.07886719586236283,
+            "MAE": 0.06411046790979065,
+            "max_abs_error": 0.17483254577913154,
+            "R2": 0.9553322292493945,
+            "min_prediction": 4.35632923374049
+          },
+          "gain_metrics": {
+            "RMSE": 0.01647699307808892,
+            "MAE": 0.012337189001949377,
+            "max_abs_error": 0.04190184208875217,
+            "R2": 0.8541010334667274,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.19092745495946298,
+              "snapshot_N_exponent": -0.13325651485280032,
+              "snapshot_R_exponent": 0.13786147636022025,
+              "zeta": 1.0865988355625176,
+              "F": 0.34596366073384177,
+              "deep_N_exponent": 0.08107482224633963,
+              "deep_R_exponent": 0.46583364554615575,
+              "mu": 0.9754789742182336,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.8136911018828077
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 239.12291100949085,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 100000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.05466945649891925,
+            "MAE": 0.041148423422207425,
+            "max_abs_error": 0.14385149809314424,
+            "R2": 0.9309137928333608,
+            "min_prediction": 4.232118823080614
+          },
+          "gain_metrics": {
+            "RMSE": 0.01910780809570685,
+            "MAE": 0.014508310643970387,
+            "max_abs_error": 0.06755377121490685,
+            "R2": 0.8728344271596934,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.18612152049305594,
+              "snapshot_N_exponent": -0.1185008309287588,
+              "snapshot_R_exponent": 0.12151903802588064,
+              "zeta": 1.0962249045458963,
+              "F": 0.40614751132953736,
+              "deep_N_exponent": 0.021582155160859394,
+              "deep_R_exponent": 0.45256147842481614,
+              "mu": 1.2847021316417013,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.8064436637006975
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 179.28352744382036,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 200000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.027676942224017613,
+            "MAE": 0.018087396694613986,
+            "max_abs_error": 0.0947036421902201,
+            "R2": 0.8657585796484046,
+            "min_prediction": 4.117038747368684
+          },
+          "gain_metrics": {
+            "RMSE": 0.019196402022004195,
+            "MAE": 0.013769987991235643,
+            "max_abs_error": 0.05532937731472484,
+            "R2": 0.902561384214042,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.22468329077030774,
+              "snapshot_N_exponent": -0.06182612736144076,
+              "snapshot_R_exponent": 0.17141153682226273,
+              "zeta": 1.0907001766759798,
+              "F": 0.36805157902213803,
+              "deep_N_exponent": 0.04862386692710109,
+              "deep_R_exponent": 0.5402490332407085,
+              "mu": 1.0737316793136389,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.0061588351544353
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 185.62245137205701,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 400000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.0144095409414184,
+            "MAE": 0.010361457457633172,
+            "max_abs_error": 0.031024364883774247,
+            "R2": 0.9380748541298893,
+            "min_prediction": 4.031576500106023
+          },
+          "gain_metrics": {
+            "RMSE": 0.009484977236988879,
+            "MAE": 0.006471498099274256,
+            "max_abs_error": 0.029447123315881826,
+            "R2": 0.9746652928442383,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.2231151982998102,
+              "snapshot_N_exponent": -0.124077817303689,
+              "snapshot_R_exponent": 0.19757765755988402,
+              "zeta": 1.0729087716415682,
+              "F": 0.41874713724886803,
+              "deep_N_exponent": 0.06336907768666046,
+              "deep_R_exponent": 0.5089188528957522,
+              "mu": 1.1383262195893813,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.0583155143452507
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 187.8558434444175,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 800000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.019949651294696284,
+            "MAE": 0.016447815527349117,
+            "max_abs_error": 0.03724006905852173,
+            "R2": 0.8590103825508459,
+            "min_prediction": 3.954920538078327
+          },
+          "gain_metrics": {
+            "RMSE": 0.015472934301228978,
+            "MAE": 0.01265355457864881,
+            "max_abs_error": 0.030782773277501396,
+            "R2": 0.9303726525734323,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.24251174221387994,
+              "snapshot_N_exponent": -0.15301772783092607,
+              "snapshot_R_exponent": 0.23758401215686073,
+              "zeta": 1.0889507658803854,
+              "F": 0.470663436016727,
+              "deep_N_exponent": 0.034704536260465504,
+              "deep_R_exponent": 0.5273566963539826,
+              "mu": 1.1533999861493276,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.2607400120171126
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 232.65918056195156,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        }
+      ]
+    },
+    "N": {
+      "loss": {
+        "RMSE": 0.052464360308505535,
+        "MAE": 0.033985461624063615,
+        "max_abs_error": 0.23208094447145733,
+        "R2": 0.9678766052539653,
+        "min_prediction": 3.9560157951207495
+      },
+      "gain": {
+        "RMSE": 0.015955200972467002,
+        "MAE": 0.01160228149194606,
+        "max_abs_error": 0.06452567174861193,
+        "R2": 0.9277918211216261,
+        "min_prediction": 0.0
+      },
+      "folds": [
+        {
+          "held_group": 16023552,
+          "loss_metrics": {
+            "RMSE": 0.046235665633214816,
+            "MAE": 0.03234670041404951,
+            "max_abs_error": 0.13068787394968417,
+            "R2": 0.7080380972111404,
+            "min_prediction": 4.227249793556742
+          },
+          "gain_metrics": {
+            "RMSE": 0.018748440641637852,
+            "MAE": 0.014099972997855804,
+            "max_abs_error": 0.04462652694164271,
+            "R2": 0.8213133303088282,
+            "min_prediction": 0.0918487856101043
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.21633018226386946,
+              "snapshot_N_exponent": -0.0574026911059867,
+              "snapshot_R_exponent": 0.16181763786984063,
+              "zeta": 1.0538407507285918,
+              "F": 0.3876618508839913,
+              "deep_N_exponent": 0.032986229577640386,
+              "deep_R_exponent": 0.4900534424644861,
+              "mu": 1.115651898456126,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.9394680601686325
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 179.08704194221008,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 22241280,
+          "loss_metrics": {
+            "RMSE": 0.030686164939357625,
+            "MAE": 0.02433697565727452,
+            "max_abs_error": 0.076933705568063,
+            "R2": 0.9666126756263758,
+            "min_prediction": 4.150686966346614
+          },
+          "gain_metrics": {
+            "RMSE": 0.018036578955775054,
+            "MAE": 0.014348636157983275,
+            "max_abs_error": 0.0419878194136831,
+            "R2": 0.8550594268616097,
+            "min_prediction": 0.055480958898795306
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.20415529358253054,
+              "snapshot_N_exponent": -0.11938728081385638,
+              "snapshot_R_exponent": 0.1628429912428049,
+              "zeta": 1.0899101192907792,
+              "F": 0.39220607682607184,
+              "deep_N_exponent": 0.031018125878636962,
+              "deep_R_exponent": 0.4752913116097034,
+              "mu": 1.1810060372885747,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.9056309215969405
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 183.33557549073925,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 29933568,
+          "loss_metrics": {
+            "RMSE": 0.05792560711019435,
+            "MAE": 0.044756404327745525,
+            "max_abs_error": 0.13017129456105536,
+            "R2": 0.9558068471233089,
+            "min_prediction": 4.135999274933588
+          },
+          "gain_metrics": {
+            "RMSE": 0.020870943400257056,
+            "MAE": 0.014730942468548518,
+            "max_abs_error": 0.06452567174861193,
+            "R2": 0.7497036286296965,
+            "min_prediction": 0.05331747458407553
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.1945292847331226,
+              "snapshot_N_exponent": -0.11607161660824197,
+              "snapshot_R_exponent": 0.14872925291372652,
+              "zeta": 1.1159749307796307,
+              "F": 0.3670664616885295,
+              "deep_N_exponent": 0.050355594493536604,
+              "deep_R_exponent": 0.4647332665338373,
+              "mu": 1.146099085950063,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.8019031790953941
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 177.4842987571571,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 39395328,
+          "loss_metrics": {
+            "RMSE": 0.056340776189121214,
+            "MAE": 0.035893273581550304,
+            "max_abs_error": 0.15896124561019676,
+            "R2": 0.9720671874798514,
+            "min_prediction": 4.005914993478539
+          },
+          "gain_metrics": {
+            "RMSE": 0.012236527089426836,
+            "MAE": 0.009202980891372491,
+            "max_abs_error": 0.025539438496144512,
+            "R2": 0.9593607963582486,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.22511740027919327,
+              "snapshot_N_exponent": -0.11787709987529253,
+              "snapshot_R_exponent": 0.2164090747474295,
+              "zeta": 1.0506724334472632,
+              "F": 0.42440192948590316,
+              "deep_N_exponent": 0.049827488844944826,
+              "deep_R_exponent": 0.4952591852285572,
+              "mu": 1.1076367841873718,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.0887103588632219
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 242.39518081068613,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 50921472,
+          "loss_metrics": {
+            "RMSE": 0.08298525869505981,
+            "MAE": 0.05600489190083493,
+            "max_abs_error": 0.23208094447145733,
+            "R2": 0.9593956033933967,
+            "min_prediction": 4.124499439606768
+          },
+          "gain_metrics": {
+            "RMSE": 0.013759897103176473,
+            "MAE": 0.010163267877715652,
+            "max_abs_error": 0.029151866431834067,
+            "R2": 0.946491650406699,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.22933840195531074,
+              "snapshot_N_exponent": -0.10538780113964255,
+              "snapshot_R_exponent": 0.20366191781205747,
+              "zeta": 1.0856790039209587,
+              "F": 0.44581256153534726,
+              "deep_N_exponent": 0.05019778198141222,
+              "deep_R_exponent": 0.5408544864912895,
+              "mu": 1.1513192678134194,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.1759410983573646
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 229.8234376784038,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 64806912,
+          "loss_metrics": {
+            "RMSE": 0.01804520040397363,
+            "MAE": 0.013365196686445424,
+            "max_abs_error": 0.03534652665289162,
+            "R2": 0.934763528972632,
+            "min_prediction": 3.9560157951207495
+          },
+          "gain_metrics": {
+            "RMSE": 0.009394045902300271,
+            "MAE": 0.006309551224060061,
+            "max_abs_error": 0.02337450298196836,
+            "R2": 0.9802406039353466,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.2199586222444395,
+              "snapshot_N_exponent": -0.12455072870444074,
+              "snapshot_R_exponent": 0.19147954262383218,
+              "zeta": 1.0730685577685728,
+              "F": 0.4191257926298859,
+              "deep_N_exponent": 0.036081075470120426,
+              "deep_R_exponent": 0.49717716650603105,
+              "mu": 1.144457695952301,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.0364066754390149
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 188.94949955851789,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 100835328,
+          "loss_metrics": {
+            "RMSE": 0.01756394587808026,
+            "MAE": 0.014013744461474919,
+            "max_abs_error": 0.04627412843340917,
+            "R2": 0.9420819470522822,
+            "min_prediction": 3.9835082376554767
+          },
+          "gain_metrics": {
+            "RMSE": 0.014777472888333495,
+            "MAE": 0.011518813237593666,
+            "max_abs_error": 0.03216215902111205,
+            "R2": 0.9486728935555374,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.22100417485337676,
+              "snapshot_N_exponent": -0.15728225074907584,
+              "snapshot_R_exponent": 0.1932619398836176,
+              "zeta": 1.12557774199655,
+              "F": 0.41850382296316424,
+              "deep_N_exponent": 0.08260158959336188,
+              "deep_R_exponent": 0.5198884181572208,
+              "mu": 1.1418645323357126,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.071995169467805
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 197.28262592847815,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        }
+      ]
+    },
+    "B": {
+      "loss": {
+        "RMSE": 0.05568705006891783,
+        "MAE": 0.03654593197751129,
+        "max_abs_error": 0.21555953265325023,
+        "R2": 0.9638089573135266,
+        "min_prediction": 3.95694208561677
+      },
+      "gain": {
+        "RMSE": 0.017722438896675,
+        "MAE": 0.012915031875890786,
+        "max_abs_error": 0.07319208846041031,
+        "R2": 0.9109100306631888,
+        "min_prediction": 0.0
+      },
+      "folds": [
+        {
+          "held_group": 12500000000000000,
+          "loss_metrics": {
+            "RMSE": 0.0722640552254361,
+            "MAE": 0.06355549061755787,
+            "max_abs_error": 0.10788430872513555,
+            "R2": 0.9112385890124044,
+            "min_prediction": 4.684571974993466
+          },
+          "gain_metrics": {
+            "RMSE": 0.01555949876141548,
+            "MAE": 0.012242665615606755,
+            "max_abs_error": 0.029358230019334575,
+            "R2": 0.8868512389420533,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.20090059972952176,
+              "snapshot_N_exponent": -0.11127068050865027,
+              "snapshot_R_exponent": 0.16065834298433634,
+              "zeta": 1.0881342355357049,
+              "F": 0.3813699331351453,
+              "deep_N_exponent": 0.03274057067490865,
+              "deep_R_exponent": 0.4273123130153776,
+              "mu": 1.1738204696770116,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.852692250213725
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 220.32149711999594,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 25000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.11968338846002187,
+            "MAE": 0.10012665486104334,
+            "max_abs_error": 0.21555953265325023,
+            "R2": 0.7569621647775666,
+            "min_prediction": 4.355199683572022
+          },
+          "gain_metrics": {
+            "RMSE": 0.027340450936305882,
+            "MAE": 0.020655190868386013,
+            "max_abs_error": 0.07319208846041031,
+            "R2": 0.7417571149518734,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.1752268159970643,
+              "snapshot_N_exponent": -0.10098667845962082,
+              "snapshot_R_exponent": 0.11197856825787217,
+              "zeta": 1.1477702677678312,
+              "F": 0.30892148659163365,
+              "deep_N_exponent": 0.0637710763072842,
+              "deep_R_exponent": 0.43906753244149677,
+              "mu": 1.0450341089003696,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.5809576862378705
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 155.63271967155043,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 50000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.054154750973601944,
+            "MAE": 0.0471923400615339,
+            "max_abs_error": 0.10920544089956064,
+            "R2": 0.6072074329987716,
+            "min_prediction": 4.217668482437064
+          },
+          "gain_metrics": {
+            "RMSE": 0.019444863267262698,
+            "MAE": 0.01456096596198173,
+            "max_abs_error": 0.05137769260813571,
+            "R2": 0.9186197243192986,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.23674190590330396,
+              "snapshot_N_exponent": -0.1283457222522488,
+              "snapshot_R_exponent": 0.21530661742826368,
+              "zeta": 1.071791892252207,
+              "F": 0.4195700714407069,
+              "deep_N_exponent": 0.07238207885636466,
+              "deep_R_exponent": 0.5568061387254383,
+              "mu": 1.078627994634972,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.215395107012171
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 220.66005306811368,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 100000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.024765938520546302,
+            "MAE": 0.01985848717483692,
+            "max_abs_error": 0.05105745950409091,
+            "R2": 0.8354195288892238,
+            "min_prediction": 4.134668130216452
+          },
+          "gain_metrics": {
+            "RMSE": 0.014864000902301538,
+            "MAE": 0.011747017563789187,
+            "max_abs_error": 0.028504335394859623,
+            "R2": 0.9273193044295578,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.20283065170284728,
+              "snapshot_N_exponent": -0.1264927332808947,
+              "snapshot_R_exponent": 0.15003984618594315,
+              "zeta": 1.038660148703456,
+              "F": 0.40874768736480027,
+              "deep_N_exponent": 0.058579244616198026,
+              "deep_R_exponent": 0.4852606314869732,
+              "mu": 1.1270732762872957,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.9743014750361858
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 186.7535627455114,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 200000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.014581281735044378,
+            "MAE": 0.01132028875197193,
+            "max_abs_error": 0.03131166833231003,
+            "R2": 0.9594064990181336,
+            "min_prediction": 4.03179033045729
+          },
+          "gain_metrics": {
+            "RMSE": 0.013528180132632966,
+            "MAE": 0.009743265311789156,
+            "max_abs_error": 0.0304896970370655,
+            "R2": 0.9368937616666234,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.2110643600351983,
+              "snapshot_N_exponent": -0.08190608845709038,
+              "snapshot_R_exponent": 0.15052606799787663,
+              "zeta": 1.080130952986229,
+              "F": 0.3986609229835146,
+              "deep_N_exponent": 0.043469430017781766,
+              "deep_R_exponent": 0.49312791671822087,
+              "mu": 1.1435823846736437,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.9592421427063772
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 179.00103754576435,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 400000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.016565988260811158,
+            "MAE": 0.012012000468188495,
+            "max_abs_error": 0.03429964518647388,
+            "R2": 0.9141634195504839,
+            "min_prediction": 3.95694208561677
+          },
+          "gain_metrics": {
+            "RMSE": 0.012807411837298955,
+            "MAE": 0.009161833474192742,
+            "max_abs_error": 0.0300215088325107,
+            "R2": 0.951587507530784,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.2219338316639644,
+              "snapshot_N_exponent": -0.14371450730353763,
+              "snapshot_R_exponent": 0.18980370894059193,
+              "zeta": 1.0756047296027205,
+              "F": 0.4303446607373093,
+              "deep_N_exponent": 0.028681336116858122,
+              "deep_R_exponent": 0.4930016907523159,
+              "mu": 1.1519863407171473,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.0653784546293434
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 187.6511547673573,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 800000000000000000,
+          "loss_metrics": {
+            "RMSE": 0.019850087281280432,
+            "MAE": 0.01513858901843399,
+            "max_abs_error": 0.03615697574584509,
+            "R2": 0.804953282416193,
+            "min_prediction": 3.9993234017683337
+          },
+          "gain_metrics": {
+            "RMSE": 0.014113427065710046,
+            "MAE": 0.011405999160765979,
+            "max_abs_error": 0.02511397343893476,
+            "R2": 0.9147496347329348,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.23774622703393952,
+              "snapshot_N_exponent": -0.12042090114223689,
+              "snapshot_R_exponent": 0.24422906701001543,
+              "zeta": 1.1056562822857732,
+              "F": 0.4497982586498924,
+              "deep_N_exponent": 0.05154689428520769,
+              "deep_R_exponent": 0.5352589485165081,
+              "mu": 1.1463308244706454,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.2067052555620121
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 238.94346155501654,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        }
+      ]
+    },
+    "config5": {
+      "loss": {
+        "RMSE": 0.060514388501560136,
+        "MAE": 0.03824973753831199,
+        "max_abs_error": 0.2733833701104089,
+        "R2": 0.9572624158558749,
+        "min_prediction": 3.9572315072855657
+      },
+      "gain": {
+        "RMSE": 0.015798054510685926,
+        "MAE": 0.011613763029419449,
+        "max_abs_error": 0.06348245548523682,
+        "R2": 0.9292072064808766,
+        "min_prediction": 0.0
+      },
+      "folds": [
+        {
+          "held_group": 0,
+          "loss_metrics": {
+            "RMSE": 0.033863102611925995,
+            "MAE": 0.028532343489691792,
+            "max_abs_error": 0.07577759702259002,
+            "R2": 0.94091671402377,
+            "min_prediction": 3.96599634737987
+          },
+          "gain_metrics": {
+            "RMSE": 0.01619198679630463,
+            "MAE": 0.013003912734271587,
+            "max_abs_error": 0.03583471381772786,
+            "R2": 0.923928461043828,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.2163154240343987,
+              "snapshot_N_exponent": -0.1539079350959774,
+              "snapshot_R_exponent": 0.17783609550084575,
+              "zeta": 1.0323479753024538,
+              "F": 0.4414816384348669,
+              "deep_N_exponent": 0.06326517962841674,
+              "deep_R_exponent": 0.4966976765255497,
+              "mu": 1.158383996310172,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.0809245604932451
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 201.87799369900225,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 1,
+          "loss_metrics": {
+            "RMSE": 0.07170826418184002,
+            "MAE": 0.0397826496062935,
+            "max_abs_error": 0.2059603408729087,
+            "R2": 0.9511128686081312,
+            "min_prediction": 4.085751036686582
+          },
+          "gain_metrics": {
+            "RMSE": 0.012120198576877326,
+            "MAE": 0.008793154141718199,
+            "max_abs_error": 0.03038376105640883,
+            "R2": 0.9401661093088809,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.2025423617268583,
+              "snapshot_N_exponent": -0.11814884528276678,
+              "snapshot_R_exponent": 0.17126551197613943,
+              "zeta": 1.1276157698559315,
+              "F": 0.38150201174937337,
+              "deep_N_exponent": 0.05834790345669651,
+              "deep_R_exponent": 0.4734223010150379,
+              "mu": 1.1185666145502846,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.9010193368061359
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 185.17234500779225,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 2,
+          "loss_metrics": {
+            "RMSE": 0.05311608446456608,
+            "MAE": 0.038944276887293405,
+            "max_abs_error": 0.12447002218254255,
+            "R2": 0.9048719196329521,
+            "min_prediction": 4.035566090130499
+          },
+          "gain_metrics": {
+            "RMSE": 0.02096296576204493,
+            "MAE": 0.015166196512371347,
+            "max_abs_error": 0.06348245548523682,
+            "R2": 0.8706132090745958,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.21731722038420848,
+              "snapshot_N_exponent": -0.08246147419514588,
+              "snapshot_R_exponent": 0.19243189825003562,
+              "zeta": 1.1274651700686222,
+              "F": 0.3885700431443555,
+              "deep_N_exponent": 0.050358258421178706,
+              "deep_R_exponent": 0.5294684277687721,
+              "mu": 1.1229740861182878,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.9792666850855026
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 236.69453343082142,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 3,
+          "loss_metrics": {
+            "RMSE": 0.03835945107315339,
+            "MAE": 0.03269953819085424,
+            "max_abs_error": 0.0939682457943567,
+            "R2": 0.964242976746079,
+            "min_prediction": 3.9572315072855657
+          },
+          "gain_metrics": {
+            "RMSE": 0.014008564979641935,
+            "MAE": 0.010485877858175962,
+            "max_abs_error": 0.038466913348429166,
+            "R2": 0.9415286961657996,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.2249133133099409,
+              "snapshot_N_exponent": -0.12409628995206803,
+              "snapshot_R_exponent": 0.19840000246632308,
+              "zeta": 1.0863126198509845,
+              "F": 0.4204153337849792,
+              "deep_N_exponent": 0.003594959397370779,
+              "deep_R_exponent": 0.4951577954427175,
+              "mu": 1.1799758980963315,
+              "eta_M": 0.0,
+              "R_gate_shift": 1.057840828331663
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 191.05121510328524,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        },
+        {
+          "held_group": 4,
+          "loss_metrics": {
+            "RMSE": 0.08819635501073379,
+            "MAE": 0.05157975685960349,
+            "max_abs_error": 0.2733833701104089,
+            "R2": 0.9611997516201312,
+            "min_prediction": 4.002061719851923
+          },
+          "gain_metrics": {
+            "RMSE": 0.013815548068943901,
+            "MAE": 0.010411360940977511,
+            "max_abs_error": 0.038462184856512927,
+            "R2": 0.9566359634900127,
+            "min_prediction": 0.0
+          },
+          "gain": {
+            "parameters": {
+              "D": 0.20402230744074032,
+              "snapshot_N_exponent": -0.09987220834408794,
+              "snapshot_R_exponent": 0.1537184592845728,
+              "zeta": 1.0600998187378925,
+              "F": 0.39549994257095455,
+              "deep_N_exponent": 0.043087226932526215,
+              "deep_R_exponent": 0.4669923750856103,
+              "mu": 1.1230593590457767,
+              "eta_M": 0.0,
+              "R_gate_shift": 0.9189983939836652
+            },
+            "free_parameters": [
+              "D",
+              "snapshot_N_exponent",
+              "snapshot_R_exponent",
+              "zeta",
+              "F",
+              "deep_N_exponent",
+              "deep_R_exponent",
+              "mu",
+              "R_gate_shift"
+            ],
+            "success": true,
+            "condition": 217.5159722966954,
+            "active_bounds": {
+              "D": 0,
+              "snapshot_N_exponent": 0,
+              "snapshot_R_exponent": 0,
+              "zeta": 0,
+              "F": 0,
+              "deep_N_exponent": 0,
+              "deep_R_exponent": 0,
+              "mu": 0,
+              "R_gate_shift": 0
+            },
+            "starts": 5,
+            "near_optimal_starts": 5
+          }
+        }
+      ]
+    }
+  },
+  "gradient_check_max_error": 2.5160647870725583e-11,
+  "n_validation_points": 227,
+  "slurm_job": "31739",
+  "seconds": 0.8355033402331173
+}

@@ -1,0 +1,51 @@
+{
+  "recorded_at": "2026-12-02T17:57:30.346895+08:00",
+  "commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "source_sha256": {
+    "reproduction/shared_prefix/multi_score.py": "1afd46a1084baff1cc070949731bb55a00226b449c4a6f497e9695751f494d67",
+    "reproduction/shared_prefix/multi_plan.py": "7e5c1fe5dda256b6e989d4c0475a23d6eed0f3ea3cbba3eac5b3edf07f5f8d26",
+    "reproduction/cim_high/cim_select.py": "4945616442319267712ed7445a78e6847a839527e91097250644096d87fbb01d",
+    "reproduction/outputs/u20_shared_prefix_multi_c3e18/run.sh": "309ba293c50fb4b0d14a07ce8cbd2c2fd1c46f325d2f1b57b2abb5841962177c",
+    "reproduction/shared_prefix/plot_multi_nk.py": "ee169f55d92bd0ef617a9d5b199b5521e3e5917f4099d890403be62c201a80e8"
+  },
+  "environment": {
+    "conda": "llmenv",
+    "virtualenv": ".venv",
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "torch": "2.14.0+cu130"
+    }
+  },
+  "calibration_evaluated_tokens": 2097152,
+  "validation_evaluated_tokens": 9998336,
+  "jobs": {
+    "scoring_first": {
+      "job_id": 39821,
+      "submission": "sbatch --parsable -J pfxm-score-check -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 06:00:00 --array=0 /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_shared_prefix_multi_c3e18/run.sh score",
+      "log": "slurm-39821_0.out"
+    },
+    "final_snapshot_diagnostic": {
+      "job_id": 39822,
+      "submission": "sbatch --parsable -J pfxm-final-diag -p dev --qos=dev -N1 -n1 -c2 --mem=4G -t 00:10:00 (batch script supplied on stdin)",
+      "log": "slurm-39822.out"
+    },
+    "scoring_remaining": {
+      "job_id": 39825,
+      "submission": "sbatch --parsable -J pfxm-score-aligned -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 06:00:00 --array=1-17%3 --dependency=afterok:39821 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_shared_prefix_multi_c3e18/run.sh score",
+      "log": "slurm-39825_<index>.out"
+    },
+    "formal_report": {
+      "job_id": 39826,
+      "submission": "sbatch --parsable -J pfxm-report-aligned -p dev --qos=dev -N1 -n1 -c4 --mem=8G -t 00:20:00 --dependency=afterok:39825 --kill-on-invalid-dep=yes reproduction/outputs/u20_shared_prefix_multi_c3e18/run.sh report",
+      "log": "slurm-39826.out"
+    },
+    "nk_budget_plot": {
+      "job_id": 39828,
+      "submission": "sbatch --parsable -J pfxm-nk-plot -p dev --qos=dev -N1 -n1 -c4 --mem=8G -t 01:00:00 --dependency=afterok:39825 --kill-on-invalid-dep=yes (batch script supplied on stdin)",
+      "log": "slurm-39828.out",
+      "output": "reproduction/outputs/u20_shared_prefix_multi_c3e18/loss_vs_shared_prefix_by_nk_budget.png"
+    }
+  }
+}

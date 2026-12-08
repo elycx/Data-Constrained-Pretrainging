@@ -1,0 +1,175 @@
+{
+  "jobs": {
+    "baseline_train": "32291",
+    "fork_train": "32292",
+    "baseline_score": "32293",
+    "fork_score": "32294",
+    "report": "32295"
+  },
+  "git_head": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + .venv; H100 BF16 SDPA",
+  "slurm": {
+    "baseline_train": {
+      "Command": "/cfs/software/slurm/session.sbatch",
+      "Partition": "gpu",
+      "QOS": "normal",
+      "JobName": "u30-prefix-baseline-train",
+      "TimeLimit": "03:30:00",
+      "ReqTRES": "cpu=8,mem=64G,node=1,billing=1,gres/gpu=1",
+      "Dependency": "(null)",
+      "ArrayTaskId": "0-4%2"
+    },
+    "fork_train": {
+      "Command": "/cfs/software/slurm/session.sbatch",
+      "Partition": "gpu",
+      "QOS": "normal",
+      "JobName": "u30-prefix-fork-train",
+      "TimeLimit": "03:30:00",
+      "ReqTRES": "cpu=8,mem=64G,node=1,billing=1,gres/gpu=1",
+      "Dependency": "(null)",
+      "ArrayTaskId": "1-4,7-10,13-16%3"
+    },
+    "baseline_score": {
+      "Command": "/cfs/software/slurm/session.sbatch",
+      "Partition": "gpu",
+      "QOS": "normal",
+      "JobName": "u30-prefix-baseline-score",
+      "TimeLimit": "02:00:00",
+      "ReqTRES": "cpu=4,mem=32G,node=1,billing=1,gres/gpu=1",
+      "Dependency": "afterok:32291_*(unfulfilled)",
+      "ArrayTaskId": "0,5-6,11-12,17%2"
+    },
+    "fork_score": {
+      "Command": "/cfs/software/slurm/session.sbatch",
+      "Partition": "gpu",
+      "QOS": "normal",
+      "JobName": "u30-prefix-fork-score",
+      "TimeLimit": "02:00:00",
+      "ReqTRES": "cpu=4,mem=32G,node=1,billing=1,gres/gpu=1",
+      "Dependency": "afterok:32292_*(unfulfilled)",
+      "ArrayTaskId": "1-4,7-10,13-16%3"
+    },
+    "report": {
+      "Command": "/mnt/oss/user/xcyle/project/reproduction/slurm/shared_prefix_u30.sh",
+      "Partition": "dev",
+      "QOS": "dev",
+      "JobName": "u30-prefix-report",
+      "TimeLimit": "00:15:00",
+      "ReqTRES": "cpu=2,mem=4G,node=1",
+      "Dependency": "afterok:32293_*(unfulfilled),afterok:32294_*(unfulfilled)"
+    }
+  },
+  "source_hashes": {
+    "reproduction/shared_prefix/plan.py": "e460f57a04fd9cd6a85d19c30a5c109fccc53162a11dd8152347badbca6d3062",
+    "reproduction/shared_prefix/train.py": "8927361609cb0a8d20fd20a36465898c89c1beeea7a3ba2197c67f857a24da72",
+    "reproduction/shared_prefix/score.py": "18dfefbe197c15f0c50b1b12ce5cc0733fc39501f898bce707c5340dbd1891c6",
+    "reproduction/shared_prefix/joint_report.py": "2e045348f330c439f8c3249101e664376bce6619db2b8d946f238f13b8405955",
+    "reproduction/slurm/shared_prefix_u30.sh": "42d42462fcb8cc9d0464c3fc938d726d9f27478fe626840b76ed4a0b9a998871",
+    "reproduction/u3040/cim_train.py": "5467bf2d0e2143c05a08f1aed6aa155b43711898c4d4c616ffb8dfb8b1ef0bba",
+    "reproduction/u3040/cim_common.py": "1bca4e6d3dcf36eec791895b7293a95c482f8311bd593babbf7276a569e55cf6",
+    "reproduction/cim_high/cim_select.py": "4945616442319267712ed7445a78e6847a839527e91097250644096d87fbb01d",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb"
+  },
+  "log_pattern": "slurm-<jobid>[_<arrayindex>].out",
+  "baseline_tasks": [
+    [
+      7,
+      0,
+      0
+    ],
+    [
+      7,
+      0,
+      1
+    ],
+    [
+      7,
+      100,
+      0
+    ],
+    [
+      11,
+      0,
+      0
+    ],
+    [
+      11,
+      0,
+      1
+    ]
+  ],
+  "grid_tasks": [
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      20
+    ],
+    [
+      7,
+      40
+    ],
+    [
+      7,
+      60
+    ],
+    [
+      7,
+      80
+    ],
+    [
+      7,
+      100
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      9,
+      20
+    ],
+    [
+      9,
+      40
+    ],
+    [
+      9,
+      60
+    ],
+    [
+      9,
+      80
+    ],
+    [
+      9,
+      100
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      11,
+      20
+    ],
+    [
+      11,
+      40
+    ],
+    [
+      11,
+      60
+    ],
+    [
+      11,
+      80
+    ],
+    [
+      11,
+      100
+    ]
+  ]
+}

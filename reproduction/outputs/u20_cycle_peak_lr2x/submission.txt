@@ -1,0 +1,20 @@
+Submitted from /mnt/oss/user/xcyle/project
+2026-12-03T00:59:08+08:00
+Command: sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 00:45:00 --job-name=u20-cycle-lr2x /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_cycle_peak_lr2x/run.sh 
+Project commit: 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit: 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv + project .venv, torch 2.14.0+cu130
+Baseline: Slurm 31181_1, d8_B200000000000000000_s0
+bc9997724193425cebe5d325fb9bc3526df1bc547581d598bba4943ecae28066  reproduction/outputs/u20_cycle_peak_lr2x/source/cim_train.py
+7223cdcbb4a0b434d257414892a618ce5e2caf8b53168d91d27f52b6cc099558  reproduction/outputs/u20_cycle_peak_lr2x/run.sh
+27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111  reproduction/cim_common.py
+ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb  upstream/train.py
+Submitted batch job 40094
+Log: /mnt/oss/user/xcyle/project/slurm-40094.out
+
+Comparison command: sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=12G -t 00:30:00 --dependency=afterok:40094 --kill-on-invalid-dep=yes --job-name=u20-cycle-compare /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_cycle_peak_lr2x/compare.sh 40094 
+d9b5aa0452009d21a2b5efcbf7daf5be6220e838677ebfcd8cd03e27677d31bf  reproduction/outputs/u20_cycle_peak_lr2x/source/compare.py
+2bfea8d0437a5113d0a90bd41fbe06e3bad187b12645bedcfdca08a45087cdc3  reproduction/outputs/u20_cycle_peak_lr2x/compare.sh
+d1ac7429d92ed0070057f117fa4d6df3093645ca086683ed504d3aba5830f6c3  reproduction/cim_select.py
+Submitted batch job 40097
+Comparison log: /mnt/oss/user/xcyle/project/slurm-40097.out

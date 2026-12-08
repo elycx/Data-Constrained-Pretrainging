@@ -1,0 +1,35 @@
+{
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "git_commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + project .venv",
+  "sha256": {
+    "reproduction/slurm/cycle_budget_d9_shared_proxy.sh": "4d2baeaeb9ccfceb8ec79b23952a75f4e7876882e4c94690934fc4b03be5394c",
+    "reproduction/cycle_budget_d9_shared_proxy.py": "ef5cda4abf9d2d075d737099c5e14de7f7e568aa697de44f75ab5f9879fcc0c6",
+    "reproduction/cycle_budget_d9_m.py": "554af7489deb0011d3cca73a25040267ac04b818f2129afbec78e5abd676a361",
+    "reproduction/cim_fine/cim_select.py": "1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db",
+    "reproduction/cim_select.py": "d1ac7429d92ed0070057f117fa4d6df3093645ca086683ed504d3aba5830f6c3",
+    "reproduction/cycle_start_transfer_score.py": "e23a8a408c45a8198b07eeda164e132b723888cad85899a3a9a9a9765b1bec5a",
+    "reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/shared_prefix_proxy/plan.json": "94ec478c77f7d14df508c5a434b95c041902cf980de81d26d5a25ec65b2758ef"
+  },
+  "jobs": [
+    {
+      "stage": "weighted_greedy",
+      "id": 64173,
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=32G --gres=gpu:1 -t 00:50:00 -J u20-d9-shared-greedy -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_d9_shared_proxy.sh score",
+      "log": "slurm-64173.out"
+    },
+    {
+      "stage": "comparison",
+      "id": 64174,
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c2 --mem=8G -t 00:12:00 -o slurm-%j.out --dependency=afterok:64173 -J u20-d9-shared-report /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_d9_shared_proxy.sh report",
+      "log": "slurm-64174.out"
+    }
+  ],
+  "scheduler_updates": [
+    {
+      "job": 64173,
+      "time_min": "00:22:00",
+      "at": "2026-12-08T16:39:19.884629+08:00"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "objective": "U=20M small-scale independent M>1 reproduction at equal training compute using original 2610.37842 selection",
+  "phase": "COMPLETED",
+  "plan": "reproduction/outputs/independent_u20/plan.json",
+  "new_gpu_array": 31091,
+  "new_cases": [
+    "r64_s1",
+    "r128_s0"
+  ],
+  "reused_seed0_r64": "reproduction/outputs/u20_n100_b64/k64/single/runs.csv",
+  "short_score_job": 31093,
+  "long_score_job": 31094,
+  "report_job": 31095,
+  "monitor": "python3 reproduction/monitor_independent_u20.py",
+  "report_output": "reproduction/outputs/independent_u20/results.json",
+  "caveat": "Do not call fixed-R M1 vs M2 an equal-compute result. Do not claim success before r128 baseline and report finish.",
+  "gpu_training_verified": "Both new runs COMPLETED 0:0; complete runs.csv and snapshots passed official score input checks",
+  "primary_gain_nats": 0.01926563140647497,
+  "primary_ppl_reduction_percent": 1.908123519822602,
+  "slurm_verified_all_completed": true,
+  "result": "Observed independent M=2 better at equal training compute, fixed N=100835328, U=20000000",
+  "audit": "Original selected mixtures recomputed from token NLL; calibration/validation differences <1e-9",
+  "limitation": "A small fixed-N pilot with one 128-epoch baseline seed; not a global compute-optimality proof or seed-variance estimate"
+}

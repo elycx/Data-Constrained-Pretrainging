@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "U": 20000000,
+      "N": 39395328,
+      "M": 1,
+      "depth": 7,
+      "seed": 0,
+      "reference_budget": 500000000000000000,
+      "paper_budget": 9.929158412206304e+16,
+      "paper_optimal_epochs": 21.003248600541127,
+      "prefix_flops": 112605733147901952,
+      "actual_train_flops": 123328415603097600,
+      "prefix_rows": 205118,
+      "prefix_epochs": 21.0032768,
+      "transfer_epochs": 42.0065536,
+      "reference_epochs": 93.2601984,
+      "cycle_ends": [
+        214884,
+        224650
+      ],
+      "second_epoch": 23.0032768,
+      "updates": 937,
+      "warmup_updates": 200,
+      "elr": 0.29170383671657585,
+      "wd": 0.5900778681028485,
+      "lr_multiplier": 0.4943480385977346
+    },
+    {
+      "U": 20000000,
+      "N": 64806912,
+      "M": 1,
+      "depth": 9,
+      "seed": 0,
+      "reference_budget": 500000000000000000,
+      "paper_budget": 2.8862329204888205e+17,
+      "paper_optimal_epochs": 37.1132341625435,
+      "prefix_flops": 328075723696766976,
+      "actual_train_flops": 345755432331509760,
+      "prefix_rows": 362448,
+      "prefix_epochs": 37.1132544,
+      "transfer_epochs": 74.2265088,
+      "reference_epochs": 56.5619712,
+      "cycle_ends": [
+        372214,
+        381980
+      ],
+      "second_epoch": 39.1132544,
+      "updates": 1593,
+      "warmup_updates": 200,
+      "elr": 0.3578580220667519,
+      "wd": 1.047331314801049,
+      "lr_multiplier": 0.341685593669784
+    }
+  ],
+  "data": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "references": {
+    "7": {
+      "manifest": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_c5e17_cycle_size_probe/d7/complete.json",
+      "sha256": "400a8a4a905e2e1a1f8674c8357d78cf44125eeaf81b3b127006163fb6a5870f",
+      "prefix_flops": 237069988910727168
+    },
+    "9": {
+      "manifest": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_c5e17_cycle_size_probe/d9/complete.json",
+      "sha256": "764962c5c43599ecaecb7d1049ef7f37723a6bad94117e0558ea9ee03e871319",
+      "prefix_flops": 289569043119734784
+    }
+  },
+  "selection": "Invert the multi-epoch optimum of arXiv:2610.37842 Eq. (3) at M=1. Use paper R as the number of pre-cycle epochs.",
+  "evaluation": "Validation NLL of the second complete one-epoch cycle"
+}

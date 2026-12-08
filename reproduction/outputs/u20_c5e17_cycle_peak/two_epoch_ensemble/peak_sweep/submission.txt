@@ -1,0 +1,16 @@
+2026-12-04T00:20:15+08:00
+Project commit 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv plus project .venv, torch 2.14.0+cu130. Shared prefix from job 40204. Two-epoch 1.00× control from 41383_0.
+1a89e635baa82145c1be4f0346b5c1be9a4e3c589acd6dcf886b81ea0cfee3ed  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/peak_sweep/run.sh
+145c8eb7b54caa080bc6361ae70e95d0bf5e1ac0ad7bfa54e59ed1fc501eff33  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/peak_sweep/source/fit_two_epoch.py
+07792f6eea7eee65b622f8338ac0a126aa494be70de2fd36ceabc8bb1aa26acd  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/peak_sweep/source/train_two_epoch.py
+8c35fcc09649f900ab72e22ed709906c1d5f94fcc095f17a431d8adc21018fbd  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/peak_sweep/source/variants.py
+d1f609035fca9770667a400526d039f6e2fa25da1e817e4afb322c5128195df3  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/peak_sweep/schedule_plan.json
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:10:00 --signal=TERM@90 --job-name=u20-cycle2-peak120 /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/peak_sweep/run.sh train 0
+Submitted batch job 41453
+Log: /mnt/oss/user/xcyle/project/slurm-41453.out
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 00:50:00 --dependency=afterok:41453 --kill-on-invalid-dep=yes --job-name=u20-cycle2-peak120-fit /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/peak_sweep/run.sh fit 0
+Submitted batch job 41454
+Log: /mnt/oss/user/xcyle/project/slurm-41454.out
+cb49571b0044beb8c99d8110b715c0cc282142f5552e4f1899dcb4b30fefdc2c  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/peak_sweep/source/summarize_peak_sweep.py

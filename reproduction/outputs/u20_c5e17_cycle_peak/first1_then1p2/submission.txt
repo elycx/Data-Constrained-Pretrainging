@@ -1,0 +1,18 @@
+2026-12-03T13:16:01+08:00
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:15:00 --signal=TERM@90 --job-name=u20-first1-lr12 /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/first1_then1p2/run.sh train 
+Project commit: 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit: 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv + project .venv, torch 2.14.0+cu130
+Shared checkpoint: completed prefix from Slurm 40159, resumed and finished by 40204
+15d56ca8f25339f223a7cea2821363fcc14adc844ee07636d9dd89f164c14d52  reproduction/outputs/u20_c5e17_cycle_peak/first1_then1p2/run.sh
+071d7eebd454bfddc7ba704cc67f90f8fe1fcf73198fe8feabb6490c7f8d46b9  reproduction/outputs/u20_c5e17_cycle_peak/first1_then1p2/source/train_switch.py
+Submitted batch job 40877
+Log: /mnt/oss/user/xcyle/project/slurm-40877.out
+
+Scoring command: sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=24G -t 00:45:00 --dependency=afterok:40877 --kill-on-invalid-dep=yes --job-name=u20-first1-score /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/first1_then1p2/run.sh compare 
+ee2f0ca49c1f9db324e4912a455176d77374157e72fb655c8a42ef64c3602131  reproduction/outputs/u20_c5e17_cycle_peak/first1_then1p2/source/compare_switch.py
+dad4fcd912e0ed5d22f795bc87ce7c7b194551a49ec9e930258b10500724684d  reproduction/outputs/u20_c5e17_cycle_peak/source/fit.py
+f0027098017b1728931f1b8893d3f08e64840b8aacb617cb9f3c1d9352b072aa  reproduction/outputs/u20_c5e17_cycle_peak/source/report.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+Submitted batch job 40879
+Scoring log: /mnt/oss/user/xcyle/project/slurm-40879.out

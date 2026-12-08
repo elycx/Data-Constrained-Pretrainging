@@ -1,0 +1,115 @@
+{
+  "gate": {
+    "job": 31390,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c8",
+      "--mem=64G",
+      "--gres=gpu:h100:1",
+      "-t",
+      "00:30:00",
+      "--job-name=cim-high-gate",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_high_train.sh",
+      "--gate"
+    ],
+    "log": "/mnt/oss/user/xcyle/project/slurm-31390.out"
+  },
+  "training": {
+    "job": 31391,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c8",
+      "--mem=64G",
+      "--gres=gpu:h100:1",
+      "-t",
+      "04:00:00",
+      "--array=0-12",
+      "--dependency=afterok:31390",
+      "--job-name=cim-high-train",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_high_train_array.sh"
+    ],
+    "log": "/mnt/oss/user/xcyle/project/slurm-31391.out"
+  },
+  "architecture_audit": {
+    "job": 31392,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c8",
+      "--mem=64G",
+      "--gres=gpu:h100:1",
+      "-t",
+      "00:30:00",
+      "--dependency=afterok:31391_10",
+      "--job-name=cim-high-audit",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_high_validate.sh",
+      "--all-new",
+      "--fp32-cache"
+    ],
+    "log": "/mnt/oss/user/xcyle/project/slurm-31392.out"
+  },
+  "selection": {
+    "job": 31393,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c4",
+      "--mem=32G",
+      "--gres=gpu:h100:1",
+      "-t",
+      "04:00:00",
+      "--array=0-11",
+      "--dependency=afterok:31391:31392",
+      "--job-name=cim-high-selection",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_high_select_array.sh"
+    ],
+    "log": "/mnt/oss/user/xcyle/project/slurm-31393.out"
+  },
+  "report": {
+    "job": 31405,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c4",
+      "--mem=32G",
+      "-t",
+      "02:00:00",
+      "--dependency=afterok:31393",
+      "--job-name=cim-high-report",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_high_report.sh"
+    ],
+    "log": "/mnt/oss/user/xcyle/project/slurm-31405.out"
+  }
+}

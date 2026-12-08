@@ -1,0 +1,44 @@
+{
+  "git_commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + project .venv",
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "sha256": {
+    "reproduction/cycle_size_paper_probe.py": "324019263dd3af489d995b37bd5424a571dbd880bd7a038b2c95284f071d0002",
+    "reproduction/slurm/cycle_size_paper_probe.sh": "223689f462ac852e57d0e753e2ab0d0a251d26ef13c5e7c488442db97d6d5b37",
+    "reproduction/cycle_compute_curve.py": "67c3c4b629f980a2d3d66addb41b187d4e8bc0896b8777093698d0e5d62d4884",
+    "reproduction/cycle_size_probe.py": "5a3d9df6a1f3a9a18e4807e51b6b7b7ca9e65561b05b9feed75a2eecbc21cb03",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb"
+  },
+  "jobs": [
+    {
+      "id": 50555,
+      "stage": "train_d7",
+      "command": "sbatch --parsable -N1 -n1 -p gpu --qos=normal -c8 --mem=48G --gres=gpu:1 --signal=TERM@90 -t 00:25:00 -J u20-paper-d7 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_size_paper_probe.sh train 0",
+      "log": "slurm-50555.out"
+    },
+    {
+      "id": 50556,
+      "stage": "train_d9",
+      "command": "sbatch --parsable -N1 -n1 -p gpu --qos=normal -c8 --mem=48G --gres=gpu:1 --signal=TERM@90 -t 00:45:00 -J u20-paper-d9 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_size_paper_probe.sh train 1",
+      "log": "slurm-50556.out"
+    },
+    {
+      "id": 50557,
+      "stage": "report",
+      "command": "sbatch --parsable -N1 -n1 -p dev --qos=dev -c2 --mem=8G -t 00:10:00 --dependency=afterok:50555:50556 -J u20-paper-result -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_size_paper_probe.sh report",
+      "log": "slurm-50557.out"
+    }
+  ],
+  "pending_time_updates": [
+    {
+      "job": 50555,
+      "time_limit": "00:18:00"
+    },
+    {
+      "job": 50556,
+      "time_limit": "00:36:00"
+    }
+  ]
+}

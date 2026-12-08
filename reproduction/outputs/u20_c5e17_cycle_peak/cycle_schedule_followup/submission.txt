@@ -1,0 +1,29 @@
+2026-12-03T20:20:14+08:00
+Project commit 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv + project .venv, torch 2.14.0+cu130
+Shared prefix: job 40204; original arm: job 40205_0
+898ac8e337efcadc972429bf6ab82cda709d9bae85d4444e7b538d71d1d1d97d  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/run.sh
+e6884e290a399549f7812e35fcc31869afecc3605bcab0689c60d00135b06f1d  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/source/fit_explore.py
+c2c411a32019b470aabe27a7ee7d34a09b7239d960bdd2bdd4b39e9a8a6fc850  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/source/train_explore.py
+07c591994ad4bf8dea0cb2746dd41d4976cf789b83a314c2c71190c1bd84c865  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/source/variants.py
+69503e86f253e9352c01c0235e2ec41656583a31d0e46234bdb97fbf67deafc9  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/realized_schedules.json
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:10:00 --signal=TERM@90 --array=0-5%3 --job-name=u20-sched-more /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/run.sh train
+Submitted batch job 41256
+Logs: /mnt/oss/user/xcyle/project/slurm-41256_%a.out
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 00:45:00 --array=0-5%3 --dependency=aftercorr:41256 --kill-on-invalid-dep=yes --job-name=u20-sched-more-fit /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/run.sh fit
+Submitted batch job 41257
+Logs: /mnt/oss/user/xcyle/project/slurm-41257_%a.out
+bd55bd9433bf9691544fb846bf47bef1160a4c2969b4fa533aee763c1b94f967  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/source/report_followup.py
+Command: sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=16G -t 00:20:00 --dependency=afterok:41214:41257 --kill-on-invalid-dep=yes --job-name=u20-sched-more-report /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/run.sh report
+Submitted batch job 41266
+Log: /mnt/oss/user/xcyle/project/slurm-41266.out
+Report update includes floor refinement. Dependency command: scontrol update JobId=41266 Dependency=afterok:41214:41257:41273
+c9de4fa15c503fae5ee2d56d11f02a9bccffa41d75daa1ae637af4290e05727a  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/source/report_followup.py
+Report revision for plotting k >= 8, with the ranked table for all arms.
+95573b2f9a0434d6519f9e2ad10588a0472d51af9d26b942e359556a99368d33  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/source/report_followup.py
+Figure legend placement revision
+c573910c094c7cae34289ed1ee4c4cba5f815d28d13e1910cc8a0fe427446e5c  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/source/report_followup.py
+Command: sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=16G -t 00:20:00 --job-name=u20-sched-report-plot /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/run.sh report
+Submitted batch job 41320
+Log: /mnt/oss/user/xcyle/project/slurm-41320.out

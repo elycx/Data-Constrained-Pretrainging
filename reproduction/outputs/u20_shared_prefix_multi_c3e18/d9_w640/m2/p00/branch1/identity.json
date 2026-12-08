@@ -1,0 +1,53 @@
+{
+  "spec": {
+    "depth": 9,
+    "heads": 10,
+    "width": 640,
+    "N": 76431360,
+    "gates": 1600,
+    "train_flops_per_position": 517626240,
+    "decode_flops_per_token": 184489331,
+    "U": 20000000,
+    "C": 3000000000000000000,
+    "M": 2,
+    "prefix_percent": 0,
+    "prefix_rows": 0,
+    "prefix_epochs": 0,
+    "recipe_rows": 1414962,
+    "recipe_epochs": 144.8865792,
+    "branch_rows": 1414962,
+    "branch_epochs": 144.8865792,
+    "total_rows": 2829925,
+    "executed_rows": 2829924,
+    "actual_flops": 2999998299352596480,
+    "unused_flops": 1700647403520,
+    "prefix_compute_fraction": 0.0,
+    "inference_budget": 4800000000,
+    "k_cap": 26,
+    "run_id": "d9_w640_m2_p0"
+  },
+  "stage": "branch1",
+  "seed": 1,
+  "data_manifest": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "source_sha256": {
+    "reproduction/shared_prefix/multi_train.py": "38b6677edca901a78ada00ade283f9a98859ad8cb56165f10683579717a6ff41",
+    "reproduction/shared_prefix/multi_plan.py": "7e5c1fe5dda256b6e989d4c0475a23d6eed0f3ea3cbba3eac5b3edf07f5f8d26",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "reproduction/cim_high/cim_common.py": "7942215e6b2b539245293674a740ec99afd63a7b5acf3994be0e7775afbf9d05",
+    "reproduction/shared_prefix/multi_endpoints.py": "b5ebbde1b24714301fcdaa37258993f2d79f8587388f734e15c9cc18bf36d16f"
+  }
+}

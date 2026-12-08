@@ -1,0 +1,1127 @@
+{
+  "group": {
+    "C": "50000000000000000",
+    "M": "1",
+    "depth": "7",
+    "N": "39395328",
+    "budget_per_trajectory": "50000000000000000",
+    "R_6N_approx": "10.576550261662161",
+    "R_attention_continuous": "9.326382686222644",
+    "sequence_rows_per_trajectory": "91077",
+    "target_tokens_per_trajectory": "186518784",
+    "R_actual": "9.3259392",
+    "feasible": "True",
+    "reason": "OK",
+    "actual_train_flops": "49999475218710528",
+    "unused_budget_fraction": "1.049562578947505e-05",
+    "updates_per_trajectory": "381",
+    "warmup_updates": "38",
+    "snapshots_per_trajectory": "5",
+    "native_candidates": "5",
+    "elr": "0.2435412704123293",
+    "wd": "0.21853307388208634",
+    "primary_pool": "matched",
+    "primary_candidates": "5",
+    "matching_note": "Deterministic time thinning; per-trajectory quotas differ by at most one, all trajectories represented"
+  },
+  "results": [
+    {
+      "C": 50000000000000000,
+      "I": 600000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "matched",
+      "method": "weighted_greedy",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "greedy-5",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.20443957499999998
+    },
+    {
+      "C": 50000000000000000,
+      "I": 600000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "matched",
+      "method": "paper30",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3939580377117355,
+      "validation_nll": 4.357207758062022,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.0695423973264213
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.10659973108959621
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18162464801128783
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.32258835449424794
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.31964486907844675
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/874a6d15d5925640e3768cd1a295c5fc8d700c8da30db52a3adb5fed0ad9f04a.json",
+      "late_prefix_validation_nll": 4.337804302970982,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.20443957499999998
+    },
+    {
+      "C": 50000000000000000,
+      "I": 600000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "matched",
+      "method": "paper_converged",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.20443957499999998
+    },
+    {
+      "C": 50000000000000000,
+      "I": 1200000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "matched",
+      "method": "weighted_greedy",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "greedy-5",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.6022197874999999
+    },
+    {
+      "C": 50000000000000000,
+      "I": 1200000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "matched",
+      "method": "paper30",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3939580377117355,
+      "validation_nll": 4.357207758062022,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.0695423973264213
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.10659973108959621
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18162464801128783
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.32258835449424794
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.31964486907844675
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/874a6d15d5925640e3768cd1a295c5fc8d700c8da30db52a3adb5fed0ad9f04a.json",
+      "late_prefix_validation_nll": 4.337804302970982,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.6022197874999999
+    },
+    {
+      "C": 50000000000000000,
+      "I": 1200000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "matched",
+      "method": "paper_converged",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.6022197874999999
+    },
+    {
+      "C": 50000000000000000,
+      "I": 2400000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "matched",
+      "method": "weighted_greedy",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "greedy-5",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.80110989375
+    },
+    {
+      "C": 50000000000000000,
+      "I": 2400000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "matched",
+      "method": "paper30",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3939580377117355,
+      "validation_nll": 4.357207758062022,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.0695423973264213
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.10659973108959621
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18162464801128783
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.32258835449424794
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.31964486907844675
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/874a6d15d5925640e3768cd1a295c5fc8d700c8da30db52a3adb5fed0ad9f04a.json",
+      "late_prefix_validation_nll": 4.337804302970982,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.80110989375
+    },
+    {
+      "C": 50000000000000000,
+      "I": 2400000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "matched",
+      "method": "paper_converged",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.80110989375
+    },
+    {
+      "C": 50000000000000000,
+      "I": 600000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "native",
+      "method": "weighted_greedy",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "greedy-5",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.20443957499999998
+    },
+    {
+      "C": 50000000000000000,
+      "I": 600000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "native",
+      "method": "paper30",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3939580377117355,
+      "validation_nll": 4.357207758062022,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.0695423973264213
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.10659973108959621
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18162464801128783
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.32258835449424794
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.31964486907844675
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/874a6d15d5925640e3768cd1a295c5fc8d700c8da30db52a3adb5fed0ad9f04a.json",
+      "late_prefix_validation_nll": 4.337804302970982,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.20443957499999998
+    },
+    {
+      "C": 50000000000000000,
+      "I": 600000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "native",
+      "method": "paper_converged",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.20443957499999998
+    },
+    {
+      "C": 50000000000000000,
+      "I": 1200000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "native",
+      "method": "weighted_greedy",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "greedy-5",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.6022197874999999
+    },
+    {
+      "C": 50000000000000000,
+      "I": 1200000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "native",
+      "method": "paper30",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3939580377117355,
+      "validation_nll": 4.357207758062022,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.0695423973264213
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.10659973108959621
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18162464801128783
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.32258835449424794
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.31964486907844675
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/874a6d15d5925640e3768cd1a295c5fc8d700c8da30db52a3adb5fed0ad9f04a.json",
+      "late_prefix_validation_nll": 4.337804302970982,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.6022197874999999
+    },
+    {
+      "C": 50000000000000000,
+      "I": 1200000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "native",
+      "method": "paper_converged",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.6022197874999999
+    },
+    {
+      "C": 50000000000000000,
+      "I": 2400000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "native",
+      "method": "weighted_greedy",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "greedy-5",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.80110989375
+    },
+    {
+      "C": 50000000000000000,
+      "I": 2400000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "native",
+      "method": "paper30",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3939580377117355,
+      "validation_nll": 4.357207758062022,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.0695423973264213
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.10659973108959621
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18162464801128783
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.32258835449424794
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.31964486907844675
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/874a6d15d5925640e3768cd1a295c5fc8d700c8da30db52a3adb5fed0ad9f04a.json",
+      "late_prefix_validation_nll": 4.337804302970982,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.80110989375
+    },
+    {
+      "C": 50000000000000000,
+      "I": 2400000000,
+      "M": 1,
+      "N": 39395328,
+      "R": 9.3259392,
+      "pool": "native",
+      "method": "paper_converged",
+      "n_pool": 5,
+      "kmax": 5,
+      "k": 5,
+      "calibration_nll": 4.3937899918154795,
+      "validation_nll": 4.3569660241017685,
+      "actual_inference_flops": 477336255,
+      "strategy": "last5-fitted",
+      "members": [
+        {
+          "id": "d7_B50000000000000000_s0:s000",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 5.6629376,
+          "weight": 0.05426209868032679
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s001",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 6.6629376,
+          "weight": 0.09470225137180448
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s002",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 7.6629376,
+          "weight": 0.18629684344870898
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s003",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 8.6629376,
+          "weight": 0.34051510197734797
+        },
+        {
+          "id": "d7_B50000000000000000_s0:s004",
+          "seed": 0,
+          "run_id": "d7_B50000000000000000_s0",
+          "epoch": 9.3259392,
+          "weight": 0.3242237045218119
+        }
+      ],
+      "audit_path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim_fine/mixture_audits/79d372ee0fee9a47184bc579756085aa7249d944fc0553e19dc95744a9bf2e88.json",
+      "late_prefix_validation_nll": 4.337225427222201,
+      "actual_training_flops": 49999475218710528,
+      "model_total_parameters": 152077198,
+      "per_model_inference_flops": 95467251,
+      "canonical_updates_per_trajectory": 381,
+      "candidate_pool_limits_k": true,
+      "unused_inference_fraction": 0.80110989375
+    }
+  ]
+}

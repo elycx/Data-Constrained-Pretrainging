@@ -1,0 +1,251 @@
+{
+  "K": 2,
+  "mixture": "equal next-token probabilities",
+  "validation_tokens": 9998336,
+  "results": [
+    {
+      "method": "fully_shared_8_plus_12_12",
+      "seed0_nll": 4.7651766471556,
+      "seed1_nll": 4.761775675288485,
+      "ensemble_nll": 4.681803768767983,
+      "ensemble_gain": 0.08167239245405966
+    },
+    {
+      "method": "independent_16_16",
+      "seed0_nll": 4.838754545140665,
+      "seed1_nll": 4.883040057617327,
+      "ensemble_nll": 4.755543430895665,
+      "ensemble_gain": 0.10535387048333078
+    },
+    {
+      "method": "private_first",
+      "seed0_nll": 4.811438882000254,
+      "seed1_nll": 4.817038841524216,
+      "ensemble_nll": 4.735040374410648,
+      "ensemble_gain": 0.07919848735158652
+    },
+    {
+      "method": "private_last",
+      "seed0_nll": 4.748702068419403,
+      "seed1_nll": 4.7511321020181745,
+      "ensemble_nll": 4.667072052625184,
+      "ensemble_gain": 0.0828450325936041
+    },
+    {
+      "method": "frozen_online_16",
+      "seed0_nll": 5.00131765319609,
+      "seed1_nll": 5.009779867301026,
+      "ensemble_nll": 4.872269076261203,
+      "ensemble_gain": 0.13327968398735557
+    },
+    {
+      "method": "frozen_cached_16",
+      "seed0_nll": 5.0002881406679744,
+      "seed1_nll": 5.0092785327145135,
+      "ensemble_nll": 4.871551789810426,
+      "ensemble_gain": 0.1332315468808174
+    },
+    {
+      "method": "frozen_cached_equal_flops",
+      "seed0_nll": 5.014816460717395,
+      "seed1_nll": 5.022192195256648,
+      "ensemble_nll": 4.867063561321321,
+      "ensemble_gain": 0.15144076666569983
+    }
+  ],
+  "timing_and_compute": {
+    "private_first": {
+      "training_seconds": 423.37632300006226,
+      "cache_bytes_per_seed": 0
+    },
+    "private_last": {
+      "training_seconds": 398.93302293354645,
+      "cache_bytes_per_seed": 0
+    },
+    "frozen_online_16": {
+      "training_seconds": 385.7500563748181,
+      "cache_bytes_per_seed": 0,
+      "epochs_per_seed": 16,
+      "training_flops": 59472076603392000
+    },
+    "frozen_cached_16": {
+      "training_seconds": 476.1970271212049,
+      "cache_bytes_per_seed": 30198988800,
+      "epochs_per_seed": 16,
+      "training_flops": 57523350955622400
+    },
+    "frozen_cached_equal_flops": {
+      "training_seconds": 513.3025164250284,
+      "cache_bytes_per_seed": 30198988800,
+      "epochs_per_seed": 18.0,
+      "training_flops": 63843803018035200
+    }
+  },
+  "flop_accounting": "effective-edge forward and backward GEMMs, including cache build; excludes optimizer, validation, and I/O",
+  "training": {
+    "private_first": {
+      "rows": [
+        {
+          "seed": 0,
+          "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/private_first/seed0_val_nll.f16",
+          "training_seconds": 149.96699975477532,
+          "evaluation_seconds": 5.558839293196797
+        },
+        {
+          "seed": 1,
+          "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/private_first/seed1_val_nll.f16",
+          "training_seconds": 151.2625106088817,
+          "evaluation_seconds": 4.3464156850241125
+        }
+      ],
+      "private_block": 0,
+      "prefix_seconds": 122.14681263640523,
+      "train_tokens": 314572800
+    },
+    "private_last": {
+      "rows": [
+        {
+          "seed": 0,
+          "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/private_last/seed0_val_nll.f16",
+          "training_seconds": 139.28834626730531,
+          "evaluation_seconds": 6.355808927677572
+        },
+        {
+          "seed": 1,
+          "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/private_last/seed1_val_nll.f16",
+          "training_seconds": 139.4255807301961,
+          "evaluation_seconds": 4.015973822213709
+        }
+      ],
+      "private_block": 5,
+      "prefix_seconds": 120.21909593604505,
+      "train_tokens": 314572800
+    },
+    "uncached": {
+      "rows": [
+        {
+          "seed": 0,
+          "epoch8_checkpoint": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/uncached/epoch8_s0.pt",
+          "replay_seconds": 121.58389858808368,
+          "input_output_tied": false,
+          "cost": {
+            "full_step": 99884854149120,
+            "upper_step": 79005650780160,
+            "cache_build": 139194689126400,
+            "prefix_steps": 160,
+            "baseline_steps": 320,
+            "full_budget_per_seed": 31963153327718400,
+            "cached_upper_steps": 200,
+            "cached_total_steps": 360,
+            "cached_used_per_seed": 31921901509017600,
+            "uncached_used_per_seed": 29736038301696000
+          },
+          "continuation_seconds": 94.35868788091466,
+          "val16": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/uncached/seed0_epoch16_val_nll.f16",
+          "eval16_seconds": 9.817869249731302
+        },
+        {
+          "seed": 1,
+          "epoch8_checkpoint": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/uncached/epoch8_s1.pt",
+          "replay_seconds": 93.01968395290896,
+          "input_output_tied": false,
+          "cost": {
+            "full_step": 99884854149120,
+            "upper_step": 79005650780160,
+            "cache_build": 139194689126400,
+            "prefix_steps": 160,
+            "baseline_steps": 320,
+            "full_budget_per_seed": 31963153327718400,
+            "cached_upper_steps": 200,
+            "cached_total_steps": 360,
+            "cached_used_per_seed": 31921901509017600,
+            "uncached_used_per_seed": 29736038301696000
+          },
+          "continuation_seconds": 76.78778595291078,
+          "val16": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/uncached/seed1_epoch16_val_nll.f16",
+          "eval16_seconds": 4.121912588831037
+        }
+      ],
+      "freeze_range": "input embedding, blocks 0\u20132, associated value embeddings and residual scalar slices"
+    },
+    "cached": {
+      "rows": [
+        {
+          "seed": 0,
+          "epoch8_checkpoint": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/uncached/epoch8_s0.pt",
+          "replay_seconds": 0.0,
+          "input_output_tied": false,
+          "cost": {
+            "full_step": 99884854149120,
+            "upper_step": 79005650780160,
+            "cache_build": 139194689126400,
+            "prefix_steps": 160,
+            "baseline_steps": 320,
+            "full_budget_per_seed": 31963153327718400,
+            "cached_upper_steps": 200,
+            "cached_total_steps": 360,
+            "cached_used_per_seed": 31921901509017600,
+            "uncached_used_per_seed": 29736038301696000
+          },
+          "cache_bytes": 30198988800,
+          "cache_dtypes": [
+            "torch.float32",
+            "torch.float32"
+          ],
+          "build_seconds": 52.28311085514724,
+          "cache_parity": {
+            "max_logit_error": 0.0,
+            "loss_error": 0.0,
+            "native_loss_error": 5.6743621826171875e-05
+          },
+          "continuation16_seconds": 91.04322848003358,
+          "val16": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/cached/seed0_epoch16_val_nll.f16",
+          "eval16_seconds": 9.417075300123543,
+          "extra_seconds": 18.555852722842246,
+          "val_budget": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/cached/seed0_budget_val_nll.f16",
+          "eval_budget_seconds": 4.018582701217383,
+          "cached_epochs": 18.0,
+          "flops16_per_seed": 28761675477811200
+        },
+        {
+          "seed": 1,
+          "epoch8_checkpoint": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/uncached/epoch8_s1.pt",
+          "replay_seconds": 0.0,
+          "input_output_tied": false,
+          "cost": {
+            "full_step": 99884854149120,
+            "upper_step": 79005650780160,
+            "cache_build": 139194689126400,
+            "prefix_steps": 160,
+            "baseline_steps": 320,
+            "full_budget_per_seed": 31963153327718400,
+            "cached_upper_steps": 200,
+            "cached_total_steps": 360,
+            "cached_used_per_seed": 31921901509017600,
+            "uncached_used_per_seed": 29736038301696000
+          },
+          "cache_bytes": 30198988800,
+          "cache_dtypes": [
+            "torch.float32",
+            "torch.float32"
+          ],
+          "build_seconds": 44.68340057088062,
+          "cache_parity": {
+            "max_logit_error": 0.0,
+            "loss_error": 0.0,
+            "native_loss_error": 7.62939453125e-05
+          },
+          "continuation16_seconds": 73.5837046741508,
+          "val16": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/cached/seed1_epoch16_val_nll.f16",
+          "eval16_seconds": 4.029176109004766,
+          "extra_seconds": 18.549636580981314,
+          "val_budget": "/mnt/oss/user/xcyle/project/reproduction/outputs/private_block_and_cached_prefix/cached/seed1_budget_val_nll.f16",
+          "eval_budget_seconds": 4.029174673371017,
+          "cached_epochs": 18.0,
+          "flops16_per_seed": 28761675477811200
+        }
+      ],
+      "freeze_range": "input embedding, blocks 0\u20132, associated value embeddings and residual scalar slices"
+    }
+  }
+}

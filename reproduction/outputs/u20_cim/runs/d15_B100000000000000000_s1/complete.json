@@ -1,0 +1,80 @@
+{
+  "identity": {
+    "run": {
+      "run_id": "d15_B100000000000000000_s1",
+      "depth": "15",
+      "N": "214179840",
+      "budget_per_trajectory": "100000000000000000",
+      "seed": "1",
+      "sequence_rows": "34152",
+      "R": "3.4970496",
+      "updates": "144",
+      "snapshots": "2",
+      "reuse_for": "C=200000000000000000,M=2"
+    },
+    "code_sha256": {
+      "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+      "reproduction/cim_train.py": "5205861e8704ba72aaf3ed58b5fd03c4846240918845c2ba2c1518df4826f582",
+      "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+      "reproduction/plans/u20_cim_20261117/trajectory_reuse.csv": "7cac8f7563184f4d807ac6f8e006de1add85e8a0bb26d617e55769fecfc6bc90"
+    },
+    "data_manifest": {
+      "train": {
+        "tokens": 20000000,
+        "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+      },
+      "val": {
+        "tokens": 10000000,
+        "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+      },
+      "calib": {
+        "tokens": 2098374,
+        "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+      }
+    },
+    "attention_backend": "SDPA; effective-edge FLOPs primary, dense-mask upper bound reported separately"
+  },
+  "snapshots": [
+    {
+      "index": 0,
+      "row": 26842,
+      "epoch": 2.748544,
+      "update": 113,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d15_B100000000000000000_s1/snapshot_000_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "dfa2f0fd51107195576d3f2ef1c0f62fafbcfb3a5b161204e3eff111d897b62c"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d15_B100000000000000000_s1/snapshot_000_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "ad4731c0c626ebc6c078f7c0250d7bdb7aa312077229638d5ed6ad4d57ea0cbb"
+      }
+    },
+    {
+      "index": 1,
+      "row": 34152,
+      "epoch": 3.4970496,
+      "update": 144,
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d15_B100000000000000000_s1/snapshot_001_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "ed7a19e761804b91d66a9cedcf45648849282cb1d960b6989b1988dfd55314f6"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/runs/d15_B100000000000000000_s1/snapshot_001_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "136326148d0eb0c3a2026622b449c504d7e58c50cba1cae667f770fadbc4221b"
+      }
+    }
+  ],
+  "updates": 144,
+  "rows": 34152,
+  "training_target_tokens": 69940992,
+  "R": 3.4970496,
+  "elapsed_seconds": 463.19360471563414
+}

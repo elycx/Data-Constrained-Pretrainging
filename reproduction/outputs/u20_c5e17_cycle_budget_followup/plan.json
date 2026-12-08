@@ -1,0 +1,81 @@
+{
+  "models": {
+    "7": {
+      "depth": "7",
+      "width": "448",
+      "heads": "7",
+      "N_paper": "39395328",
+      "N_dense": "39396224",
+      "N_total": "152077198",
+      "short_layers": "5",
+      "long_layers": "2",
+      "train_flops_per_padded_token": "268056768",
+      "train_dense_mask_upper_flops_per_padded_token": "313447680",
+      "decode_matmul_flops_per_token": "95316480",
+      "decode_budget_flops_per_token": "95467251",
+      "kmax_I06": "6",
+      "kmax_I12": "12",
+      "kmax_I24": "25"
+    },
+    "8": {
+      "depth": "8",
+      "width": "512",
+      "heads": "8",
+      "N_paper": "50921472",
+      "N_dense": "50922496",
+      "N_total": "179700752",
+      "short_layers": "6",
+      "long_layers": "2",
+      "train_flops_per_padded_token": "346463232",
+      "train_dense_mask_upper_flops_per_padded_token": "406198272",
+      "decode_matmul_flops_per_token": "122828800",
+      "decode_budget_flops_per_token": "122979571",
+      "kmax_I06": "4",
+      "kmax_I12": "9",
+      "kmax_I24": "19"
+    },
+    "9": {
+      "depth": "9",
+      "width": "576",
+      "heads": "9",
+      "N_paper": "64806912",
+      "N_dense": "64808352",
+      "N_total": "238658994",
+      "short_layers": "6",
+      "long_layers": "3",
+      "train_flops_per_padded_token": "441975744",
+      "train_dense_mask_upper_flops_per_padded_token": "516252096",
+      "decode_matmul_flops_per_token": "157942080",
+      "decode_budget_flops_per_token": "158092851",
+      "kmax_I06": "3",
+      "kmax_I12": "7",
+      "kmax_I24": "15"
+    }
+  },
+  "data": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "inference_budgets": [
+    300000000,
+    600000000,
+    1200000000,
+    2400000000,
+    4800000000
+  ],
+  "sweep_plan_sha256": "5f1464d5c852afd33142e4314b6b7d261db70b2884505c845a53f3ed475baab8",
+  "baseline_d8_sha256": "22e68211d737d3e54e3a05f4e3ac9f2dcbd05cc741eba08120d5a7c2b60564bb",
+  "baseline_d8_fit_sha256": "d9bf158d9b54ab594f22bc0958b95fa211471c3baad41291b22b1a644cc5c29c",
+  "winner_rule": "Lowest observed second-cycle validation NLL per depth, including comparable prior points.",
+  "ensemble_rule": "Native snapshot pools, calibration-only weighted greedy, report validation NLL."
+}

@@ -1,0 +1,47 @@
+{
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "submitted_at": "2026-12-07T23:55:22.130688+08:00",
+  "git_commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + project .venv",
+  "sha256": {
+    "reproduction/slurm/cycle_budget_followup.sh": "c84db15bd847a1516deef2a4922714798d3e8a386ee988ffa0ea1661df06a47a",
+    "reproduction/cycle_budget_followup.py": "d67479c471fa9790d953a28383d53b0552847c4177afd607fe5fb684ec19ec83",
+    "reproduction/cycle_compute_curve.py": "7b19745edac730abdbc37fed24cfa5d63475d49d185a6e858494c5d67dd1e6d2",
+    "reproduction/cycle_budget_sweep.py": "6b97037d4239bbe31f5f2f3bfca70a2d6aed8e3f1756cbc2960606ac6a530bac",
+    "reproduction/cycle_start_transfer_score.py": "e23a8a408c45a8198b07eeda164e132b723888cad85899a3a9a9a9765b1bec5a",
+    "reproduction/cim_fine/cim_select.py": "1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db",
+    "reproduction/cim_select.py": "d1ac7429d92ed0070057f117fa4d6df3093645ca086683ed504d3aba5830f6c3",
+    "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+    "reproduction/cim_train.py": "5205861e8704ba72aaf3ed58b5fd03c4846240918845c2ba2c1518df4826f582",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/outputs/u20_c5e17_cycle_budget_followup/plan.json": "260713712c65c15aef4dcae2347f8d95cc395ba3ee93234d7fd7a01848ad6480"
+  },
+  "jobs": [
+    {
+      "stage": "half_baselines",
+      "id": 51952,
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --gres=gpu:1 --mem=48G -t 01:25:00 --signal=TERM@90 --array=0,2 -J u20-budget-half -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_followup.sh train half"
+    },
+    {
+      "stage": "winner_training",
+      "id": 51953,
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --gres=gpu:1 --mem=48G -t 01:40:00 --signal=TERM@90 --array=0-2 --dependency=afterok:51829 -J u20-budget-extend -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_followup.sh train winner"
+    },
+    {
+      "stage": "inference_scoring",
+      "id": 51954,
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --gres=gpu:1 --mem=32G -t 01:10:00 --array=0-2 --dependency=afterok:51952:51953 -J u20-budget-I -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_followup.sh score"
+    },
+    {
+      "stage": "comparison",
+      "id": 51955,
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c2 --mem=8G -t 00:10:00 --dependency=afterok:51954 -J u20-budget-compare -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_budget_followup.sh report"
+    },
+    {
+      "stage": "archived_d8_baseline_score",
+      "id": 52007,
+      "command": "sbatch --parsable -p dev --qos=dev -N1 -n1 -c2 --mem=8G -t 00:15:00 -J u20-budget-d8-ref -o slurm-%j.out /cfs/software/slurm/session.sbatch bash -c 'set -euo pipefail\nsource /cfs/software/miniconda3/etc/profile.d/conda.sh\nconda activate llmenv\nsource .venv/bin/activate\nexport PYTHONPATH=reproduction PYTHONUNBUFFERED=1\nexport OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=2\nexec python -c '\"'\"'from cycle_budget_followup import PLAN, fit_arm, read_json; fit_arm(8, \"half\", read_json(PLAN))'\"'\"''"
+    }
+  ]
+}

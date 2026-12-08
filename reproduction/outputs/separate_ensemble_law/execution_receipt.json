@@ -1,0 +1,40 @@
+{
+  "jobs": [
+    31736,
+    31737,
+    31738,
+    31739,
+    31747,
+    31748
+  ],
+  "completed_allocation_records": 13,
+  "states": "COMPLETED",
+  "exit_codes": "0:0",
+  "GPU_hours": 0,
+  "allocated_CPU_core_hours": 0.09666666666666665,
+  "environment": "Existing project .venv/llmenv; OPENBLAS_NUM_THREADS=1; no installs",
+  "source_sha256": {
+    "reproduction/analysis/prepare_separate_ensemble.py": "18b3328a6eb302ca859a64109e2f99890d0f7e031bb95131ab885bd686651e45",
+    "reproduction/analysis/fit_fixed_M_k_shapes.py": "90605f9509642e70ed799ec1ac931ba768ac14524a1d6ee1e3a9d9126b731953",
+    "reproduction/analysis/fit_strict_single_base.py": "b56b22b26e0f88d40fa871b278d53f72c446c745a0b8861bc5d05e983f6b4337",
+    "reproduction/analysis/fit_separate_ensemble_terms.py": "28f407372f76f30ece64f137653b6fcc53e5c0eceb4a4b6cca51121128f22084",
+    "reproduction/analysis/check_separate_ensemble_extrapolation.py": "cd5563f0182b2a1435bc68bd0babd549946758234cbaf61a60cd901aeb65589a",
+    "reproduction/analysis/report_separate_ensemble.py": "4613cef3dbd27cd4fe5e6f1b50e90d1d94e37c4ae2774cdef176abea30d734f7",
+    "reproduction/analysis/predict_separate_ensemble.py": "250b262979af8e79558eabe86e6821dfc97e1eaae639aeff44b767963eee3acb",
+    "reproduction/analysis/compare_single_baselines.py": "ab112aa6c9aafffedc678fa5b78b488dd3a7c10200d2108c1640700be8582394",
+    "reproduction/analysis/fit_paper_snapshot_law.py": "bd7d8d1afc31e58e51dca95c7aeac603f40ac26f37bb9034fdceda360cfbed2b",
+    "reproduction/analysis/fit_law_alternatives.py": "4a1f30d213b0fbb45e701558ea336f4078b88df2ec7243dadd0bde943fc0eee8",
+    "reproduction/analysis/fit_two_stage_law.py": "755913df5cc76fb81d3969d207e89f5ca8e842bc24247fea94968bf618c34c98",
+    "reproduction/slurm/separate_ensemble_terms_array.sh": "010a1de9a73d54b5c4a8c5a2c433c81f56e46bcd52b8c925a64a85e356cadcc8"
+  },
+  "git_head": "15954f3d83bbe6007c5b150cccedaaf89502a48e",
+  "baseline": "Paper Eq2 form frozen after fit only to33 canonical seed0 k=M=1 recipes",
+  "gain_model": "shared_gate; 8 variants compared",
+  "evaluation_boundaries": "k=M=1 exact; direct evaluator checked against227 saved points",
+  "Slurm_resources": "CPU dev, qos dev, each2CPU/4G, 10/15/20min limits; array8tasks at most4concurrent",
+  "command_template": "sbatch -p dev --qos=dev -N1 -n1 -c2 --mem=4G -t <limit> [--array=0-7%4] <wrapper or --wrap python script>",
+  "logs": "/mnt/oss/user/xcyle/project/slurm-<JobID>[_<TaskID>].out",
+  "no_retraining": true,
+  "M4_extrapolation_mu_prior": 1.12,
+  "notes": "C/N/B/config splits refit baseline+selection+gain on train folds; fixed baseline structure and independent stages; coefficients remain exploratory"
+}

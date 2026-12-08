@@ -1,0 +1,49 @@
+{
+  "U": 20000000,
+  "depth": 9,
+  "spec": {
+    "fraction": 100,
+    "prefix_rows": 0,
+    "recipe_rows": 312512,
+    "recipe_epochs": 32,
+    "N": 64806912
+  },
+  "seeds": [
+    0,
+    1
+  ],
+  "data": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "warmup_updates": 41,
+  "snapshot_epochs": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "schedule": "one warmup epoch followed by identical one-epoch LR cycles",
+  "source": {
+    "reproduction/shared_prefix/asymmetric_budget.py": "c96ba7154a9c0bce73bda4c55493ff5d273be4b12197b269c506a4d21cbfec9a",
+    "reproduction/shared_prefix/train.py": "cd484a30affeed933cf4c2c4201353cb5daedb88ba4d634d7ea6f98195705fe3",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/shared_prefix/plan.py": "e460f57a04fd9cd6a85d19c30a5c109fccc53162a11dd8152347badbca6d3062",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "reproduction/cim_high/cim_common.py": "7942215e6b2b539245293674a740ec99afd63a7b5acf3994be0e7775afbf9d05"
+  }
+}

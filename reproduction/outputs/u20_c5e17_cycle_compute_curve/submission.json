@@ -1,0 +1,36 @@
+{
+  "git_commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + project .venv",
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "sha256": {
+    "reproduction/cycle_compute_curve.py": "7bc733b1b96dfddb29e0203949d4edb9a42eb804761be5448a40b80e503ee72c",
+    "reproduction/slurm/cycle_compute_curve.sh": "fd52d60ff4fdcc278f3339a625f5ceaed07bce3f9791093fb203849377746af3",
+    "reproduction/cycle_start_transfer.py": "935b96ac950604cbb623ce2a104b775610ce759a812ba3d91d378351fcc8686f",
+    "reproduction/cim_train.py": "5205861e8704ba72aaf3ed58b5fd03c4846240918845c2ba2c1518df4826f582",
+    "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb"
+  },
+  "jobs": [
+    {
+      "id": 48477,
+      "stage": "train",
+      "command": "sbatch --parsable -N1 -n1 -p gpu --qos=normal -c8 --mem=48G --gres=gpu:1 -t 00:45:00 --signal=TERM@90 --array=0-3 -J u20-prefix-curve -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_compute_curve.sh train",
+      "log": "slurm-48477_%a.out"
+    },
+    {
+      "id": 48478,
+      "stage": "report",
+      "command": "sbatch --parsable -N1 -n1 -p dev --qos=dev -c2 --mem=8G -t 00:12:00 --dependency=afterok:48477 -J u20-prefix-plot -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_compute_curve.sh report",
+      "log": "slurm-48478.out"
+    }
+  ],
+  "report_revision": {
+    "source_sha256": "82f1f6df1a19f5b7f0ac45ca6afdd7a03dd4eceffdc14a5f05545f75046ca501",
+    "archived_submission_source": "reproduction/outputs/u20_c5e17_cycle_compute_curve/source/cycle_compute_curve_at_submission.py",
+    "changes": "Correct NumPy ufunc name in the paired-block audit. Training AST identical."
+  },
+  "final_render": {
+    "source_sha256": "5c582925709b3b1c687aba03a71e355fe86e9eede3c3511735d7487634d3f949",
+    "changes": "Add backgrounds to plot value labels. Recomputed identical values from saved snapshots."
+  }
+}

@@ -1,0 +1,18 @@
+2026-12-03T20:33:05+08:00
+Project commit 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv + project .venv, torch 2.14.0+cu130
+Shared prefix: job 40204; original arm: job 40205_0
+c433d2adb1061378bf0a95a663ded928d763d6d8fedbe5fa5a54cb81b3d9ee47  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/floor_refine/run.sh
+e6884e290a399549f7812e35fcc31869afecc3605bcab0689c60d00135b06f1d  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/floor_refine/source/fit_explore.py
+c2c411a32019b470aabe27a7ee7d34a09b7239d960bdd2bdd4b39e9a8a6fc850  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/floor_refine/source/train_explore.py
+dbe34c0d04ed371c98f50d27d2cbade530773f72dcc7f9a85fb566c7662fd1ce  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/floor_refine/source/variants.py
+4d6e3b8c889efc7fdb0dd4468cd84cf340519c5369527db0db7c796e57e6c76c  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/floor_refine/variants.json
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:10:00 --signal=TERM@90 --array=0-2%3 --job-name=u20-sched-floor /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/floor_refine/run.sh train
+Submitted batch job 41272
+Logs: /mnt/oss/user/xcyle/project/slurm-41272_%a.out
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 00:45:00 --array=0-2%3 --dependency=aftercorr:41272 --kill-on-invalid-dep=yes --job-name=u20-sched-floor-fit /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/floor_refine/run.sh fit
+Submitted batch job 41273
+Logs: /mnt/oss/user/xcyle/project/slurm-41273_%a.out
+Runner cleanup: removed the unused report mode. Training and scoring commands use the same entry points.
+fbaa0bd66311a6ea60e6c0acb26a44c6c919d4666bd765ad77e346739542e658  reproduction/outputs/u20_c5e17_cycle_peak/cycle_schedule_followup/floor_refine/run.sh

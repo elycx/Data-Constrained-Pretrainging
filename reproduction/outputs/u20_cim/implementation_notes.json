@@ -1,0 +1,10 @@
+{
+  "training": "Full 20M target positions per epoch; exact row budget; shortened final cycle; full-precision R-dependent HP law; pinned upstream model/optimizer, forced SDPA.",
+  "precision": "Train/evaluate BF16; cached correct-token logp FP32; weight fits and mixture audits FP64. Packed teacher-forcing NLL is the primary metric; I is steady-context-2048 decode FLOPs.",
+  "recovery": "101M pilot disk-resumed at update28. Eager optimizer restore gate bitwise passed; compiled overlapping batch losses differ <1e-3, not a bitwise trajectory guarantee.",
+  "compute": "Per-point actual_training_flops means canonical trajectory architecture FLOPs. Replay, GPU validation, compilation, evaluation and IO are separately represented in actual Slurm resource accounting. Dense-mask upper bounds in models.csv.",
+  "weights": "SLSQP uniform initialization, 2000 iterations, retry10000; up to20 active-simplex Newton polish steps. KKT gap <=1e-7, no probability floor. All attempted committed fits certified.",
+  "plotting": "Second report job only removes overlapping log-axis minor labels; model outputs, coefficients, NLL and bootstrap seed unchanged.",
+  "source_history": "Training identities freeze exact source hashes. Later selection metadata fields/locking/audits and report presentation evolved; current and initial saved source versions archived. No HP, seed, grid, metric or subset-selection tuning on validation.",
+  "limits": "One nested seed bundle; no new independent test. Most best-N points are lower-grid boundaries. No scaling law fitted or claimed."
+}

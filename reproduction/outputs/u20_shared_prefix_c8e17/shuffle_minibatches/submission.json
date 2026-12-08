@@ -1,0 +1,17 @@
+{
+  "job_id": 34345,
+  "array_mapping": {
+    "0": 0,
+    "1": 10,
+    "2": 100
+  },
+  "log_pattern": "/mnt/oss/user/xcyle/project/slurm-34345_<task>.out",
+  "git_commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv project interpreter, one H100 per task",
+  "source_sha256": {
+    "reproduction/shared_prefix/shuffle_minibatches.py": "f0cbf976a26b0c199c643f17bd2b336258eb9629c5da68c34aec96e5b9062ccd",
+    "reproduction/shared_prefix/train.py": "0c409e72193bac9e1fa1755868ef63fb74dd763e5ae0956ec21b02b390f8ca8e",
+    "reproduction/slurm/shared_prefix_shuffle_minibatches.sh": "86c7e95d10459e711386e113cd7213be68354ee421d21d8aff958e2b211f2169"
+  },
+  "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 03:00:00 -J prefix-batch-order --array=0-2%1 /cfs/software/slurm/session.sbatch bash reproduction/slurm/shared_prefix_shuffle_minibatches.sh"
+}

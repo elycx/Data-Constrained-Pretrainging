@@ -1,0 +1,569 @@
+{
+  "spec": {
+    "depth": 10,
+    "heads": 10,
+    "width": 640,
+    "N": 81346560,
+    "gates": 1600,
+    "train_flops_per_position": 553021440,
+    "decode_flops_per_token": 196943731,
+    "U": 20000000,
+    "C": 3000000000000000000,
+    "M": 3,
+    "prefix_percent": 40,
+    "prefix_rows": 1054728,
+    "prefix_epochs": 108,
+    "recipe_rows": 1586085,
+    "recipe_epochs": 162.4088832,
+    "branch_rows": 531357,
+    "branch_epochs": 54.4088832,
+    "total_rows": 2648801,
+    "executed_rows": 2648799,
+    "actual_flops": 2999997721089146880,
+    "unused_flops": 2278910853120,
+    "prefix_compute_fraction": 0.7963820584347849,
+    "inference_budget": 4800000000,
+    "k_cap": 24,
+    "run_id": "d10_w640_m3_p40"
+  },
+  "stage": "prefix",
+  "seed": 0,
+  "updates": 4404,
+  "rows": 1054728,
+  "snapshots": [
+    {
+      "row": 802808,
+      "epoch": 82.2043904,
+      "update": 3346,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row802808_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "9bdb3cf341808b71b338e8e0b156840a5f808a168edc78c0b5db0b14be73d6da"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row802808_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "e2048f80362c85e93aca0989b7a0431f543028ef1bdf3b7ad392ac0c9878e432"
+      }
+    },
+    {
+      "row": 812574,
+      "epoch": 83.2043904,
+      "update": 3387,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row812574_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "46d59628a189d0b5365d915c9e17af84e133203a0865b63d49335f8c3257c2d2"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row812574_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "6ee3810bdf0ac0d87f565f580b1d4880e01c8d8876ec5f5e51b52c9081fae59f"
+      }
+    },
+    {
+      "row": 822340,
+      "epoch": 84.2043904,
+      "update": 3428,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row822340_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "347bbead902810e4c39ec37c4f6e05785d35558058925b619fd407c01fe4cedc"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row822340_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "85d492ab68977bac7264b65cb7d8b426f2c4faa0e6bc5ba8c7bd307c829f2c3a"
+      }
+    },
+    {
+      "row": 832106,
+      "epoch": 85.2043904,
+      "update": 3469,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row832106_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "34b3651c0f4ee9a412c24694c73f3a23ee756c91c31696a8b0b43afbb8168f8c"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row832106_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "1ed7fe0f932c657fdb3eb857e257497ada5eb95042b9e84be04e8b10e05b55f2"
+      }
+    },
+    {
+      "row": 841872,
+      "epoch": 86.2043904,
+      "update": 3510,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row841872_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "d1dad51905829684eea0d8dde17bd072ca4f900b20a668e856af501e02bfc688"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row841872_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "29d522dbe835277c91c884fc70b51bc82d19a790bec266a2bd6ed2a304444326"
+      }
+    },
+    {
+      "row": 851638,
+      "epoch": 87.2043904,
+      "update": 3551,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row851638_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "a9b4504a01433eb4afac08734c608879015c5b28d78e19f6aacdb06722d21560"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row851638_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "bd23c1e8ab21c97b5738f68dc7d9f03cb7e6572ac330915446baef164e323a88"
+      }
+    },
+    {
+      "row": 861404,
+      "epoch": 88.2043904,
+      "update": 3592,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row861404_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "85dec6d096ee941fe91284f68e46a54d6936b37332a409f4c5d4d159e5b75c76"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row861404_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "9a8a10bc9d2f56500cd10a1669dc1af763192a5e5b9a25373998e5c08cd43754"
+      }
+    },
+    {
+      "row": 871170,
+      "epoch": 89.2043904,
+      "update": 3633,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row871170_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "08e744fac46002f984c9ff1a8797f7b304cb87e7a4483d7940c7238cd131ea4e"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row871170_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "131cd2ba63d834a933ae868b775af6d11d3c4993b123f79cdb5198b719d4e1ba"
+      }
+    },
+    {
+      "row": 880936,
+      "epoch": 90.2043904,
+      "update": 3674,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row880936_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "5d3c478513d24530353683943598524ccaf52e3f159cec94a2ac4744684077c8"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row880936_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "bdf44c223cb4f541b3272c2e2644b00462fa0f4b5deb7831dcab8f6e07885192"
+      }
+    },
+    {
+      "row": 890702,
+      "epoch": 91.2043904,
+      "update": 3715,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row890702_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "41b3285c2b94a545348738f13d56d214301c94432442ca33cf8a0107d8d6801e"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row890702_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "8e2ef3769c8af5133f418d06a2498a907579d07b67beea5483b557a50c86f75f"
+      }
+    },
+    {
+      "row": 900468,
+      "epoch": 92.2043904,
+      "update": 3756,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row900468_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "8faad6049edff5d79d404ad77038c863234948d1395cd5751f84aac0e980f785"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row900468_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "32655ff37261fd540dada4a205b84f0f4517d5e122f46f18d59c802e3c867ab1"
+      }
+    },
+    {
+      "row": 910234,
+      "epoch": 93.2043904,
+      "update": 3797,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row910234_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "534553ef0b22647922c0f52244935a7ef8855c9ad5649cd5ae2d17b8bd2fd07b"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row910234_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "83ba30316d920b47f4a7021e10236ce04ee980fa0f707d0e87c3b4e3a988426e"
+      }
+    },
+    {
+      "row": 920000,
+      "epoch": 94.2043904,
+      "update": 3838,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row920000_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "f2473f9669a4ff0995c5fc24068601797fc0c0add9c77e1767eade47a9d60efb"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row920000_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "04265d8630a8436ef41ff648bcfb15ebc3ff87cda12d48443d23f0c6f7972e97"
+      }
+    },
+    {
+      "row": 929766,
+      "epoch": 95.2043904,
+      "update": 3879,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row929766_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "e5450cf5009f4f20c753b98df5d19aa0a6f6b6cb9497f7da13bc7cbba11c67e9"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row929766_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "688fcc8af3f2d1fe8642e7e5f80f9579bebc85f3c02f3310aa9181b805c55edf"
+      }
+    },
+    {
+      "row": 939532,
+      "epoch": 96.2043904,
+      "update": 3920,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row939532_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "c66df700c2761999b86e1c79a4c95588a204f5ce9263a3f1215ea68860a3f226"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row939532_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "4af224a4efd2ed26a221fd008db2f11bbeb6431f52956b91acdd2e3834bacebd"
+      }
+    },
+    {
+      "row": 949298,
+      "epoch": 97.2043904,
+      "update": 3961,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row949298_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "87ccaba958c412ed28f1f11ec9916b2c73e32f0063e1cd916c97f9e835b86267"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row949298_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "61d284b5319bc4e737fd79246180efa616b2d3f8c274e1954685f795ba2dddea"
+      }
+    },
+    {
+      "row": 959064,
+      "epoch": 98.2043904,
+      "update": 4002,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row959064_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "0a253b6d23b60ffcc0fb908afceb8056ec7f48fc1c7e4c0ffa057fe9fec1be70"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row959064_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "99a80e388f3e49d474b44cba1b9777925830b249b9a6bb0ff247b9e5c71b92fa"
+      }
+    },
+    {
+      "row": 968830,
+      "epoch": 99.2043904,
+      "update": 4043,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row968830_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "99e1e411920575b61f456624fc501625b4f53ec4daf3e65f69c6217bf8c77a07"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row968830_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "dcf7ac16eafe9c732275e936040299889431be2230f3fac3142e5bdeccf4633c"
+      }
+    },
+    {
+      "row": 978596,
+      "epoch": 100.2043904,
+      "update": 4084,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row978596_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "2d75211968f44b3cc6a4a9939f48fe9c7bbfd1e81b91e9af3d9aa37a450a01be"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row978596_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "e044ec74d846eddd74f4f6db56e87c83cce353b8b955c56fa807f9b6f59044a5"
+      }
+    },
+    {
+      "row": 988362,
+      "epoch": 101.2043904,
+      "update": 4125,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row988362_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "93a2b2d36a4466de16b758e71063d5a965590ddb238486bb2172eaeda4c34159"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row988362_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "7f8635da7c6c392df6fc4018fb00bd11e58cd6bb2af63ca62dc35a2107170925"
+      }
+    },
+    {
+      "row": 998128,
+      "epoch": 102.2043904,
+      "update": 4166,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row998128_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "38d118ca96230ffbd5f73ac9fde3931fc54b15709486f91ccfc3aa36289c645f"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row998128_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "c4a2b856338e8ea308c492fc012995706e5ca26774c7987002e2bfc6fbaa1cd2"
+      }
+    },
+    {
+      "row": 1007894,
+      "epoch": 103.2043904,
+      "update": 4207,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1007894_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "5da9c2ad51058e67b9b6bba355b7dab0835eab33ef1edf5478a67de35b345935"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1007894_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "076258e40c1695b48af76bb41933ef733a173b0a736a2a4b1bad715621ffb562"
+      }
+    },
+    {
+      "row": 1017660,
+      "epoch": 104.2043904,
+      "update": 4248,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1017660_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "35f99574ffc9ecfae4d1548edfa0a4d95820a7873bd43b3b88ccf50e4fb3b882"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1017660_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "f84408e13196e298fac4ca18a8fe4cc854621108f5138ec4270b205e13d8cc37"
+      }
+    },
+    {
+      "row": 1027426,
+      "epoch": 105.2043904,
+      "update": 4289,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1027426_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "5199d2cc41d085b4af094630ec70dfa00d44866f3343de1cfc250e117107f5ce"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1027426_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "e17372b98534283a8ec0b6a14ba452443075dcf8a958e67b32a1f0bf3e15b503"
+      }
+    },
+    {
+      "row": 1037192,
+      "epoch": 106.2043904,
+      "update": 4330,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1037192_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "69869070c18ea1354bd7af48a14e046cad38efbe489ccb5fb538138a4b1da2b0"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1037192_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "518ecada5cc4acf07af63a321889f3a369d9c3be28fbdf3bcb95a5063d1b0687"
+      }
+    },
+    {
+      "row": 1046958,
+      "epoch": 107.2043904,
+      "update": 4371,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1046958_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "426484b135090a26e879472d24abc4c1566875cadd7a2a2011898bc6cb6b8ec9"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1046958_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "3916e94ba0bf0ef1b6e0b4da99723293e875ac7d40db92ad35843a53d5c7201f"
+      }
+    },
+    {
+      "row": 1054728,
+      "epoch": 108.0,
+      "update": 4404,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1054728_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "967b52c8a6ead800016e73f234aa8d47229c6c4a9d5a4c5ccb52867e4cdc0429"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m3/p40/prefix/row1054728_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "9dbd5e1bf5dc19ff798e1541d6c415cbe15c4ae029c67bb99753d129852c17c6"
+      }
+    }
+  ],
+  "data_manifest": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "source_sha256": {
+    "reproduction/shared_prefix/multi_train.py": "9050d57713ab88a9c6b723f1cf5eb8798e08bcadf09eb830326a5662af6c3b81",
+    "reproduction/shared_prefix/multi_plan.py": "7e5c1fe5dda256b6e989d4c0475a23d6eed0f3ea3cbba3eac5b3edf07f5f8d26",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "reproduction/cim_high/cim_common.py": "7942215e6b2b539245293674a740ec99afd63a7b5acf3994be0e7775afbf9d05"
+  }
+}

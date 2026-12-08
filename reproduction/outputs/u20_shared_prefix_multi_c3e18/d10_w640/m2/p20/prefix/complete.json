@@ -1,0 +1,75 @@
+{
+  "spec": {
+    "depth": 10,
+    "heads": 10,
+    "width": 640,
+    "N": 81346560,
+    "gates": 1600,
+    "train_flops_per_position": 553021440,
+    "decode_flops_per_token": 196943731,
+    "U": 20000000,
+    "C": 3000000000000000000,
+    "M": 2,
+    "prefix_percent": 20,
+    "prefix_rows": 527364,
+    "prefix_epochs": 54,
+    "recipe_rows": 1588082,
+    "recipe_epochs": 162.613376,
+    "branch_rows": 1060718,
+    "branch_epochs": 108.613376,
+    "total_rows": 2648801,
+    "executed_rows": 2648800,
+    "actual_flops": 2999998853677056000,
+    "unused_flops": 1146322944000,
+    "prefix_compute_fraction": 0.19909543944427666,
+    "inference_budget": 4800000000,
+    "k_cap": 24,
+    "run_id": "d10_w640_m2_p20"
+  },
+  "stage": "prefix",
+  "seed": 0,
+  "updates": 2198,
+  "rows": 527364,
+  "snapshots": [
+    {
+      "row": 527364,
+      "epoch": 54.0,
+      "update": 2198,
+      "seed": 0,
+      "stage": "prefix",
+      "calib": {
+        "tokens": 2097152,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m2/p20/prefix/row527364_calib_logp.f32",
+        "dtype": "float32",
+        "sha256": "8bfbb2e76ca54cd2e43a37731a3e0b0f9565ebe5289f530aab98b24462dcf419"
+      },
+      "val": {
+        "tokens": 9998336,
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_shared_prefix_multi_c3e18/d10_w640/m2/p20/prefix/row527364_val_logp.f32",
+        "dtype": "float32",
+        "sha256": "6e6222885ac426c7937129f64076b7fb757224d34bf2f6aeabeb12fab597dfbb"
+      }
+    }
+  ],
+  "data_manifest": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "source_sha256": {
+    "reproduction/shared_prefix/multi_train.py": "9050d57713ab88a9c6b723f1cf5eb8798e08bcadf09eb830326a5662af6c3b81",
+    "reproduction/shared_prefix/multi_plan.py": "7e5c1fe5dda256b6e989d4c0475a23d6eed0f3ea3cbba3eac5b3edf07f5f8d26",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "reproduction/cim_high/cim_common.py": "7942215e6b2b539245293674a740ec99afd63a7b5acf3994be0e7775afbf9d05"
+  }
+}

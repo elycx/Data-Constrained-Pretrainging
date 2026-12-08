@@ -1,0 +1,49 @@
+{
+  "jobs": [
+    31686,
+    31687,
+    31700,
+    31704,
+    31708,
+    31710,
+    31711,
+    31712,
+    31713,
+    31714
+  ],
+  "all_allocation_records": 29,
+  "all_states": "COMPLETED",
+  "exit_codes": "0:0",
+  "GPU_hours": 0,
+  "CPU_core_hours_allocated": 0.20055555555555557,
+  "fitted_candidates": 24,
+  "extra_cached_single_targets": 57,
+  "training_single_targets_used_only_inside_train_folds": true,
+  "evaluator_train_RMSE_checks": {
+    "two_stage": 0.04364925289804226,
+    "joint_bounded": 0.04797987859688968
+  },
+  "source_sha256": {
+    "reproduction/analysis/diagnose_loss_law.py": "9704bc6d9c98bee462140e7aa752654704326b1c488a00f7db25bf9ed72d3d21",
+    "reproduction/analysis/fit_law_alternatives.py": "4a1f30d213b0fbb45e701558ea336f4078b88df2ec7243dadd0bde943fc0eee8",
+    "reproduction/analysis/fit_two_stage_law.py": "755913df5cc76fb81d3969d207e89f5ca8e842bc24247fea94968bf618c34c98",
+    "reproduction/analysis/nested_law_validation.py": "1ae609ac6a0bc1d0c0a12f7656732ea9d3328c1636b85573f7ee9bae9e619aea",
+    "reproduction/analysis/report_law_diagnostics.py": "1c0238cd864c0188479d649fa15e1afd46488097e8cb73d7a4496148b2a41df0",
+    "reproduction/analysis/predict_diagnostic_law.py": "d6052d3ddeb560f470015de273bba8f45f447c13b15f285e6236fbbe601c2cb6",
+    "reproduction/slurm/law_alternatives_array.sh": "e8221f224cd47d89ec2649ae1c11ef7ac778737bb0082ca99f84341cc80d92bc",
+    "reproduction/slurm/law_gain_gate_array.sh": "7611c6807eac0d439513d339e02cb82e50acb77778d6f3df9fa49935c9c56540",
+    "reproduction/slurm/law_two_stage_array.sh": "f17d1de606e30ef36fba32287f506df6cb8332ac0b39791db34e92b70be6dec8",
+    "reproduction/slurm/law_bounds_check_array.sh": "94d029dfe9c26611b20ca7e45d792c9172f885eb2d064d7faea2cac172c49e7b"
+  },
+  "git_head": "15954f3d83bbe6007c5b150cccedaaf89502a48e",
+  "environment": "Existing project .venv/llmenv; SciPy, NumPy, Matplotlib; BLAS/OMP=1; no installs",
+  "slurm_resources": "CPU dev/qos dev, each 2 CPU and 4G, 10/15/25min limits; arrays at most4 or4/2 concurrent; no GPU",
+  "logs": "/mnt/oss/user/xcyle/project/slurm-<JobID>[_<TaskID>].out",
+  "no_retraining": true,
+  "older_source_versions": [
+    "fit_law_alternatives_v1.py",
+    "fit_two_stage_law_v1.py",
+    "nested_law_validation_v1.py"
+  ],
+  "reports": "31714 replaces only plot layout from31713; nested4-candidate result31712 preserves prior3-candidate result in nested_validation_v1.json"
+}

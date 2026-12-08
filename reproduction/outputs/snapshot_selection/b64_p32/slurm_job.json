@@ -1,0 +1,12 @@
+{
+  "job_id": 22203,
+  "status": "COMPLETED",
+  "case": "b64_p32",
+  "submit_command": "sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=32G --gres=gpu:h100:1 -t 01:00:00 --job-name select-b64p32 /cfs/software/slurm/session.sbatch bash reproduction/slurm/snapshot_selection.sh b64_p32",
+  "log": "/mnt/oss/user/xcyle/project/slurm-22203.out",
+  "code_sha256": "da5795ce05275b4cdce4a2e2c123073f860958a05ecfc2d4fd0f19b74b0c3dbc",
+  "exit_code": "0:0",
+  "elapsed": "00:01:01",
+  "node": "llm-node04",
+  "allocated_resources": "billing=1,cpu=8,gres/gpu=1,mem=32G,node=1"
+}

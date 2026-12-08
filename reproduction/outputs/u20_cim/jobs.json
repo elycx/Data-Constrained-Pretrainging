@@ -1,0 +1,267 @@
+{
+  "gate": 31172,
+  "pilot_jobs": {
+    "d6_B12500000000000000_s0": {
+      "job": 31174,
+      "command": [
+        "sbatch",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "01:30:00",
+        "--job-name=cim-d6_B12500000000000000_s0",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/cim_train.sh",
+        "--run-id",
+        "d6_B12500000000000000_s0"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-31174.out"
+    },
+    "d8_B12500000000000000_s0": {
+      "job": 31175,
+      "command": [
+        "sbatch",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "01:30:00",
+        "--job-name=cim-d8_B12500000000000000_s0",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/cim_train.sh",
+        "--run-id",
+        "d8_B12500000000000000_s0"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-31175.out"
+    },
+    "d11_B25000000000000000_s0": {
+      "job": 31176,
+      "command": [
+        "sbatch",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "01:30:00",
+        "--job-name=cim-d11_B25000000000000000_s0",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/cim_train.sh",
+        "--run-id",
+        "d11_B25000000000000000_s0"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-31176.out"
+    },
+    "d15_B50000000000000000_s0": {
+      "job": 31177,
+      "command": [
+        "sbatch",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "01:30:00",
+        "--job-name=cim-d15_B50000000000000000_s0",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/cim_train.sh",
+        "--run-id",
+        "d15_B50000000000000000_s0"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-31177.out"
+    }
+  },
+  "status": "MAIN_TRAINING",
+  "source_sha256": {
+    "reproduction/cim_train.py": "54f968dff504c565a5be6e33612a2407f99729f537311962bebc405569bf8c3c",
+    "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+    "reproduction/slurm/cim_train.sh": "fc690a2c6dc600664c2415a0dad72091de691575e1780d2fcd0b0812e3da3b55"
+  },
+  "solver_benchmark_job": 31178,
+  "solver_benchmark_partition": "gpu CPU-only; dev partition memory unavailable",
+  "resume_drill": {
+    "job": 31176,
+    "step": "31176.1",
+    "prior_update_logged": 76,
+    "signal": "TERM after USR2; session retained, resumed from last atomic checkpoint",
+    "verification": "Disk resume from update28 completed; overlapping compiled train NLL differences <1e-3 (not bitwise); eager optimizer restore gate bitwise passed"
+  },
+  "main_array": {
+    "job": 31181,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c8",
+      "--mem=64G",
+      "--gres=gpu:h100:1",
+      "-t",
+      "01:30:00",
+      "--array=0-43%4",
+      "--job-name=cim-main",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_train_array.sh"
+    ],
+    "manifest": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_cim/remaining_runs.json",
+    "log_template": "/mnt/oss/user/xcyle/project/slurm-31181_%a.out"
+  },
+  "integration_selection": {
+    "job": 31182,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c4",
+      "--mem=32G",
+      "-t",
+      "02:00:00",
+      "--dependency=afterok:31177",
+      "--job-name=cim-integration",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_select.sh",
+      "--index",
+      "27"
+    ]
+  },
+  "selection_array": {
+    "job": 31187,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c4",
+      "--mem=32G",
+      "-t",
+      "02:00:00",
+      "--array=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,23,24,25,26,27,30,31,33,34,35%4",
+      "--dependency=afterok:31181",
+      "--job-name=cim-selection",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_select_array.sh"
+    ],
+    "log_template": "/mnt/oss/user/xcyle/project/slurm-31187_%a.out",
+    "no_gpu": true
+  },
+  "report_job": {
+    "job": 31263,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c4",
+      "--mem=32G",
+      "-t",
+      "02:00:00",
+      "--dependency=afterok:31188",
+      "--job-name=cim-report-axes",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_report.sh"
+    ],
+    "no_gpu": true,
+    "reason": "Remove overlapping log-axis minor labels; identical numeric analysis, no model forwards or weight refits"
+  },
+  "full_model_validation": {
+    "job": 31189,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c8",
+      "--mem=32G",
+      "--gres=gpu:h100:1",
+      "-t",
+      "00:30:00",
+      "--dependency=afterok:31181",
+      "--job-name=cim-cache-audit",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_validate.sh"
+    ]
+  },
+  "fp32_model_validation": {
+    "job": 31262,
+    "command": [
+      "sbatch",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c8",
+      "--mem=32G",
+      "--gres=gpu:h100:1",
+      "-t",
+      "00:30:00",
+      "--job-name=cim-cache-fp32-audit",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/slurm/cim_validate.sh",
+      "--fp32-cache"
+    ]
+  },
+  "report_attempts": [
+    {
+      "job": 31188,
+      "command": [
+        "sbatch",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c4",
+        "--mem=32G",
+        "-t",
+        "02:00:00",
+        "--dependency=afterok:31187",
+        "--job-name=cim-report",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/cim_report.sh"
+      ],
+      "no_gpu": true
+    }
+  ]
+}

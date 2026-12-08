@@ -1,0 +1,163 @@
+{
+  "case": "k96",
+  "config": {
+    "budget": 128,
+    "prefix": 96,
+    "U": 10000000,
+    "N": 50921472,
+    "runs_csv": "/mnt/oss/user/xcyle/project/reproduction/outputs/u10_n50_b128/k96/branch/runs.csv"
+  },
+  "training_config": {
+    "case": "k96",
+    "shared_epochs": 96,
+    "epochs": 112,
+    "tail_epochs": 16,
+    "members": 2,
+    "shared_seed": 0,
+    "branch_seeds": [
+      0,
+      1
+    ],
+    "eLR": 0.7108,
+    "WD": 2.282,
+    "optimizer_updates": 2560,
+    "processed_training_tokens": 1258291200,
+    "U": 10000000,
+    "N": 50921472,
+    "depth": 8,
+    "width": 512,
+    "steps_per_epoch": 20,
+    "snapshots_per_member": 56,
+    "shared_snapshots": 40,
+    "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+    "device_batch_size": 40,
+    "final_equal_definition": "final snapshot of each branch",
+    "schedule": "complete member recipe from step 1; no restart at fork",
+    "calibration": "full second-half snapshot history, shared snapshots included in each member"
+  },
+  "candidate_count": 72,
+  "fit_config": {
+    "steps": 300,
+    "lr": 0.5,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "init_std": 0.0001,
+    "seed": 0,
+    "dtype": "float64",
+    "full_calibration": true
+  },
+  "source_sha256": "62981621150ab95e37ce66480e91739ac8fec5b827b6efd114ea0224b272a27d",
+  "fitter_source_sha256": "da5795ce05275b4cdce4a2e2c123073f860958a05ecfc2d4fd0f19b74b0c3dbc",
+  "selections": [
+    {
+      "method": "greedy",
+      "k": 2,
+      "subset_indices": [
+        4,
+        71
+      ],
+      "snapshot_ids": [
+        "shared:e61",
+        "seed1:e112"
+      ],
+      "weights": [
+        0.5764435143408317,
+        0.4235564856591683
+      ],
+      "calibration_nll": 4.486231432795773,
+      "validation_nll": 4.450408035196692
+    },
+    {
+      "method": "greedy",
+      "k": 3,
+      "subset_indices": [
+        4,
+        55,
+        71
+      ],
+      "snapshot_ids": [
+        "shared:e61",
+        "seed0:e112",
+        "seed1:e112"
+      ],
+      "weights": [
+        0.4346797752731287,
+        0.2805629975222533,
+        0.2847572272046181
+      ],
+      "calibration_nll": 4.462049348638432,
+      "validation_nll": 4.425964539498668
+    },
+    {
+      "method": "greedy",
+      "k": 4,
+      "subset_indices": [
+        4,
+        15,
+        55,
+        71
+      ],
+      "snapshot_ids": [
+        "shared:e61",
+        "shared:e72",
+        "seed0:e112",
+        "seed1:e112"
+      ],
+      "weights": [
+        0.30658753847794507,
+        0.24463125659262253,
+        0.2227034859722359,
+        0.22607771895719644
+      ],
+      "calibration_nll": 4.448339214387519,
+      "validation_nll": 4.4121928114771585
+    }
+  ],
+  "selection_trace": [
+    {
+      "size": 1,
+      "chosen": [
+        4
+      ],
+      "calibration_nll": 4.553391101291709,
+      "runner_up_calibration_nll": 4.554582386765105
+    },
+    {
+      "size": 2,
+      "chosen": [
+        4,
+        71
+      ],
+      "calibration_nll": 4.486231432795773,
+      "runner_up_calibration_nll": 4.486521499988415
+    },
+    {
+      "size": 3,
+      "chosen": [
+        4,
+        55,
+        71
+      ],
+      "calibration_nll": 4.462049348638432,
+      "runner_up_calibration_nll": 4.462130296785553
+    },
+    {
+      "size": 4,
+      "chosen": [
+        4,
+        15,
+        55,
+        71
+      ],
+      "calibration_nll": 4.448339214387519,
+      "runner_up_calibration_nll": 4.448551505653355
+    }
+  ],
+  "elapsed_seconds": 10.88462807284668,
+  "distinct_fits": 282
+}

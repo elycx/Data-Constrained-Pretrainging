@@ -1,0 +1,31 @@
+{
+  "job_id": "23379_2",
+  "case": "k112",
+  "status": "COMPLETED",
+  "submit_command": [
+    "sbatch",
+    "-p",
+    "gpu",
+    "--qos=normal",
+    "-N1",
+    "-n1",
+    "-c8",
+    "--mem=64G",
+    "--gres=gpu:h100:1",
+    "-t",
+    "02:00:00",
+    "--array=0-3%4",
+    "--job-name=u10-n50-b128",
+    "/cfs/software/slurm/session.sbatch",
+    "bash",
+    "reproduction/slurm/u10_n50_b128.sh"
+  ],
+  "log": "/mnt/oss/user/xcyle/project/slurm-23379_2.out",
+  "training_orchestrator_sha256": "0b6239a38c5622d22090fc94377aafcad2e21724d713d1ec1def11c15e5c14c6",
+  "selection_source_sha256": "62981621150ab95e37ce66480e91739ac8fec5b827b6efd114ea0224b272a27d",
+  "exit_code": "0:0",
+  "elapsed": "00:41:28",
+  "node": "llm-node05",
+  "allocated_resources": "billing=1,cpu=8,gres/gpu=1,mem=64G,node=1",
+  "integrity_checks": "NLL sizes/finite values/shared duplicates; recipe metadata and snapshot cadence; greedy nesting and independent calibration audit passed"
+}

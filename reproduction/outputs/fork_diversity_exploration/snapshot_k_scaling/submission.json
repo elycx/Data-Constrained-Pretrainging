@@ -1,0 +1,139 @@
+{
+  "commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv project .venv, BF16 SDPA H100",
+  "array_order": [
+    [
+      [
+        0,
+        1
+      ],
+      "tail1"
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      "tail1_balanced"
+    ],
+    [
+      [
+        2,
+        3
+      ],
+      "fully_shared"
+    ],
+    [
+      [
+        2,
+        3
+      ],
+      "tail1"
+    ],
+    [
+      [
+        2,
+        3
+      ],
+      "tail1_balanced"
+    ],
+    [
+      [
+        4,
+        5
+      ],
+      "fully_shared"
+    ],
+    [
+      [
+        4,
+        5
+      ],
+      "tail1"
+    ],
+    [
+      [
+        4,
+        5
+      ],
+      "tail1_balanced"
+    ],
+    [
+      [
+        6,
+        7
+      ],
+      "fully_shared"
+    ],
+    [
+      [
+        6,
+        7
+      ],
+      "tail1"
+    ],
+    [
+      [
+        6,
+        7
+      ],
+      "tail1_balanced"
+    ]
+  ],
+  "source_sha256": {
+    "reproduction/fork_snapshot_scaling.py": "1ffcd019d9cde63ccd014fb0fdb6b66b08db27be9350ad4be99fde5d339f17a8",
+    "reproduction/fork_explore.py": "73027cde7b8003896777707e3bdbd3565725017240b7d24cf6107c24a8c989c3",
+    "reproduction/prefix_freeze_experiments.py": "0297de965d5e933ad7a4fc6710e9499e45e759ad4d49eed41410380d3a2e755b",
+    "reproduction/slurm/fork_snapshot_scaling.sh": "758b457e1df8e066287ac4d5c13e4ecd691965e2f21c81f78eab0f178a487c69"
+  },
+  "jobs": {
+    "train": {
+      "id": "35572",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "fork-snapshot-k",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=48G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "00:50:00",
+        "--array=0-10%3",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/fork_snapshot_scaling.sh",
+        "train"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-35572_<task>.out"
+    },
+    "summary": {
+      "id": "35573",
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-J",
+        "fork-k-report",
+        "-p",
+        "dev",
+        "--qos=dev",
+        "-N1",
+        "-n1",
+        "-c4",
+        "--mem=12G",
+        "-t",
+        "00:20:00",
+        "--dependency=afterok:35572",
+        "--kill-on-invalid-dep=yes",
+        "reproduction/slurm/fork_snapshot_scaling.sh",
+        "summarize"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-35573.out"
+    }
+  }
+}

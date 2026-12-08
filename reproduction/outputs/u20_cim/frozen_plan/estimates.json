@@ -1,0 +1,60 @@
+{
+  "status": "PLANNING_ONLY_NO_JOBS_SUBMITTED",
+  "U": 20000000,
+  "sequence_length": 2048,
+  "rows_per_full_epoch": 9766,
+  "padded_slots_per_epoch": 20000768,
+  "groups_total": 36,
+  "groups_feasible": 32,
+  "raw_trajectories": 70,
+  "deduplicated_trajectories": 48,
+  "raw_nominal_training_flops": 3950000000000000000,
+  "deduplicated_nominal_training_flops": 2800000000000000000,
+  "total_snapshots_to_cache": 202,
+  "per_depth_time_estimates": [
+    {
+      "depth": 6,
+      "trajectories": 15,
+      "updates": 7555,
+      "snapshots": 103,
+      "estimated_gpu_hours_low": 1.2940277777777778,
+      "estimated_gpu_hours_high": 2.3219444444444446,
+      "d15_is_extrapolated": false
+    },
+    {
+      "depth": 8,
+      "trajectories": 15,
+      "updates": 4428,
+      "snapshots": 59,
+      "estimated_gpu_hours_low": 0.9746666666666666,
+      "estimated_gpu_hours_high": 1.8447222222222222,
+      "d15_is_extrapolated": false
+    },
+    {
+      "depth": 11,
+      "trajectories": 11,
+      "updates": 2101,
+      "snapshots": 28,
+      "estimated_gpu_hours_low": 0.8767222222222222,
+      "estimated_gpu_hours_high": 1.3782222222222222,
+      "d15_is_extrapolated": false
+    },
+    {
+      "depth": 15,
+      "trajectories": 7,
+      "updates": 863,
+      "snapshots": 12,
+      "estimated_gpu_hours_low": 0.6961666666666666,
+      "estimated_gpu_hours_high": 1.258888888888889,
+      "d15_is_extrapolated": true
+    }
+  ],
+  "total_gpu_hours_low": 3.8415833333333333,
+  "total_gpu_hours_high": 6.803777777777778,
+  "float32_nll_cache_gib": 9.101959228515625,
+  "greedy_primary_fits_upper": 1738,
+  "greedy_native_fits_upper": 1940,
+  "greedy_primary_token_member_passes_per_optimizer_iteration": 27422359552,
+  "greedy_native_token_member_passes_per_optimizer_iteration": 32212254720,
+  "selection_time_caveat": "New converged simplex solver not benchmarked; old GPU AdamW/CPU EM timings are reference only"
+}

@@ -1,0 +1,24 @@
+2026-12-03T16:23:10+08:00
+Command: sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:15:00 --signal=TERM@90 --job-name=u20-2ep-cycle /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch/run.sh train 
+Project commit: 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit: 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv + project .venv, torch 2.14.0+cu130
+Shared checkpoint: prefix from Slurm 40159, resumed and completed by 40204
+35b5a610390c3f58d7e8aac61faa4b9b6ef619f5598bb6d697d9c224573b67cd  reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch/run.sh
+a246c4a91303ec860392239f566f318be1bc43195f3d8ae0a19796d3660fe102  reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch/source/train_plateau_decay.py
+242a32534c7a0289f0217b0f8404333c377b5d098f6a52150c765478ad1dcea2  reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch/source/cycle_spec.py
+Submitted batch job 41075
+Log: /mnt/oss/user/xcyle/project/slurm-41075.out
+
+Scoring source and runner hashes
+a63eefeb8c7742bb9bfb3f7983127b06b41122e52b9d5ca00947d5020bbab0f7  reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch/run.sh
+35fff67d3d5540e2c431b70fd23eda4da9f761a3857d8adc55b8c55a48a325da  reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch/source/compare_plateau_decay.py
+dad4fcd912e0ed5d22f795bc87ce7c7b194551a49ec9e930258b10500724684d  reproduction/outputs/u20_c5e17_cycle_peak/source/fit.py
+f0027098017b1728931f1b8893d3f08e64840b8aacb617cb9f3c1d9352b072aa  reproduction/outputs/u20_c5e17_cycle_peak/source/report.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=20G -t 00:20:00 --job-name=u20-2ep-base /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch/run.sh compare --matched-baseline 
+Submitted batch job 41088
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=24G -t 00:45:00 --dependency=afterok:41075:41088 --kill-on-invalid-dep=yes --job-name=u20-2ep-score /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/plateau_decay_2epoch/run.sh compare 
+Submitted batch job 41089
+Matched original fit log: /mnt/oss/user/xcyle/project/slurm-41088.out
+Comparison log: /mnt/oss/user/xcyle/project/slurm-41089.out

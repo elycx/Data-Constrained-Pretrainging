@@ -1,0 +1,12 @@
+{
+  "job": 31726,
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "environment": "unchanged project .venv/llmenv; OPENBLAS_NUM_THREADS=1",
+  "source_sha256": "ab112aa6c9aafffedc678fa5b78b488dd3a7c10200d2108c1640700be8582394",
+  "data_sha256": "f91fedae124b51fc3ad2695e7b734e8666da045f5b45d2adf156ace7e7b601e3",
+  "command": "sbatch -p dev --qos=dev -N1 -n1 -c2 --mem=4G -t 00:15:00 --wrap=\"cd project && OPENBLAS_NUM_THREADS=1 .venv/bin/python -u reproduction/analysis/compare_single_baselines.py\"",
+  "no_retraining": true,
+  "target_note": "Same single-snapshot target for both functional forms; not the original paper snapshot-ensembled recipe target",
+  "all_full_and_fold_fits_converged": true
+}

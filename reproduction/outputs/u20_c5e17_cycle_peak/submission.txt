@@ -1,0 +1,60 @@
+2026-12-03T02:25:43+08:00
+Project commit: 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit: 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv + project .venv, torch 2.14.0+cu130
+a6a2a0d9c753074b1cf50effbf299b6b9eaaafbc52b9acc0be8578c2900b8124  reproduction/outputs/u20_c5e17_cycle_peak/source/recipe.py
+1949f42ac98a38c454f1132a615dec37dc243ce79a0ca6494e8bd5c683f12c16  reproduction/outputs/u20_c5e17_cycle_peak/source/train.py
+5b21cae33d8126542f2ef41d4f88c603e930a1e0979cb6f094c4b17d66c44cb6  reproduction/outputs/u20_c5e17_cycle_peak/run.sh
+27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111  reproduction/cim_common.py
+5205861e8704ba72aaf3ed58b5fd03c4846240918845c2ba2c1518df4826f582  reproduction/cim_train.py
+ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb  upstream/train.py
+Prefix command: sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:20:00 --job-name=u20-lr-prefix /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/run.sh prefix 
+Submitted batch job 40159
+Prefix log: /mnt/oss/user/xcyle/project/slurm-40159.out
+
+Branch command: sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:20:00 --array=0-2 --dependency=afterok:40159 --kill-on-invalid-dep=yes --job-name=u20-lr-train /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/run.sh branch 
+Array mapping: 0=original, 1=1.2x, 2=1.4x
+Submitted batch job 40161
+Branch logs: /mnt/oss/user/xcyle/project/slurm-40161_%a.out
+
+Fit command: sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=16G --gres=gpu:h100:1 -t 00:50:00 --array=0-2 --dependency=aftercorr:40161 --kill-on-invalid-dep=yes --job-name=u20-lr-fit /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/run.sh fit 
+c621a9517b404698ab3cf4c22615fa595f1050102c1466e698115efd0b70e40f  reproduction/outputs/u20_c5e17_cycle_peak/source/fit.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+Submitted batch job 40163
+Fit logs: /mnt/oss/user/xcyle/project/slurm-40163_%a.out
+Scheduling update: scontrol update JobId=40159 Partition=dev QOS=dev
+
+Report command: sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=16G -t 00:25:00 --dependency=afterok:40163 --kill-on-invalid-dep=yes --job-name=u20-lr-report /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/run.sh report 
+f0027098017b1728931f1b8893d3f08e64840b8aacb617cb9f3c1d9352b072aa  reproduction/outputs/u20_c5e17_cycle_peak/source/report.py
+Submitted batch job 40170
+Report log: /mnt/oss/user/xcyle/project/slurm-40170.out
+Scheduling update: scontrol update JobId=40161 Partition=dev QOS=dev
+Scheduling update: scontrol update JobId=40163_0 Partition=dev QOS=dev
+Scheduling update: scontrol update JobId=40163_1 Partition=dev QOS=dev
+
+Recovery after 40159 PREEMPTED. Prefix checkpoint at update 1085.
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 00:35:00 --signal=TERM@90 --job-name=u20-lr-prefix-r /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/run.sh prefix 
+Submitted batch job 40204
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:20:00 --signal=TERM@90 --array=0-2 --dependency=afterok:40204 --kill-on-invalid-dep=yes --job-name=u20-lr-train /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/run.sh branch 
+Submitted batch job 40205
+sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=16G --gres=gpu:h100:1 -t 00:50:00 --array=0-2 --dependency=aftercorr:40205 --kill-on-invalid-dep=yes --job-name=u20-lr-fit /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/run.sh fit 
+Submitted batch job 40206
+sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=16G -t 00:25:00 --dependency=afterok:40206 --kill-on-invalid-dep=yes --job-name=u20-lr-report /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/run.sh report 
+Submitted batch job 40207
+Prefix recovery log: /mnt/oss/user/xcyle/project/slurm-40204.out
+Branch logs: /mnt/oss/user/xcyle/project/slurm-40205_%a.out
+Fit logs: /mnt/oss/user/xcyle/project/slurm-40206_%a.out
+Report log: /mnt/oss/user/xcyle/project/slurm-40207.out
+
+CPU fit fallback while GPU forecast is hours away. GPU array 40206 held.
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 01:30:00 --array=0-2 --job-name=u20-lr-fitcpu /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/run.sh fit-cpu 
+dad4fcd912e0ed5d22f795bc87ce7c7b194551a49ec9e930258b10500724684d  reproduction/outputs/u20_c5e17_cycle_peak/source/fit.py
+aaf1c97a36b6babcddace13aa343ec0c125d70892a7ecfeb3d08d5e8d41ae22d  reproduction/outputs/u20_c5e17_cycle_peak/run.sh
+Submitted batch job 40255
+CPU fit logs: /mnt/oss/user/xcyle/project/slurm-40255_%a.out
+Report dependency updated: scontrol update JobId=40207 Dependency=afterok:40255
+Scheduling update: scontrol update JobId=40255_0 Partition=gpu QOS=normal
+Scheduling update: scontrol update JobId=40255_1 Partition=gpu QOS=normal
+Scheduling update: scontrol update JobId=40255_2 Partition=gpu QOS=normal
+Cancelled unused held GPU scoring array 40206 after CPU tasks 40255 started.
+Scheduling update: scontrol update JobId=40207 Partition=gpu QOS=normal

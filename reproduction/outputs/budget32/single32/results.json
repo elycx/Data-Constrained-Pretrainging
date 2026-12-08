@@ -1,0 +1,44 @@
+{
+  "config": {
+    "case": "single32",
+    "shared_epochs": 0,
+    "epochs": 32,
+    "tail_epochs": 32,
+    "members": 1,
+    "shared_seed": 0,
+    "branch_seeds": [
+      0
+    ],
+    "eLR": 0.529,
+    "WD": 0.808,
+    "optimizer_updates": 640,
+    "processed_training_tokens": 314572800,
+    "snapshots_per_member": 16,
+    "shared_snapshots": 0,
+    "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+    "device_batch_size": 10,
+    "schedule": "complete member recipe from step 1; no restart at fork",
+    "calibration": "full second-half snapshot history, shared snapshots included in each member"
+  },
+  "final_single_nll": [
+    4.709733492525395
+  ],
+  "final_single_mean_nll": 4.709733492525395,
+  "final_equal_ensemble_nll": 4.709733492525395,
+  "final_equal_ensemble_ppl": 111.02256761847126,
+  "ensemble_gain_nats": 0.0,
+  "calibration_selected_snapshot_scores": [
+    {
+      "U": "10",
+      "d": "6",
+      "R": "32",
+      "M": "1",
+      "eLR": "0.529",
+      "WD": "0.808",
+      "val_loss": "4.565218",
+      "calib_loss": "4.599299",
+      "strategy": "last16-fitted"
+    }
+  ],
+  "integrity": "all snapshot sizes, steps and finite values verified; inherited shared NLL arrays exactly match prefix"
+}

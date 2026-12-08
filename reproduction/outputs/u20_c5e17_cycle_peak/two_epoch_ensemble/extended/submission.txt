@@ -1,0 +1,12 @@
+2026-12-03T22:52:15+08:00
+Project commit 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv plus project .venv, torch 2.14.0+cu130. Shared prefix from job 40204.
+c6c30b2867da33adbc10516cad20d3369fb874ecf259632afb93c51f427975e8  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/extended/run.sh
+145c8eb7b54caa080bc6361ae70e95d0bf5e1ac0ad7bfa54e59ed1fc501eff33  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/extended/source/fit_two_epoch.py
+28275d264289c418935e97fac447c2298d5941d0965a303ced0c03105ac2645f  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/extended/source/train_two_epoch.py
+ff8cf251660c1c9a61d218227024ba58297c5942050b4e3ddb8db06dc14cafe1  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/extended/source/variants.py
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:10:00 --signal=TERM@90 --array=0-1%2 --job-name=u20-cycle2-ext /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/extended/run.sh train
+Submitted batch job 41419
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 00:55:00 --array=0-1%2 --dependency=aftercorr:41419 --kill-on-invalid-dep=yes --job-name=u20-cycle2-ext-fit /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/extended/run.sh fit
+Submitted batch job 41420

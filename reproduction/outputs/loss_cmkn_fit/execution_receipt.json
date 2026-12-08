@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    31665,
+    31666
+  ],
+  "state": "COMPLETED",
+  "exit_codes": [
+    "0:0",
+    "0:0"
+  ],
+  "source_sha256": {
+    "reproduction/analysis/fit_loss_cmkn.py": "1703ff7d358a38582e96e7a4a464929abab5bc96e67769806a8c472f90a5b901",
+    "reproduction/analysis/predict_loss_cmkn.py": "50375f19260dcd1e146d6d1776b4f442171eea5ae5c6015d6d19f7fbdb43582b",
+    "reproduction/analysis/check_loss_argmin.py": "c9d28ba3bad1a77c735c993b344faacb044a217c3dce28a4b977931321380244"
+  },
+  "command": "sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=4G -t 00:15:00 --wrap=\"cd project && OPENBLAS_NUM_THREADS=4 .venv/bin/python -u reproduction/analysis/fit_loss_cmkn.py\"",
+  "no_retraining": true,
+  "target": "validation NLL, exploratory regression",
+  "primary_policy": "matched pool / weighted greedy",
+  "deduplication": "same C/M/N and mixture audit path across I",
+  "cv": "Leave complete C out; leave complete N out; 5-fold complete C/M/N configuration groups"
+}

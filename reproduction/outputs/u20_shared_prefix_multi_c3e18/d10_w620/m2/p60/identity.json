@@ -1,0 +1,53 @@
+{
+  "spec": {
+    "depth": 10,
+    "heads": 10,
+    "width": 620,
+    "N": 77316480,
+    "gates": 1600,
+    "train_flops_per_position": 526811820,
+    "decode_flops_per_token": 187818051,
+    "U": 20000000,
+    "C": 3000000000000000000,
+    "M": 2,
+    "prefix_percent": 60,
+    "prefix_rows": 1669986,
+    "prefix_epochs": 171,
+    "recipe_rows": 2216882,
+    "recipe_epochs": 227.0,
+    "branch_rows": 546896,
+    "branch_epochs": 56.0,
+    "total_rows": 2780582,
+    "executed_rows": 2763778,
+    "actual_flops": 2981869400588206080,
+    "unused_flops": 18130599411793920,
+    "prefix_compute_fraction": 0.6042402826855123,
+    "inference_budget": 4800000000,
+    "k_cap": 25,
+    "run_id": "d10_w620_m2_p60"
+  },
+  "data_manifest": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "code_sha256": {
+    "reproduction/shared_prefix/multi_train.py": "ab2cc3345b007b7158a60192568e22da33faeb89606099f3875682ed3f5c3f82",
+    "reproduction/shared_prefix/multi_plan.py": "15b83f1d92b01665380e081df525b21b5e08734b34f2dd4f53804f94e9b84129",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "reproduction/cim_high/cim_common.py": "7942215e6b2b539245293674a740ec99afd63a7b5acf3994be0e7775afbf9d05"
+  },
+  "recipe": "U=20M exact target positions per epoch; reshuffle all rows each epoch",
+  "optimizer": "upstream Muon + AdamW, BF16 forward, original muP optimizer setup",
+  "fork": "clone all shared model and optimizer state; independent data seed per member"
+}

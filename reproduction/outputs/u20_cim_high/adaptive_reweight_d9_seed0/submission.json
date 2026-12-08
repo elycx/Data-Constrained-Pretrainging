@@ -1,0 +1,20 @@
+{
+  "commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv via conda, project .venv interpreter",
+  "source_sha256": {
+    "reproduction/cim_high/adaptive_reweight.py": "0af5b519790d8f57ab3a9bcfe96b20b7cf73401eaeb8427e010f56b0a602c9fe",
+    "reproduction/slurm/adaptive_reweight.sh": "be0d14615af6561b843f9178e7d42ee45120b115e579451a95e15964c2dec4e4"
+  },
+  "jobs": [
+    {
+      "id": 34178,
+      "log": "/mnt/oss/user/xcyle/project/slurm-34178.out",
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:1 -J adapt-d9-train -t 03:00:00 /cfs/software/slurm/session.sbatch bash reproduction/slurm/adaptive_reweight.sh train"
+    },
+    {
+      "id": 34179,
+      "log": "/mnt/oss/user/xcyle/project/slurm-34179.out",
+      "command": "sbatch --parsable -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:1 -J adapt-d9-score -t 02:00:00 --dependency=afterok:34178 /cfs/software/slurm/session.sbatch bash reproduction/slurm/adaptive_reweight.sh score"
+    }
+  ]
+}

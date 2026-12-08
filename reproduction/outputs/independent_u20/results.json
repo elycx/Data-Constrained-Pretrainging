@@ -1,0 +1,1081 @@
+{
+  "plan": {
+    "U": 20000000,
+    "N": 100835328,
+    "depth": 11,
+    "width": 704,
+    "total_parameters": 348735574,
+    "comparison": "one independent 128-epoch trajectory vs two independent 64-epoch trajectories",
+    "primary_arms": [
+      {
+        "M": 1,
+        "R": 128,
+        "seeds": [
+          0
+        ]
+      },
+      {
+        "M": 2,
+        "R": 64,
+        "seeds": [
+          0,
+          1
+        ]
+      }
+    ],
+    "primary_metric": "validation NLL after original score.py calibration selection",
+    "training_compute_per_arm": 1548830638080000000,
+    "effective_training_compute_per_arm": 1522562470458163200,
+    "optimizer_updates_per_arm": 5120,
+    "processed_training_tokens_per_arm": 2516582400,
+    "paper_M2_threshold": 1.0425215173161974e+18,
+    "paper_prediction_M1": 3.97706317307979,
+    "paper_prediction_M2": 3.9662828220625714,
+    "paper_predicted_M2_gain": 0.010780351017218415,
+    "prediction_caveat": "U20M is below the published 25M minimum fit grid; prediction is not evidence of observed success",
+    "reuse": {
+      "runs_csv": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k64/single/runs.csv",
+      "actual_args": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k64/single/runs/U20M_d11_R64_elr0.3967_wd1.132_s0/args.json",
+      "seed": 0,
+      "R": 64,
+      "stage": "single trajectory, no shared prefix"
+    },
+    "new_runs": {
+      "r64_s1": {
+        "R": 64,
+        "seed": 1,
+        "eLR": 0.3967,
+        "WD": 1.132
+      },
+      "r128_s0": {
+        "R": 128,
+        "seed": 0,
+        "eLR": 0.4311,
+        "WD": 1.789
+      }
+    },
+    "device_batch_size": 40,
+    "grad_accum_steps": 6,
+    "independent_initializations": true,
+    "shared_prefix_epochs": 0,
+    "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+    "trainer_sha256": "c7f6260794c48372926bfae181a4f7c907cd7a31468ab9d51474dad1441e4fcd",
+    "preregistration": "Budget, seeds, architecture, HP law and original scoring fixed before launching new runs; do not switch seeds based on validation"
+  },
+  "arms": [
+    {
+      "arm": "single64_s0",
+      "R": 64,
+      "M": 1,
+      "actual_seeds": [
+        0
+      ],
+      "total_model_epochs": 64,
+      "strategy": "last32-fitted",
+      "selected_snapshots": 32,
+      "validation_nll": 3.97841102802113,
+      "calibration_nll": 4.020376720742638,
+      "trajectory_weight_mass": {
+        "0": 1.0
+      },
+      "selected": [
+        {
+          "actual_seed": 0,
+          "epoch": 33,
+          "weight": 0.04256997837045659
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 34,
+          "weight": 0.03797123572465401
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 35,
+          "weight": 0.03667150659439624
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 36,
+          "weight": 0.036203665853311875
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 37,
+          "weight": 0.033652739173330865
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 38,
+          "weight": 0.03115496423557257
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 39,
+          "weight": 0.030427838628811307
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 40,
+          "weight": 0.02950530555363512
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 41,
+          "weight": 0.02902686013120965
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 42,
+          "weight": 0.02852606349725833
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 43,
+          "weight": 0.0279405475649845
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 44,
+          "weight": 0.02641575786441552
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 45,
+          "weight": 0.02839357358052427
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 46,
+          "weight": 0.027461380328411424
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 47,
+          "weight": 0.02810011928630358
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 48,
+          "weight": 0.026847842424913018
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 49,
+          "weight": 0.027146934376269884
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 50,
+          "weight": 0.026795271804487195
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 51,
+          "weight": 0.02695335145137589
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 52,
+          "weight": 0.02817294677169211
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 53,
+          "weight": 0.02848322727677631
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 54,
+          "weight": 0.02799341013885627
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 55,
+          "weight": 0.029311196088662794
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 56,
+          "weight": 0.028464308458166408
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 57,
+          "weight": 0.03034203706740983
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 58,
+          "weight": 0.031587372640610005
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 59,
+          "weight": 0.03160573425683767
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 60,
+          "weight": 0.03386074053659169
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 61,
+          "weight": 0.033015814458118777
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 62,
+          "weight": 0.03592846666055746
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 63,
+          "weight": 0.03732189114100985
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 64,
+          "weight": 0.042147918060389006
+        }
+      ]
+    },
+    {
+      "arm": "single64_s1",
+      "R": 64,
+      "M": 1,
+      "actual_seeds": [
+        1
+      ],
+      "total_model_epochs": 64,
+      "strategy": "last32-fitted",
+      "selected_snapshots": 32,
+      "validation_nll": 3.975389052341548,
+      "calibration_nll": 4.0181211588916135,
+      "trajectory_weight_mass": {
+        "1": 1.0
+      },
+      "selected": [
+        {
+          "actual_seed": 1,
+          "epoch": 33,
+          "weight": 0.04263468262492287
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 34,
+          "weight": 0.037858726286845855
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 35,
+          "weight": 0.03444540402968442
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 36,
+          "weight": 0.03426180881052142
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 37,
+          "weight": 0.03309497756762526
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 38,
+          "weight": 0.03184361729734715
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 39,
+          "weight": 0.03148188202196671
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 40,
+          "weight": 0.02939856702794979
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 41,
+          "weight": 0.02914940420012909
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 42,
+          "weight": 0.027125217749757517
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 43,
+          "weight": 0.027798041754850844
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 44,
+          "weight": 0.027193424294565158
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 45,
+          "weight": 0.028404031692770684
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 46,
+          "weight": 0.026672020512107243
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 47,
+          "weight": 0.028368690923876984
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 48,
+          "weight": 0.027138652056039724
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 49,
+          "weight": 0.02787562771482026
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 50,
+          "weight": 0.026280667840361302
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 51,
+          "weight": 0.026312858215497528
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 52,
+          "weight": 0.027602746302205
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 53,
+          "weight": 0.028689343561819885
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 54,
+          "weight": 0.02799834260817258
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 55,
+          "weight": 0.028715448581324764
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 56,
+          "weight": 0.029611330232258988
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 57,
+          "weight": 0.030138229902420408
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 58,
+          "weight": 0.03256959238843549
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 59,
+          "weight": 0.03239842054139602
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 60,
+          "weight": 0.03162101171886139
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 61,
+          "weight": 0.03564236540981301
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 62,
+          "weight": 0.034565501127910125
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 63,
+          "weight": 0.03957247274164528
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 64,
+          "weight": 0.04353689226209724
+        }
+      ]
+    },
+    {
+      "arm": "ensemble64_m2",
+      "R": 64,
+      "M": 2,
+      "actual_seeds": [
+        0,
+        1
+      ],
+      "total_model_epochs": 128,
+      "strategy": "last30-fitted",
+      "selected_snapshots": 60,
+      "validation_nll": 3.9285180148932426,
+      "calibration_nll": 3.9709345018647015,
+      "trajectory_weight_mass": {
+        "0": 0.4942526351642342,
+        "1": 0.5057473648357659
+      },
+      "selected": [
+        {
+          "actual_seed": 0,
+          "epoch": 35,
+          "weight": 0.015022724338634994
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 36,
+          "weight": 0.016288699680672675
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 37,
+          "weight": 0.015709877079445073
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 38,
+          "weight": 0.015084488805864762
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 39,
+          "weight": 0.0150693106409085
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 40,
+          "weight": 0.015114415909667517
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 41,
+          "weight": 0.015202476512238881
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 42,
+          "weight": 0.01512536010397609
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 43,
+          "weight": 0.014752449975937587
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 44,
+          "weight": 0.014039968241745375
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 45,
+          "weight": 0.015589144172229404
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 46,
+          "weight": 0.015223776237715037
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 47,
+          "weight": 0.016019305872005927
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 48,
+          "weight": 0.01533419321143456
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 49,
+          "weight": 0.015596909747959405
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 50,
+          "weight": 0.015377569005112177
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 51,
+          "weight": 0.015485408118497235
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 52,
+          "weight": 0.016217285057422707
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 53,
+          "weight": 0.016417571254564677
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 54,
+          "weight": 0.015524817771896833
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 55,
+          "weight": 0.016642331672182546
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 56,
+          "weight": 0.01607647137417056
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 57,
+          "weight": 0.017504285726215936
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 58,
+          "weight": 0.018123967220146107
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 59,
+          "weight": 0.01811143257975127
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 60,
+          "weight": 0.019105440024924068
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 61,
+          "weight": 0.018111806540245336
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 62,
+          "weight": 0.01984664276238289
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 63,
+          "weight": 0.020308246469793997
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 64,
+          "weight": 0.022226259056492045
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 35,
+          "weight": 0.014636157936004427
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 36,
+          "weight": 0.015782347174951788
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 37,
+          "weight": 0.015802530809806252
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 38,
+          "weight": 0.01588404874075246
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 39,
+          "weight": 0.016296091387775297
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 40,
+          "weight": 0.014922388960732943
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 41,
+          "weight": 0.015301302894878473
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 42,
+          "weight": 0.014216907366853646
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 43,
+          "weight": 0.015112765107910356
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 44,
+          "weight": 0.014804606883505152
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 45,
+          "weight": 0.01607460018537012
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 46,
+          "weight": 0.015117209268054243
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 47,
+          "weight": 0.01648160791823007
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 48,
+          "weight": 0.015244504188379106
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 49,
+          "weight": 0.016040010593215272
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 50,
+          "weight": 0.014684135406755831
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 51,
+          "weight": 0.014865400362130122
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 52,
+          "weight": 0.016142404080467555
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 53,
+          "weight": 0.017166513692475717
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 54,
+          "weight": 0.01667306522863319
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 55,
+          "weight": 0.017065801160134113
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 56,
+          "weight": 0.017751964836038227
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 57,
+          "weight": 0.017912593335714856
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 58,
+          "weight": 0.019433876700636774
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 59,
+          "weight": 0.019103234411209757
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 60,
+          "weight": 0.01764646277394378
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 61,
+          "weight": 0.020261984301948657
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 62,
+          "weight": 0.019328233609424542
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 63,
+          "weight": 0.022083614527727505
+        },
+        {
+          "actual_seed": 1,
+          "epoch": 64,
+          "weight": 0.023911000992105597
+        }
+      ]
+    },
+    {
+      "arm": "single128_s0",
+      "R": 128,
+      "M": 1,
+      "actual_seeds": [
+        0
+      ],
+      "total_model_epochs": 128,
+      "strategy": "last63-fitted",
+      "selected_snapshots": 63,
+      "validation_nll": 3.9477836462997176,
+      "calibration_nll": 3.98924838030497,
+      "trajectory_weight_mass": {
+        "0": 1.0
+      },
+      "selected": [
+        {
+          "actual_seed": 0,
+          "epoch": 66,
+          "weight": 0.016101469492170853
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 67,
+          "weight": 0.016485952860654837
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 68,
+          "weight": 0.016813811818896053
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 69,
+          "weight": 0.016425224888757046
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 70,
+          "weight": 0.016347289421565325
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 71,
+          "weight": 0.01653466435460115
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 72,
+          "weight": 0.014775287887962472
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 73,
+          "weight": 0.01466901178951325
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 74,
+          "weight": 0.014640685832800381
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 75,
+          "weight": 0.015088175430478076
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 76,
+          "weight": 0.014979780046290388
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 77,
+          "weight": 0.015015936001294273
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 78,
+          "weight": 0.015267271466024829
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 79,
+          "weight": 0.015241163290411001
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 80,
+          "weight": 0.014797876548946265
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 81,
+          "weight": 0.014099652060275079
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 82,
+          "weight": 0.014145447473659593
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 83,
+          "weight": 0.014769995837515733
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 84,
+          "weight": 0.013397153911747305
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 85,
+          "weight": 0.01384442205309493
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 86,
+          "weight": 0.014583820973175739
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 87,
+          "weight": 0.014428363834029685
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 88,
+          "weight": 0.013935858763352026
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 89,
+          "weight": 0.014239811592719993
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 90,
+          "weight": 0.014622670022510513
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 91,
+          "weight": 0.014018436327467389
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 92,
+          "weight": 0.01459554226330793
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 93,
+          "weight": 0.01421849136741962
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 94,
+          "weight": 0.014499357835763978
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 95,
+          "weight": 0.014339217130512281
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 96,
+          "weight": 0.01363969771099973
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 97,
+          "weight": 0.014203745600495013
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 98,
+          "weight": 0.014559342037262536
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 99,
+          "weight": 0.01525495096189315
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 100,
+          "weight": 0.014489127878636442
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 101,
+          "weight": 0.014951101397192352
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 102,
+          "weight": 0.014370135470683283
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 103,
+          "weight": 0.01592714263156427
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 104,
+          "weight": 0.014534134845847842
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 105,
+          "weight": 0.014425830872122652
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 106,
+          "weight": 0.014664569697117415
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 107,
+          "weight": 0.015544657562271889
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 108,
+          "weight": 0.01541833287022379
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 109,
+          "weight": 0.014894863809717447
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 110,
+          "weight": 0.014885923728483137
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 111,
+          "weight": 0.016090056591195397
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 112,
+          "weight": 0.015263614030391354
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 113,
+          "weight": 0.016708068164303994
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 114,
+          "weight": 0.016066060863706502
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 115,
+          "weight": 0.015851525417248304
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 116,
+          "weight": 0.01617419954699653
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 117,
+          "weight": 0.017155905847704277
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 118,
+          "weight": 0.017998079946983388
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 119,
+          "weight": 0.0181029036152924
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 120,
+          "weight": 0.017503996207228038
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 121,
+          "weight": 0.01800973512938498
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 122,
+          "weight": 0.019033502135690748
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 123,
+          "weight": 0.019587104693300966
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 124,
+          "weight": 0.020316031445575675
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 125,
+          "weight": 0.021489806839395192
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 126,
+          "weight": 0.020927606929461575
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 127,
+          "weight": 0.02202451587061667
+        },
+        {
+          "actual_seed": 0,
+          "epoch": 128,
+          "weight": 0.023011887074095058
+        }
+      ]
+    }
+  ],
+  "primary_gain_nats": 0.01926563140647497,
+  "primary_ppl_reduction_percent": 1.908123519822602,
+  "both_independent_trajectories_contribute": true,
+  "observed_M2_better_at_equal_training_compute": true,
+  "interpretation_limit": "A small fixed-N pilot with one 128-epoch baseline seed; not a global compute-optimality proof or seed-variance estimate"
+}

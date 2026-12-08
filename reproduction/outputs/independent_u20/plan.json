@@ -1,0 +1,63 @@
+{
+  "U": 20000000,
+  "N": 100835328,
+  "depth": 11,
+  "width": 704,
+  "total_parameters": 348735574,
+  "comparison": "one independent 128-epoch trajectory vs two independent 64-epoch trajectories",
+  "primary_arms": [
+    {
+      "M": 1,
+      "R": 128,
+      "seeds": [
+        0
+      ]
+    },
+    {
+      "M": 2,
+      "R": 64,
+      "seeds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "primary_metric": "validation NLL after original score.py calibration selection",
+  "training_compute_per_arm": 1548830638080000000,
+  "effective_training_compute_per_arm": 1522562470458163200,
+  "optimizer_updates_per_arm": 5120,
+  "processed_training_tokens_per_arm": 2516582400,
+  "paper_M2_threshold": 1.0425215173161974e+18,
+  "paper_prediction_M1": 3.97706317307979,
+  "paper_prediction_M2": 3.9662828220625714,
+  "paper_predicted_M2_gain": 0.010780351017218415,
+  "prediction_caveat": "U20M is below the published 25M minimum fit grid; prediction is not evidence of observed success",
+  "reuse": {
+    "runs_csv": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k64/single/runs.csv",
+    "actual_args": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k64/single/runs/U20M_d11_R64_elr0.3967_wd1.132_s0/args.json",
+    "seed": 0,
+    "R": 64,
+    "stage": "single trajectory, no shared prefix"
+  },
+  "new_runs": {
+    "r64_s1": {
+      "R": 64,
+      "seed": 1,
+      "eLR": 0.3967,
+      "WD": 1.132
+    },
+    "r128_s0": {
+      "R": 128,
+      "seed": 0,
+      "eLR": 0.4311,
+      "WD": 1.789
+    }
+  },
+  "device_batch_size": 40,
+  "grad_accum_steps": 6,
+  "independent_initializations": true,
+  "shared_prefix_epochs": 0,
+  "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+  "trainer_sha256": "c7f6260794c48372926bfae181a4f7c907cd7a31468ab9d51474dad1441e4fcd",
+  "preregistration": "Budget, seeds, architecture, HP law and original scoring fixed before launching new runs; do not switch seeds based on validation"
+}

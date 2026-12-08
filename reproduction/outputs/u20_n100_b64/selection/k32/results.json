@@ -1,0 +1,501 @@
+{
+  "case": "k32",
+  "config": {
+    "budget": 64,
+    "prefix": 32,
+    "U": 20000000,
+    "N": 100835328,
+    "runs_csv": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_n100_b64/k32/branch/runs.csv"
+  },
+  "training_config": {
+    "case": "k32",
+    "shared_epochs": 32,
+    "epochs": 48,
+    "tail_epochs": 16,
+    "members": 2,
+    "shared_seed": 0,
+    "branch_seeds": [
+      0,
+      1
+    ],
+    "eLR": 0.3833,
+    "WD": 0.9365,
+    "optimizer_updates": 2560,
+    "processed_training_tokens": 1258291200,
+    "U": 20000000,
+    "N": 100835328,
+    "depth": 11,
+    "width": 704,
+    "steps_per_epoch": 40,
+    "snapshots_per_member": 24,
+    "shared_snapshots": 8,
+    "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+    "device_batch_size": 40,
+    "final_equal_definition": "final snapshot of each branch",
+    "schedule": "complete member recipe from step 1; no restart at fork",
+    "calibration": "full second-half snapshot history, shared snapshots included in each member"
+  },
+  "candidate_count": 40,
+  "fit_config": {
+    "steps": 300,
+    "lr": 0.5,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "init_std": 0.0001,
+    "seed": 0,
+    "dtype": "float64",
+    "full_calibration": true
+  },
+  "source_sha256": "0ffffa833773a27b94de5e316828ea81d60652ed499e2d4f3115b5e8803b1ef8",
+  "fitter_source_sha256": "da5795ce05275b4cdce4a2e2c123073f860958a05ecfc2d4fd0f19b74b0c3dbc",
+  "selections": [
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "k": 2,
+      "subset_indices": [
+        0,
+        39
+      ],
+      "snapshot_ids": [
+        "shared:e25",
+        "seed1:e48"
+      ],
+      "weights": [
+        0.5763169549972339,
+        0.423683045002766
+      ],
+      "calibration_nll": 4.1085200580279535,
+      "validation_nll": 4.067931051970112,
+      "shortlist_size": 10
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "k": 3,
+      "subset_indices": [
+        0,
+        23,
+        39
+      ],
+      "snapshot_ids": [
+        "shared:e25",
+        "seed0:e48",
+        "seed1:e48"
+      ],
+      "weights": [
+        0.42016295229497574,
+        0.28848059918975116,
+        0.2913564485152731
+      ],
+      "calibration_nll": 4.082530747701393,
+      "validation_nll": 4.041686064408372,
+      "shortlist_size": 4
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "k": 4,
+      "subset_indices": [
+        0,
+        1,
+        23,
+        39
+      ],
+      "snapshot_ids": [
+        "shared:e25",
+        "shared:e26",
+        "seed0:e48",
+        "seed1:e48"
+      ],
+      "weights": [
+        0.2570219922365872,
+        0.24106016682981948,
+        0.250237125698469,
+        0.2516807152351242
+      ],
+      "calibration_nll": 4.073137254116051,
+      "validation_nll": 4.03238988003597,
+      "shortlist_size": 4
+    },
+    {
+      "method": "full_topk",
+      "k": 2,
+      "subset_indices": [
+        0,
+        39
+      ],
+      "snapshot_ids": [
+        "shared:e25",
+        "seed1:e48"
+      ],
+      "weights": [
+        0.5763169549972339,
+        0.423683045002766
+      ],
+      "calibration_nll": 4.1085200580279535,
+      "validation_nll": 4.067931051970112,
+      "shortlist_size": null
+    },
+    {
+      "method": "full_topk",
+      "k": 3,
+      "subset_indices": [
+        0,
+        23,
+        39
+      ],
+      "snapshot_ids": [
+        "shared:e25",
+        "seed0:e48",
+        "seed1:e48"
+      ],
+      "weights": [
+        0.42016295229497574,
+        0.28848059918975116,
+        0.2913564485152731
+      ],
+      "calibration_nll": 4.082530747701393,
+      "validation_nll": 4.041686064408372,
+      "shortlist_size": null
+    },
+    {
+      "method": "full_topk",
+      "k": 4,
+      "subset_indices": [
+        0,
+        1,
+        23,
+        39
+      ],
+      "snapshot_ids": [
+        "shared:e25",
+        "shared:e26",
+        "seed0:e48",
+        "seed1:e48"
+      ],
+      "weights": [
+        0.2570219922365872,
+        0.24106016682981948,
+        0.250237125698469,
+        0.2516807152351242
+      ],
+      "calibration_nll": 4.073137254116051,
+      "validation_nll": 4.03238988003597,
+      "shortlist_size": null
+    },
+    {
+      "method": "greedy",
+      "k": 2,
+      "subset_indices": [
+        0,
+        39
+      ],
+      "snapshot_ids": [
+        "shared:e25",
+        "seed1:e48"
+      ],
+      "weights": [
+        0.5763169549972339,
+        0.423683045002766
+      ],
+      "calibration_nll": 4.1085200580279535,
+      "validation_nll": 4.067931051970112,
+      "shortlist_size": null
+    },
+    {
+      "method": "greedy",
+      "k": 3,
+      "subset_indices": [
+        0,
+        23,
+        39
+      ],
+      "snapshot_ids": [
+        "shared:e25",
+        "seed0:e48",
+        "seed1:e48"
+      ],
+      "weights": [
+        0.42016295229497574,
+        0.28848059918975116,
+        0.2913564485152731
+      ],
+      "calibration_nll": 4.082530747701393,
+      "validation_nll": 4.041686064408372,
+      "shortlist_size": null
+    },
+    {
+      "method": "greedy",
+      "k": 4,
+      "subset_indices": [
+        0,
+        4,
+        23,
+        39
+      ],
+      "snapshot_ids": [
+        "shared:e25",
+        "shared:e29",
+        "seed0:e48",
+        "seed1:e48"
+      ],
+      "weights": [
+        0.2839149073226879,
+        0.24348941471165383,
+        0.23516484621846329,
+        0.23743083174719498
+      ],
+      "calibration_nll": 4.070309677028128,
+      "validation_nll": 4.029543793594826,
+      "shortlist_size": null
+    }
+  ],
+  "selection_trace": [
+    {
+      "method": "greedy",
+      "size": 1,
+      "chosen": [
+        0
+      ],
+      "calibration_nll": 4.174763174507007
+    },
+    {
+      "method": "greedy",
+      "size": 2,
+      "chosen": [
+        0,
+        39
+      ],
+      "calibration_nll": 4.1085200580279535
+    },
+    {
+      "method": "greedy",
+      "size": 3,
+      "chosen": [
+        0,
+        23,
+        39
+      ],
+      "calibration_nll": 4.082530747701393
+    },
+    {
+      "method": "greedy",
+      "size": 4,
+      "chosen": [
+        0,
+        4,
+        23,
+        39
+      ],
+      "calibration_nll": 4.070309677028128
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 2,
+      "size": 1,
+      "pool": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        22,
+        23,
+        37,
+        38,
+        39
+      ],
+      "chosen": [
+        0
+      ],
+      "calibration_nll": 4.174763174507007
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 2,
+      "size": 2,
+      "pool": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        22,
+        23,
+        37,
+        38,
+        39
+      ],
+      "chosen": [
+        0,
+        39
+      ],
+      "calibration_nll": 4.1085200580279535
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 3,
+      "size": 1,
+      "pool": [
+        0,
+        1,
+        23,
+        39
+      ],
+      "chosen": [
+        0
+      ],
+      "calibration_nll": 4.174763174507007
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 3,
+      "size": 2,
+      "pool": [
+        0,
+        1,
+        23,
+        39
+      ],
+      "chosen": [
+        0,
+        39
+      ],
+      "calibration_nll": 4.1085200580279535
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 3,
+      "size": 3,
+      "pool": [
+        0,
+        1,
+        23,
+        39
+      ],
+      "chosen": [
+        0,
+        23,
+        39
+      ],
+      "calibration_nll": 4.082530747701393
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 4,
+      "size": 1,
+      "pool": [
+        0,
+        1,
+        23,
+        39
+      ],
+      "chosen": [
+        0
+      ],
+      "calibration_nll": 4.174763174507007
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 4,
+      "size": 2,
+      "pool": [
+        0,
+        1,
+        23,
+        39
+      ],
+      "chosen": [
+        0,
+        39
+      ],
+      "calibration_nll": 4.1085200580279535
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 4,
+      "size": 3,
+      "pool": [
+        0,
+        1,
+        23,
+        39
+      ],
+      "chosen": [
+        0,
+        23,
+        39
+      ],
+      "calibration_nll": 4.082530747701393
+    },
+    {
+      "method": "full_top_n_over_k2_greedy",
+      "target_k": 4,
+      "size": 4,
+      "pool": [
+        0,
+        1,
+        23,
+        39
+      ],
+      "chosen": [
+        0,
+        1,
+        23,
+        39
+      ],
+      "calibration_nll": 4.073137254116051
+    }
+  ],
+  "full_fit": {
+    "weights": [
+      0.06867424517167423,
+      0.04371537223197904,
+      0.036096699165221076,
+      0.034684868270729065,
+      0.033905205352243076,
+      0.018684168993530682,
+      0.018708816077719122,
+      0.011445084255637556,
+      0.007902617009953074,
+      0.012958003890353963,
+      0.016963662876359253,
+      0.016186241986044743,
+      0.011562353334880695,
+      0.01676563104074338,
+      0.019002684770096777,
+      0.02211850066461839,
+      0.021168541125734255,
+      0.021774569480907547,
+      0.026893099147132237,
+      0.025872663199000064,
+      0.026873877092931476,
+      0.03232307620532137,
+      0.039935209176257314,
+      0.04982779174468288,
+      0.010366963529555842,
+      0.014487981732833395,
+      0.012512457893400386,
+      0.01225806466512005,
+      0.015499019560822917,
+      0.018560951936755544,
+      0.017100661451903046,
+      0.0232992300050363,
+      0.021348366061297076,
+      0.022308963950465225,
+      0.022745097720429805,
+      0.025695726855143427,
+      0.027362833981889222,
+      0.032634917712865384,
+      0.037707576292747506,
+      0.0520682043859835
+    ],
+    "calibration_nll": 4.0376618747576805,
+    "validation_nll": 3.996053309291976
+  },
+  "elapsed_seconds": 18.13512315088883,
+  "distinct_fits": 155
+}

@@ -1,0 +1,29 @@
+2026-12-03T22:19:50+08:00
+Project commit 29d425d15771d3e3d6161b212f2c26cda8c5389b
+Upstream commit 43e3588795c96b161909f09e56b87316f1579770
+Environment: llmenv plus project .venv, torch 2.14.0+cu130
+Shared prefix: job 40204, original arm: 40205_0, prior two-epoch controls: 41075 and 41156
+2fe480f40f518c4df948ee89396255d2b21df63745173f7945da5821d4191e40  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/run.sh
+07792f6eea7eee65b622f8338ac0a126aa494be70de2fd36ceabc8bb1aa26acd  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/source/train_two_epoch.py
+17c69ce1a0d29553b5fa4efa0184ff706eb769691f542e72220f21497f2ea43f  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/source/variants.py
+9bf7c173e6101d57d97a125a7d3340451bb0acfe1cba6d246f9c427b58894d96  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/schedule_plan.json
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 01:10:00 --signal=TERM@90 --array=0-5%6 --job-name=u20-cycle2-train /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/run.sh train
+Submitted batch job 41383
+Logs: /mnt/oss/user/xcyle/project/slurm-41383_%a.out
+145c8eb7b54caa080bc6361ae70e95d0bf5e1ac0ad7bfa54e59ed1fc501eff33  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/source/fit_two_epoch.py
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 00:55:00 --array=0-5%6 --dependency=aftercorr:41383 --kill-on-invalid-dep=yes --job-name=u20-cycle2-fit /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/run.sh fit
+Submitted batch job 41390
+Command: sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=24G -t 00:20:00 --job-name=u20-cycle2-ref /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/run.sh fit reference
+Submitted batch job 41391
+cde6e3f1f00ee82af8175597bba4c83038d45256a070eb5c2066ccea3f879bcb  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/source/report_two_epoch.py
+Command: sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=24G -t 00:25:00 --dependency=afterok:41390:41391 --kill-on-invalid-dep=yes --job-name=u20-cycle2-report /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/run.sh report
+Submitted batch job 41398
+Log: /mnt/oss/user/xcyle/project/slurm-41398.out
+Report revision adds the optional extended report for jobs 41419 and 41420.
+bb86df63dacdfcf74b933b89533581a7d0ea48c9c849593ce945e35beb935875  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/run.sh
+2d3bea597cc0b1ec4a1b27ee5fdd6ab695f83528caec5684d70840fe29708642  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/source/report_two_epoch.py
+Command: sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=24G -t 00:25:00 --dependency=afterok:41398:41420 --kill-on-invalid-dep=yes --job-name=u20-cycle2-ext-report /cfs/software/slurm/session.sbatch bash reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/run.sh report --extended
+Submitted batch job 41423
+Log: /mnt/oss/user/xcyle/project/slurm-41423.out
+Extended report moves the figure legend outside the axes.
+e617ced644ee8bfb4fa94911cfac4328f4213441eecc1f03964b43f0769c070e  reproduction/outputs/u20_c5e17_cycle_peak/two_epoch_ensemble/source/report_two_epoch.py

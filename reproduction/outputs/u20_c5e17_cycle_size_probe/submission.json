@@ -1,0 +1,27 @@
+{
+  "git_commit": "29d425d15771d3e3d6161b212f2c26cda8c5389b",
+  "environment": "llmenv + project .venv",
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "sha256": {
+    "reproduction/cycle_size_probe.py": "5a3d9df6a1f3a9a18e4807e51b6b7b7ca9e65561b05b9feed75a2eecbc21cb03",
+    "reproduction/slurm/cycle_size_probe.sh": "02737941288f222ab2248dbf68dff7017be4971e6d5d526ca84253c1efe365fc",
+    "reproduction/cycle_compute_curve.py": "67c3c4b629f980a2d3d66addb41b187d4e8bc0896b8777093698d0e5d62d4884",
+    "reproduction/cim_high/cim_train.py": "c71888aa85a3f72b065da9fe0f068f59b44b18953dc29842afc4be074ea18f62",
+    "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb"
+  },
+  "jobs": [
+    {
+      "id": 50119,
+      "stage": "train",
+      "command": "sbatch --parsable -N1 -n1 -p gpu --qos=normal -c8 --mem=48G --gres=gpu:1 -t 00:50:00 --signal=TERM@90 --array=0-1 -J u20-size-probe -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_size_probe.sh train",
+      "log": "slurm-50119_%a.out"
+    },
+    {
+      "id": 50120,
+      "stage": "report",
+      "command": "sbatch --parsable -N1 -n1 -p dev --qos=dev -c2 --mem=8G -t 00:10:00 --dependency=afterok:50119 -J u20-size-result -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_size_probe.sh report",
+      "log": "slurm-50120.out"
+    }
+  ]
+}
