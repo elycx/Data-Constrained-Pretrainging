@@ -1,0 +1,141 @@
+{
+  "grid": [
+    [
+      8,
+      4
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      12,
+      2
+    ],
+    [
+      12,
+      3
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      12,
+      7
+    ],
+    [
+      12,
+      8
+    ],
+    [
+      13,
+      4
+    ]
+  ],
+  "reference_plans": {
+    "8": "06d269bb6b53f932259f6775f9d7d36ed4464fd5c7da205dd8206caa02094587",
+    "9": "fc9d6265ad00bd4b5d587398029282c6734d002ed7d6b4a9ef470f630f19676d",
+    "10": "5913774290f51d3643fbe76331e7658660132b6eef0cb70ea3bfd6586d9d8402",
+    "11": "6555dccaf1167a5120eafb7c63eb9aeb319cd88a4189bd1257b281e178a41cb8",
+    "12": "d171fcae39d92e3dbad67baf4c60d1120d212292d0192b9a071cba021f7ea949",
+    "13": "9c2634c3b7a53caa476892fb69dd40d0b32d17bf0d175618e95e4f96124e0f5e"
+  },
+  "source_sha256": {
+    "dense_search.py": "2d229e84524b9089672e995d195914d3f2c9db4d6e996c1b663fb37d19431a3c",
+    "dense_run.sh": "385d2f2e69e924f8420c5c85e354be0f0624f2282a63ff5998cdedd3c8bf7c2b",
+    "worker.py": "8ace5db1608c2b27e3b1f642cd53571978342c238c5ddbe11cc9596506118196"
+  },
+  "rule": "K=1,...,floor(Q/(2E)); trunk Q-KE rows, last K consecutive branch anchors, each side branch E rows; every row charged exactly once per recipe.",
+  "selection": "For every tuple take its minimum calibration NLL over all K; then compare tuple minima on calibration. Validation is a separate held-out measure.",
+  "early": "Stable trajectory includes its usual 200-update warmup; even early side branches start at the configured peak.",
+  "expected": 2624
+}
