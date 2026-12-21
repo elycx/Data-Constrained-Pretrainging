@@ -1,0 +1,53 @@
+2026-12-16T16:19:24+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+llmenv + .venv, torch 2.14.0+cu130, SDPA. Log: /mnt/oss/user/xcyle/project/slurm-%A_%a.out
+504f1afa63fa71ab9720d874be8dd710647555f40416e871682f7d7bcdca3c05  reproduction/outputs/u10_branch/ablation/design.json
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:15:00 -J u10-abl-train --array=0-2 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/ablation.sh
+Submitted batch job 135329
+2026-12-16T16:19:24+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+llmenv + .venv, torch 2.14.0+cu130, SDPA. Log: /mnt/oss/user/xcyle/project/slurm-%A_%a.out
+504f1afa63fa71ab9720d874be8dd710647555f40416e871682f7d7bcdca3c05  reproduction/outputs/u10_branch/ablation/design.json
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 00:40:00 -J u10-abl-stable --array=3 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/ablation.sh
+Submitted batch job 135330
+2026-12-16T16:20:36+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+llmenv + .venv, CPU only. Log: /mnt/oss/user/xcyle/project/slurm-%A_%a.out
+bfae78f84ba9a4324e25afc79f17be08f7d60f496a8547ee6661812899b6ced6  reproduction/u10_branch/ablation_score.py
+943e43cf06dde4818aa9eed7dbb59d83868b8499e9274c68769f6b7d1305db7f  reproduction/u10_branch/ablation_cpu.sh
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=32G --no-requeue -t 00:45:00 -J u10-abl-score --array=3 --dependency=afterok:135330_3 --kill-on-invalid-dep=yes -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/ablation_cpu.sh score
+Submitted batch job 135361
+2026-12-16T16:20:36+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+llmenv + .venv, CPU only. Log: /mnt/oss/user/xcyle/project/slurm-%A_%a.out
+bfae78f84ba9a4324e25afc79f17be08f7d60f496a8547ee6661812899b6ced6  reproduction/u10_branch/ablation_score.py
+943e43cf06dde4818aa9eed7dbb59d83868b8499e9274c68769f6b7d1305db7f  reproduction/u10_branch/ablation_cpu.sh
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=32G --no-requeue -t 00:45:00 -J u10-abl-score --array=0 --dependency=afterok:135330_3:135329_0 --kill-on-invalid-dep=yes -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/ablation_cpu.sh score
+Submitted batch job 135362
+2026-12-16T16:20:36+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+llmenv + .venv, CPU only. Log: /mnt/oss/user/xcyle/project/slurm-%A_%a.out
+bfae78f84ba9a4324e25afc79f17be08f7d60f496a8547ee6661812899b6ced6  reproduction/u10_branch/ablation_score.py
+943e43cf06dde4818aa9eed7dbb59d83868b8499e9274c68769f6b7d1305db7f  reproduction/u10_branch/ablation_cpu.sh
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=32G --no-requeue -t 00:45:00 -J u10-abl-score --array=1 --dependency=afterok:135330_3:135329_1 --kill-on-invalid-dep=yes -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/ablation_cpu.sh score
+Submitted batch job 135363
+2026-12-16T16:20:36+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+llmenv + .venv, CPU only. Log: /mnt/oss/user/xcyle/project/slurm-%A_%a.out
+bfae78f84ba9a4324e25afc79f17be08f7d60f496a8547ee6661812899b6ced6  reproduction/u10_branch/ablation_score.py
+943e43cf06dde4818aa9eed7dbb59d83868b8499e9274c68769f6b7d1305db7f  reproduction/u10_branch/ablation_cpu.sh
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=32G --no-requeue -t 00:45:00 -J u10-abl-score --array=2 --dependency=afterok:135330_3:135329_2 --kill-on-invalid-dep=yes -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/ablation_cpu.sh score
+Submitted batch job 135364
+2026-12-16T16:21:34+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+llmenv + .venv, CPU only. Log: /mnt/oss/user/xcyle/project/slurm-%j.out
+9b6c3d070379622c0d80a6002933b027d3a380cd0a62d94dff1115fbe416d342  reproduction/u10_branch/ablation_report.py
+943e43cf06dde4818aa9eed7dbb59d83868b8499e9274c68769f6b7d1305db7f  reproduction/u10_branch/ablation_cpu.sh
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=4G --no-requeue -t 00:10:00 -J u10-abl-report --dependency=afterok:135361:135362:135363:135364 --kill-on-invalid-dep=yes -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/ablation_cpu.sh report
+Submitted batch job 135377

@@ -1,0 +1,31 @@
+WorkDir /home/xcyle/.codex/worktrees/a3c9/project
+Logs /home/xcyle/.codex/worktrees/a3c9/project/slurm-%A_%a.out
+Bulk /cfs/homes/xcyle/project_artifacts/u10_refine
+2026-12-16T09:36:57+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:1 -t 02:55:00 --no-requeue -J u10paper --array=0-11%6 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_refine/paper.sh train 
+Submitted batch job 129830
+2026-12-16T09:49:13+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=48G -t 01:15:00 --no-requeue -J u10score_paper --array=0 -o slurm-%A_%a.out --dependency=afterok:129830_0 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_refine/analysis.sh score_paper 
+Submitted batch job 130008
+2026-12-16T09:49:13+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=48G -t 01:15:00 --no-requeue -J u10score_paper --array=1 -o slurm-%A_%a.out --dependency=afterok:129830_1:129830_2 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_refine/analysis.sh score_paper 
+Submitted batch job 130009
+2026-12-16T09:49:13+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=48G -t 01:15:00 --no-requeue -J u10score_paper --array=2 -o slurm-%A_%a.out --dependency=afterok:129830_3:129830_4:129830_5 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_refine/analysis.sh score_paper 
+Submitted batch job 130010
+2026-12-16T09:49:13+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=48G -t 01:15:00 --no-requeue -J u10score_paper --array=3 -o slurm-%A_%a.out --dependency=afterok:129830_6 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_refine/analysis.sh score_paper 
+Submitted batch job 130011
+2026-12-16T09:49:13+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=48G -t 01:15:00 --no-requeue -J u10score_paper --array=4 -o slurm-%A_%a.out --dependency=afterok:129830_7:129830_8 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_refine/analysis.sh score_paper 
+Submitted batch job 130012
+2026-12-16T09:49:13+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=48G -t 01:15:00 --no-requeue -J u10score_paper --array=5 -o slurm-%A_%a.out --dependency=afterok:129830_9:129830_10:129830_11 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_refine/analysis.sh score_paper 
+Submitted batch job 130013

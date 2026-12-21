@@ -1,0 +1,59 @@
+2026-12-18T23:52:54+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+a340a666c48eed434f741d53bb1cdbf4ff70280784141170f4419f34566fc483  reproduction/u10_branch/middle_stable.py
+6bef49e089f51f4f77cf7a8cc78050af9dbed59d9345378bcefb07155184847f  reproduction/u10_branch/middle_stable.sh
+14c02180932660ef028afb7837a65ed900ad5dbbf9af7fd9c8521c9a987c92e9  reproduction/u10_branch/period_starts.py
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+8ace5db1608c2b27e3b1f642cd53571978342c238c5ddbe11cc9596506118196  reproduction/u10_trunk/worker.py
+llmenv + .venv H100 Slurm
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -t 85 --no-requeue -o slurm-%j.out -J ms-stable /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/middle_stable.sh common stable
+Submitted batch job 157841
+2026-12-18T23:54:05+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+984ee14fdef25e287a5a9a420c5c375fb216a59243fbd9577c329a573624ff0e  reproduction/u10_branch/middle_stable_report.py
+cb9bfbba6efdb0e104363a563019b767a91d907d71909c77d54d75fead777871  reproduction/u10_branch/middle_stable_report.sh
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+llmenv + .venv CPU Slurm
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=32G -t 00:15:00 --no-requeue --dependency=afterok:157841 --kill-on-invalid-dep=yes -o slurm-%j.out -J ms-fit-s /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/middle_stable_report.sh stable
+Submitted batch job 157843
+2026-12-19T00:45:39+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+a340a666c48eed434f741d53bb1cdbf4ff70280784141170f4419f34566fc483  reproduction/u10_branch/middle_stable.py
+6bef49e089f51f4f77cf7a8cc78050af9dbed59d9345378bcefb07155184847f  reproduction/u10_branch/middle_stable.sh
+14c02180932660ef028afb7837a65ed900ad5dbbf9af7fd9c8521c9a987c92e9  reproduction/u10_branch/period_starts.py
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+8ace5db1608c2b27e3b1f642cd53571978342c238c5ddbe11cc9596506118196  reproduction/u10_trunk/worker.py
+llmenv + .venv H100 Slurm
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -t 52 --no-requeue -o slurm-%j.out -J ms-control /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/middle_stable.sh control
+Submitted batch job 157977
+2026-12-19T00:45:43+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+984ee14fdef25e287a5a9a420c5c375fb216a59243fbd9577c329a573624ff0e  reproduction/u10_branch/middle_stable_report.py
+cb9bfbba6efdb0e104363a563019b767a91d907d71909c77d54d75fead777871  reproduction/u10_branch/middle_stable_report.sh
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+llmenv + .venv CPU Slurm
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=32G -t 00:15:00 --no-requeue --dependency=afterok:157977 --kill-on-invalid-dep=yes -o slurm-%j.out -J ms-fit-c /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/middle_stable_report.sh control
+Submitted batch job 157978
+2026-12-19T00:45:48+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+984ee14fdef25e287a5a9a420c5c375fb216a59243fbd9577c329a573624ff0e  reproduction/u10_branch/middle_stable_report.py
+cb9bfbba6efdb0e104363a563019b767a91d907d71909c77d54d75fead777871  reproduction/u10_branch/middle_stable_report.sh
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+llmenv + .venv CPU Slurm
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --dependency=afterok:157843:157978 --kill-on-invalid-dep=yes -o slurm-%j.out -J ms-report /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/middle_stable_report.sh report
+Submitted batch job 157979
+2026-12-19T00:55:48+08:00
+bb4a7ae4a87fd6947fe459d0dc3e0dfc576c6f6b77a36a7c85522d92fbc99df8  reproduction/u10_branch/middle_stable.sh
+15ddaa8dd529d99ffe5be30abe4fdc23d0bbec31a1014c800cc8dcae3b4d3e5a  reproduction/u10_branch/relocate_middle.sh
+scancel --signal=USR1 --batch 157841
+scancel --signal=USR1 --batch 157977
+2026-12-19T00:57:00+08:00
+Migration verified by cmp for both arms. Only duplicate staging files removed. Resumed at 160. Wrapper restored for future launches.
+6bef49e089f51f4f77cf7a8cc78050af9dbed59d9345378bcefb07155184847f  reproduction/u10_branch/middle_stable.sh
+2026-12-19T01:30:44+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+b2a18e034438dbcc1dd08717394c43718f6ecc5a47ba20213cbf496f7f6e75d6  reproduction/u10_branch/middle_stable_plot.py
+8358ef36c81af337034431dbaf6eb648adabdb4a8159625c190fdd57eee7fff2  reproduction/u10_branch/middle_stable_plot.sh
+llmenv + .venv CPU Slurm
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue -o slurm-%j.out -J ms-plot /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/middle_stable_plot.sh plot
+Submitted batch job 158074

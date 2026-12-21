@@ -1,0 +1,14 @@
+2026-12-18T23:24:18+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+c5a6998abd386a1ca93f22bba5574a846817ecb6dd81ff89c4d2bd4e83990fad  reproduction/u10_branch/midcycle.py
+d17579d84160db363acf8da8a656d896d51951160681e85af545a37662acd494  reproduction/u10_branch/midcycle.sh
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+14c02180932660ef028afb7837a65ed900ad5dbbf9af7fd9c8521c9a987c92e9  reproduction/u10_branch/period_starts.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+llmenv + .venv CPU Slurm
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=32G -t 00:20:00 --no-requeue -o slurm-%j.out -J mid-30 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/midcycle.sh 30
+Submitted batch job 157812
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=32G -t 00:20:00 --no-requeue -o slurm-%j.out -J mid-40 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/midcycle.sh 40
+Submitted batch job 157813
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=32G -t 00:20:00 --no-requeue -o slurm-%j.out -J mid-50 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/midcycle.sh 50
+Submitted batch job 157814

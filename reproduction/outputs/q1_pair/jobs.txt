@@ -1,0 +1,60 @@
+2026-12-20T11:53:46+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+f91e07f1201a72d1c59dee8027fc94b63e4ae1a0921b2d50b9262ed7fabf1132  reproduction/u10_branch/q1_pair.sh
+166fb596cd9a974b58665281a47e45babaf3f620a7d43b99bec5be05ba0639b3  reproduction/u10_branch/q1_pair.py
+7b2bbbcb1869833ab7361c1d9630c8af31684452e57b33378a34d3fe30966d9b  reproduction/u10_branch/q1_pair_score.py
+2c4df93452f9d3ce22149594fc698cc0a5c05d82d86f042778d55a64e3ddfd0d  reproduction/u10_branch/q1_joint.py
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+286c318f321fac95bd31bc1f0220b83e4de194b030507a997ca4338703cf9e23  reproduction/cycle_grid/runtime.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+8ace5db1608c2b27e3b1f642cd53571978342c238c5ddbe11cc9596506118196  reproduction/u10_trunk/worker.py
+llmenv + .venv | H100 BF16 torch.compile | Slurm dev
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 68 --no-requeue -J q1_pair_0 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/q1_pair.sh 0
+Submitted batch job 163914
+/mnt/oss/user/xcyle/project/slurm-163914.out
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 68 --no-requeue -J q1_pair_1 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/q1_pair.sh 1
+Submitted batch job 163915
+/mnt/oss/user/xcyle/project/slurm-163915.out
+2026-12-20T12:02:09+08:00
+Updated before import: one joint fit over all 226 snapshots
+f03efb934d6aae31d285c338545e5a3c280f5d200e2d779a0eb8723a9ad764f9  reproduction/u10_branch/q1_pair_score.py
+2026-12-20T12:45:08+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+f91e07f1201a72d1c59dee8027fc94b63e4ae1a0921b2d50b9262ed7fabf1132  reproduction/u10_branch/q1_pair.sh
+f55d3eda4ae3f10e68bfa90904f18c1c79d10e3d0b6c8f883e6a34ffe4eff62b  reproduction/u10_branch/q1_pair.py
+6bf0bdb7e8b225166df84f0a5c4cf8455fa5b7b7be780741b7ab0475131455c2  reproduction/u10_branch/q1_pair_train.py
+f03efb934d6aae31d285c338545e5a3c280f5d200e2d779a0eb8723a9ad764f9  reproduction/u10_branch/q1_pair_score.py
+2c4df93452f9d3ce22149594fc698cc0a5c05d82d86f042778d55a64e3ddfd0d  reproduction/u10_branch/q1_joint.py
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+286c318f321fac95bd31bc1f0220b83e4de194b030507a997ca4338703cf9e23  reproduction/cycle_grid/runtime.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+8ace5db1608c2b27e3b1f642cd53571978342c238c5ddbe11cc9596506118196  reproduction/u10_trunk/worker.py
+llmenv + .venv | H100 BF16 torch.compile | Slurm dev
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 68 --no-requeue -J q1_pair_0 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/q1_pair.sh 0
+Submitted batch job 163981
+/mnt/oss/user/xcyle/project/slurm-163981.out
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 68 --no-requeue -J q1_pair_1 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/q1_pair.sh 1
+Submitted batch job 163982
+/mnt/oss/user/xcyle/project/slurm-163982.out
+2026-12-20T13:22:09+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+f91e07f1201a72d1c59dee8027fc94b63e4ae1a0921b2d50b9262ed7fabf1132  reproduction/u10_branch/q1_pair.sh
+f55d3eda4ae3f10e68bfa90904f18c1c79d10e3d0b6c8f883e6a34ffe4eff62b  reproduction/u10_branch/q1_pair.py
+6bf0bdb7e8b225166df84f0a5c4cf8455fa5b7b7be780741b7ab0475131455c2  reproduction/u10_branch/q1_pair_train.py
+f03efb934d6aae31d285c338545e5a3c280f5d200e2d779a0eb8723a9ad764f9  reproduction/u10_branch/q1_pair_score.py
+2c4df93452f9d3ce22149594fc698cc0a5c05d82d86f042778d55a64e3ddfd0d  reproduction/u10_branch/q1_joint.py
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+286c318f321fac95bd31bc1f0220b83e4de194b030507a997ca4338703cf9e23  reproduction/cycle_grid/runtime.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+8ace5db1608c2b27e3b1f642cd53571978342c238c5ddbe11cc9596506118196  reproduction/u10_trunk/worker.py
+llmenv + .venv | H100 BF16 torch.compile | Slurm dev
+Resuming from last complete checkpoints of 163981,163982 on llm-node01
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 34 --no-requeue -J q1_pair_0 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/q1_pair.sh 0
+Submitted batch job 164097
+/mnt/oss/user/xcyle/project/slurm-164097.out
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 34 --no-requeue -J q1_pair_1 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/q1_pair.sh 1
+Submitted batch job 164098
+/mnt/oss/user/xcyle/project/slurm-164098.out

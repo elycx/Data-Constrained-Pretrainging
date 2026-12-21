@@ -1,0 +1,17 @@
+Sun Dec 20 08:53:45 CST 2026
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+29a06d4f6c1e807cb5a9fa87fdf12471b990c26f023516702b7acf4f6b232d2c  reproduction/u10_branch/q1_extra.py
+a043ae7832998ef63423808eba7603fccead5266ddb09e279f5690e2b6f4a521  reproduction/u10_branch/q1_guard.py
+2c4df93452f9d3ce22149594fc698cc0a5c05d82d86f042778d55a64e3ddfd0d  reproduction/u10_branch/q1_joint.py
+14214bbceb685521b261014c49f2db2479ae9955f8e899794eba9790140442b8  reproduction/u10_branch/q1_large.py
+f250168e3ec716d84e97deceddf9a49a86be628ab491c6be38ce79234526550f  reproduction/u10_branch/q1_report.py
+872e89acc5c31ff10367db247e354275732aabd7840f3ea8ef99351c88f17405  reproduction/u10_branch/q1_status.py
+784e7ce306ebea70f5c9502c646ffd428690c9451d20bff2e728ec66270cc249  reproduction/u10_branch/q1_submit.py
+691be42036f61d0d2b1502bfc256b2ee10eb99f52d425d6f0e1af5bd51fdc56f  reproduction/u10_branch/q1_report.sh
+llmenv + .venv
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue -J q1-report -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/q1_report.sh full brief 
+Submitted batch job 163533
+/mnt/oss/user/xcyle/project/slurm-163533.out
+Sun Dec 20 08:54:02 CST 2026
+358b04bde7e49f4c52fa52cac9c9f1c5cddd0e0d621080ad17ae77ceff8c2187  reproduction/u10_branch/q1_status.py
+scancel --signal=USR1 --batch 163533

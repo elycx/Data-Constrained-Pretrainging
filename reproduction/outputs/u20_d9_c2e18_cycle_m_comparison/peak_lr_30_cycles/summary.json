@@ -1,0 +1,88 @@
+{
+  "summaries": [
+    {
+      "schedule": "original",
+      "peak_lr": 1.0,
+      "cycle_10": 4.11337960916847,
+      "cycle_20": 4.113422092395188,
+      "cycle_30": 4.115783882313064,
+      "mean_1_10": 4.111543180720713,
+      "mean_11_20": 4.113429587499861,
+      "mean_21_30": 4.114007612245925,
+      "late_delta": 0.0,
+      "best_nll": 4.1069220695349875,
+      "best_cycle": 3,
+      "rise_from_best": 0.008861812778076406,
+      "cycles_better": 0
+    },
+    {
+      "schedule": "peak_110",
+      "peak_lr": 1.1,
+      "cycle_10": 4.113408077913404,
+      "cycle_20": 4.112056445541572,
+      "cycle_30": 4.111790636077627,
+      "mean_1_10": 4.114735211648628,
+      "mean_11_20": 4.11361423308396,
+      "mean_21_30": 4.112490643876184,
+      "late_delta": -0.001516968369741356,
+      "best_nll": 4.110353571140078,
+      "best_cycle": 26,
+      "rise_from_best": 0.0014370649375488043,
+      "cycles_better": 13
+    },
+    {
+      "schedule": "peak_120",
+      "peak_lr": 1.2,
+      "cycle_10": 4.117229976068367,
+      "cycle_20": 4.114319830379298,
+      "cycle_30": 4.1124635345614955,
+      "mean_1_10": 4.121235759793951,
+      "mean_11_20": 4.1164775720605045,
+      "mean_21_30": 4.114007010940677,
+      "late_delta": -6.013052482600756e-07,
+      "best_nll": 4.1124635345614955,
+      "best_cycle": 30,
+      "rise_from_best": 0.0,
+      "cycles_better": 4
+    }
+  ],
+  "prefix_sha256": "288875de133b17da96be69d58bceff01778a83f0c95200afc1c1423f19e642ce",
+  "schedules": {
+    "original": {
+      "peak": 1.0,
+      "first_step_lr": 0.9773909481875896,
+      "final_step_lr": 0.07999999999999996,
+      "lr_sum_ratio": 1.0,
+      "nominal_decay_ratio": 1.0
+    },
+    "peak_110": {
+      "peak": 1.1,
+      "first_step_lr": 1.074933442555806,
+      "final_step_lr": 0.07999999999999996,
+      "lr_sum_ratio": 1.0921444831580573,
+      "nominal_decay_ratio": 1.0912393118150765
+    },
+    "peak_120": {
+      "peak": 1.2,
+      "first_step_lr": 1.172475936924022,
+      "final_step_lr": 0.07999999999999996,
+      "lr_sum_ratio": 1.1842889663161145,
+      "nominal_decay_ratio": 1.1824786236301523
+    }
+  },
+  "cycle_flops": 265195629521141760,
+  "hardware": {
+    "original": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "host": "token-qhyb-gpu-h100-0007.host.platform.shaipower.com"
+    },
+    "peak_110": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "host": "token-qhyb-gpu-h100-0008.host.platform.shaipower.com"
+    },
+    "peak_120": {
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "host": "token-qhyb-gpu-h100-0007.host.platform.shaipower.com"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+2026-12-16T14:39:27+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+llmenv + .venv, torch 2.14.0+cu130, SDPA. Log: /mnt/oss/user/xcyle/project/slurm-%j.out
+363150baf67302f8c6cd49223bce27261469e14eff312c2e67a7032c5e5dda41  reproduction/outputs/u10_branch/plan.json
+e0aaf0f0bcd08e39023792342022da2ac0a793a661775a2d3966fe60d2db7199  reproduction/outputs/u10_branch/rebuild_plan.json
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 02:45:00 -J u10-rebuild-k58 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/rebuild.sh
+Submitted batch job 133976
+2026-12-16T14:40:59+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+llmenv + .venv CPU only. Log: /mnt/oss/user/xcyle/project/slurm-%j.out
+8c6491687c8688310a2fb532072f1df16b5bd3cc0749083b05e21035d7e97ebe  reproduction/u10_branch/audit.sh
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+3745672d0bc338c9aac4cdd3858893e4e8eef71f4b9feef3f0dbe38b64ef1ee4  reproduction/outputs/u10_branch/original_audit.json
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=6G -t 00:15:00 --dependency=afterok:133976 --kill-on-invalid-dep=yes -J u10-branch-audit -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/audit.sh
+Submitted batch job 133977
+2026-12-16T16:05:43+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+llmenv + .venv CPU only. Log: /mnt/oss/user/xcyle/project/slurm-%j.out
+abd03cca7fc42156d9a03fd06a52df08bae9c24987501faf2d8db5a04ab15582  reproduction/u10_branch/paired.sh
+2380d1d5059c4416a82d52cee5e2705f4b449382a53f826170cf8a818f976aa5  reproduction/u10_branch/paired.py
+76cd451584fb0bd1ad48e45f6f58c7381e3916e287ea0ab7c7a1d196eb958a7a  reproduction/outputs/u10_branch/m2_cap_rows.json
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=6G -t 00:08:00 -J u10-paired-m2 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/paired.sh
+Submitted batch job 135148

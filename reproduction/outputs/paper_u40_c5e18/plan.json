@@ -1,0 +1,50 @@
+{
+  "paper": "https://arxiv.org/abs/2610.37842",
+  "upstream_commit": "43e3588795c96b161909f09e56b87316f1579770",
+  "upstream_train_sha256": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+  "torch": "2.10.0+cu130",
+  "flash_attention_3_revision": "de87b9b5af06dd9984df595bef90b2eba44b181a",
+  "U": 40000000,
+  "effective_U": 39813120,
+  "C": 5000000000000000000,
+  "M": 1,
+  "seed": 0,
+  "depth": 16,
+  "width": 1024,
+  "N": 252837888,
+  "base_epochs": 80,
+  "total_epochs": 100,
+  "steps_per_epoch": 81,
+  "base_steps": 6480,
+  "total_steps": 8100,
+  "global_batch": 491520,
+  "device_batch_size": 24,
+  "warmup_steps": 200,
+  "prefix_epochs": 40,
+  "base_cycles": 40,
+  "extension_cycles": 20,
+  "total_cycles": 60,
+  "elr": 0.2594,
+  "wd": 1.035,
+  "lr_multiplier": 0.2506280193236715,
+  "nominal_base_flops": 4854487449600000000,
+  "effective_base_flops": 4831807284235468800,
+  "effective_extended_flops": 6039759105294336000,
+  "law_prediction": 3.6148265776419537,
+  "allocation_rule": "Minimize paper Eq. 3 with M=1 at 6UNR <= C; integer depths 6\u201328 and R divisible by four.",
+  "fit": "Joint nonnegative simplex maximum likelihood on every eligible calibration snapshot.",
+  "data": {
+    "train": {
+      "tokens": 40000000,
+      "sha256": "30ab5c6641e20eda49295c526f219dae27ff9ba1b814231a38d53bfd8a04ccdc"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    }
+  }
+}

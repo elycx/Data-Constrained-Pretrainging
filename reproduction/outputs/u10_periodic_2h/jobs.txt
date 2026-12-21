@@ -1,0 +1,472 @@
+2026-12-17T21:41:50+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+6c6a54475f94cff18149160553c1c5f7c126c6d7f67dca36aff5818e9a1b9714  reproduction/u10_branch/period2h.sh
+llmenv + .venv torch 2.14.0+cu130 H100 SDPA
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:55:00 -J p2h --array=0-4 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period2h.sh initial
+Submitted batch job 154954
+2026-12-17T21:41:50+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+6c6a54475f94cff18149160553c1c5f7c126c6d7f67dca36aff5818e9a1b9714  reproduction/u10_branch/period2h.sh
+llmenv + .venv torch 2.14.0+cu130 H100 SDPA
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:08:00 -J p2h --array=5-6 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period2h.sh initial
+Submitted batch job 154955
+2026-12-17T21:47:00+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+1a7efd4f972eb1b636b53883ff36afa6314e2b581df9d7ae085b0ce9e00720d7  reproduction/u10_branch/period15.py
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+76471d6189ec4ba6e8adbf32390250b3b7f8bb50c145be3250dea65ba5094a9e  reproduction/u10_branch/period_dispatch.py
+fe389de1cc2ac7762bff16f3ad18104bdbaf8c46bb869aa329d97d208e1c9127  reproduction/u10_branch/period15.sh
+6c6a54475f94cff18149160553c1c5f7c126c6d7f67dca36aff5818e9a1b9714  reproduction/u10_branch/period2h.sh
+4ed3365f33b91df36830370aa78f89ddb37637ba9246894af5b7256da741dc55  reproduction/u10_branch/period_dispatch.sh
+Expanded cutoff 2026-12-18 12:41 +0800 (15 hours). llmenv + .venv. CPU planning, H100 x 1 per trajectory. Run bash reproduction/u10_branch/period_dispatch.sh watch
+2026-12-17T22:04:02+08:00
+Add matched D9 1.05x / 0.70x probe after calibration best from previous sweep.
+5ec7a40ba3cbcb9c224acf73fed4e5fe9cc08bd472ca7db24bff569d90aea9ba  reproduction/u10_branch/period_dispatch.py
+2026-12-17T22:09:11.297771+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155153
+2026-12-17T22:09:25.776549+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 100 70 56 1 1 0
+Submitted batch job 155154
+2026-12-17T22:12:21.421127+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155178
+2026-12-17T22:12:55.543959+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 94 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 100 70 56 2 2 0
+Submitted batch job 155180
+2026-12-17T22:12:56.094018+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 101 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 100 70 56 4 2 0
+Submitted batch job 155181
+2026-12-17T22:12:56.584930+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 31 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 90 80 90 2 2 0
+Submitted batch job 155182
+2026-12-17T22:34:08+08:00 scontrol update JobId=155182 Partition=dev QOS=dev
+2026-12-17T22:34:08+08:00 scontrol update JobId=155180 Partition=dev QOS=dev
+2026-12-17T22:34:08+08:00 scontrol update JobId=155181 Partition=dev QOS=dev
+2026-12-17T22:34:08+08:00 scontrol update JobId=155154 Partition=dev QOS=dev
+2026-12-17T22:34:31.970349+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155308
+2026-12-17T22:34:56.490039+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 67 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 90 80 56 2 2 0
+Submitted batch job 155309
+2026-12-17T22:34:56.974767+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 74 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 100 70 113 2 2 0
+Submitted batch job 155310
+2026-12-17T22:34:57.618748+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 69 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 110 65 56 4 2 0
+Submitted batch job 155311
+2026-12-17T22:58:17.577025+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155452
+2026-12-17T22:58:29.566966+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 105 70 56 2 2 0
+Submitted batch job 155453
+2026-12-17T23:14:33+08:00 scontrol update JobId=155310 Partition=dev QOS=dev
+2026-12-17T23:50:33.772048+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155645
+2026-12-17T23:50:57.806201+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 124 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 100 70 45 2 2 0
+Submitted batch job 155649
+2026-12-17T23:52:08.906509+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155650
+2026-12-17T23:52:27.407498+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 43 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 100 70 56 1 1 0
+Submitted batch job 155651
+2026-12-17T23:52:27.858627+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 16 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 100 70 56 4 2 0
+Submitted batch job 155652
+2026-12-17T23:52:28.370548+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 41 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 100 70 113 2 2 0
+Submitted batch job 155653
+2026-12-18T00:14:19.396379+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155709
+2026-12-18T00:14:28.790633+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 139 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 8 100 70 72 2 2 0
+Submitted batch job 155710
+2026-12-18T00:15:54.504880+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155711
+2026-12-18T00:16:27.968555+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 124 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 100 70 135 4 2 0
+Submitted batch job 155721
+2026-12-18T00:19:12+08:00 scontrol update JobId=155653 Partition=dev QOS=dev
+2026-12-18T00:19:12+08:00 scontrol update JobId=155649 Partition=dev QOS=dev
+2026-12-18T00:19:12+08:00 scontrol update JobId=155710 Partition=dev QOS=dev
+2026-12-18T00:19:12+08:00 scontrol update JobId=155721 Partition=dev QOS=dev
+2026-12-18T00:25:24.765849+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155743
+2026-12-18T00:26:00.963641+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 124 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 120 55 45 4 2 0
+Submitted batch job 155750
+2026-12-18T00:27:52+08:00
+Adaptive single-factor follow-ups when D9 2D+2S beats 4D+2S at the same prefix
+a292a0ca71d1debf3a1fea4e26c5a308a0334b8e224d56de7e64213b4023c5b9  reproduction/u10_branch/period_dispatch.py
+2026-12-18T00:46:00.304019+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155799
+2026-12-18T00:46:32.564294+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 100 70 56 1 2 0
+Submitted batch job 155801
+2026-12-18T00:49:10.412722+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155808
+2026-12-18T00:49:29.883855+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 37 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 90 80 135 1 3 0
+Submitted batch job 155809
+2026-12-18T00:50:45.509930+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155811
+2026-12-18T00:50:59.690589+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 106 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 8 100 70 72 2 2 0
+Submitted batch job 155812
+2026-12-18T00:51:00.281718+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 98 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 100 70 45 2 2 0
+Submitted batch job 155813
+2026-12-18T00:51:00.885971+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 89 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 100 70 135 4 2 0
+Submitted batch job 155814
+2026-12-18T00:53:34+08:00
+Probe later starts conditional on better midpoint calibration NLL.
+0cd67e46b138238cff384e37b84a1ff41f58b631e9e197a7bd80961f594c94f0  reproduction/u10_branch/period_dispatch.py
+2026-12-18T01:22:26.414973+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155908
+2026-12-18T01:23:05.194543+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 37 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 90 80 135 1 1 0
+Submitted batch job 155912
+2026-12-18T01:33:31.699088+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 155940
+2026-12-18T01:34:01.985206+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 100 70 158 2 2 0
+Submitted batch job 155941
+2026-12-18T01:42:59+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+67dc9b4fa2714fe6c6a88335d89149a265c4db15746a3cce70a96bc12a0de1c0  reproduction/u10_branch/period_report.py
+963e00d231c24ec3f531f42c0fb16e349da754751822857563e6f1d2a74f517e  reproduction/u10_branch/period_report.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=5G -t 00:10:00 --no-requeue -o slurm-%j.out -J per-report /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_report.sh
+Submitted batch job 155986
+2026-12-18T01:49:22.095796+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156023
+2026-12-18T01:49:33.697075+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 37 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 90 80 135 6 1 0
+Submitted batch job 156027
+2026-12-18T02:03:37.432685+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156106
+2026-12-18T02:04:02.441558+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 105 70 113 2 2 0
+Submitted batch job 156107
+2026-12-18T02:09:57.651971+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156137
+2026-12-18T02:10:32.269913+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 124 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 110 60 135 4 2 0
+Submitted batch job 156138
+2026-12-18T02:16:17.855476+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156158
+2026-12-18T02:17:52.941439+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156162
+2026-12-18T02:18:01.873934+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 105 70 56 2 2 1
+Submitted batch job 156163
+2026-12-18T02:25:48.163049+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156212
+2026-12-18T02:26:02.461568+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 110 70 147 2 2 0
+Submitted batch job 156213
+2026-12-18T02:36:53.519784+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156269
+2026-12-18T02:37:04.095426+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 120 70 56 2 2 0
+Submitted batch job 156270
+2026-12-18T02:40:07+08:00
+Transfer 1D+2S and isolate WD after 1D+2S wins the fixed D9 contrast.
+b92b31e71be7ed5062014b2794bcd1e63680f36e4142ef9c2a0a9f929f0adaa2  reproduction/u10_branch/period_dispatch.py
+2026-12-18T02:57:28.939727+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156329
+2026-12-18T03:16:29.360353+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156365
+2026-12-18T03:17:03.473588+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 105 70 56 1 2 0
+Submitted batch job 156366
+2026-12-18T03:37:04.869817+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156403
+2026-12-18T03:48:10.453775+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156435
+2026-12-18T03:48:36.675498+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 105 80 56 2 2 0
+Submitted batch job 156436
+2026-12-18T04:07:10.920005+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156469
+2026-12-18T04:07:34.938736+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 105 60 56 2 2 0
+Submitted batch job 156470
+2026-12-18T04:11:56.155211+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156473
+2026-12-18T04:12:04.113717+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 110 70 147 2 2 1
+Submitted batch job 156474
+2026-12-18T04:12:04.677893+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 110 70 147 1 2 0
+Submitted batch job 156476
+2026-12-18T04:18:16.377492+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156486
+2026-12-18T04:18:34.024616+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 120 75 147 2 2 0
+Submitted batch job 156487
+2026-12-18T04:23:22+08:00
+Cross higher LR with a late start and test 1+1 vs 2+2 at fixed duty ratio
+393630fcf238757c7b3322b2468b78252d863f5f95c60c36732027fc9788ac7d  reproduction/u10_branch/period_dispatch.py
+2026-12-18T04:38:51.892913+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156518
+2026-12-18T04:59:27.374874+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156537
+2026-12-18T05:04:12.552488+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156539
+2026-12-18T05:04:34.889876+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 120 70 147 2 2 0
+Submitted batch job 156540
+2026-12-18T05:24:48.063859+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156572
+2026-12-18T05:45:23.640132+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156618
+2026-12-18T06:01:14.002631+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156646
+2026-12-18T06:01:20.816571+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 110 70 147 2 3 0
+Submitted batch job 156648
+2026-12-18T06:10:44.223925+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156659
+2026-12-18T06:10:50.471695+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 130 65 113 2 2 0
+Submitted batch job 156660
+2026-12-18T06:12:19.329326+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156665
+2026-12-18T06:12:25.170828+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 110 70 147 2 2 2
+Submitted batch job 156666
+2026-12-18T06:12:25.718504+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 110 70 147 1 2 1
+Submitted batch job 156667
+2026-12-18T06:13:54.406666+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156668
+2026-12-18T06:14:00.183204+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 120 70 113 2 2 0
+Submitted batch job 156669
+2026-12-18T06:34:29.983138+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156710
+2026-12-18T06:47:10.281416+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156731
+2026-12-18T06:47:36.196799+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 120 70 147 2 2 1
+Submitted batch job 156732
+2026-12-18T06:50:21+08:00
+Local interpolation for the two leading 2+2 configurations and WD contrast.
+a6745147349e530a14fedec51fda9e73d33f4d2e3e0ccbaaa6d2274d595996ee  reproduction/u10_branch/period_dispatch.py
+2026-12-18T07:07:45.732159+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156774
+2026-12-18T07:28:21.169588+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156855
+2026-12-18T07:35:33+08:00 restarting lightweight watch after reconnect. bash reproduction/u10_branch/period_dispatch.sh watch
+2026-12-18T07:45:04.168090+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156893
+2026-12-18T07:45:37.194677+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 110 70 147 2 3 1
+Submitted batch job 156896
+2026-12-18T07:54:34.636861+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156922
+2026-12-18T07:55:07.045892+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 130 65 113 2 2 1
+Submitted batch job 156923
+2026-12-18T07:55:07.518480+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 130 65 113 2 2 2
+Submitted batch job 156924
+2026-12-18T07:55:08.062712+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 130 65 113 1 2 0
+Submitted batch job 156925
+2026-12-18T07:57:26+08:00 scontrol update JobId=156923 Partition=dev QOS=dev
+2026-12-18T07:57:26+08:00 scontrol update JobId=156924 Partition=dev QOS=dev
+2026-12-18T07:57:26+08:00 scontrol update JobId=156925 Partition=dev QOS=dev
+2026-12-18T07:57:26+08:00 scontrol update JobId=156896 Partition=dev QOS=dev
+2026-12-18T07:57:44.751751+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156927
+2026-12-18T07:57:54+08:00
+Check high LR region and isolate WD and starting position for winning D9 1.30 / 0.65 configuration.
+b736cc2c58096b6c1a5665d18ae6c708a665d72ffdc5387886b262c02ec4b3d1  reproduction/u10_branch/period_dispatch.py
+2026-12-18T07:58:07+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+37e74f67b6e86b393500e6343c1b3ab69b19744a7a9e688fd1da02b924dbbc1d  reproduction/u10_branch/period_report.py
+963e00d231c24ec3f531f42c0fb16e349da754751822857563e6f1d2a74f517e  reproduction/u10_branch/period_report.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=5G -t 00:10:00 --no-requeue -o slurm-%j.out -J per-report /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_report.sh
+Submitted batch job 156929
+2026-12-18T07:58:07.152227+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 130 65 113 2 3 0
+Submitted batch job 156930
+2026-12-18T07:59:07+08:00 scontrol update JobId=156930 Partition=dev QOS=dev
+2026-12-18T08:18:20.182871+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156970
+2026-12-18T08:29:25.450459+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 156996
+2026-12-18T08:29:38.051252+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 110 70 147 1 1 0
+Submitted batch job 156997
+2026-12-18T08:33:38+08:00
+Spill up to one trial into project scratch after reserving restart and pack capacity. Include same setting on D10.
+8bf1034bb1d8c5381c4597a3a3bc5c7b60163e4dd44e3b09b6429cfbc2639e9a  reproduction/u10_branch/period_dispatch.py
+2026-12-18T08:33:45+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157012
+2026-12-18T08:34:08.591506+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 140 60 113 2 2 0
+Submitted batch job 157015
+2026-12-18T08:34:56+08:00 scontrol update JobId=157015 Partition=dev QOS=dev
+2026-12-18T09:39:07.547090+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157096
+2026-12-18T09:39:44.728100+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 130 65 113 1 2 1
+Submitted batch job 157097
+2026-12-18T09:39:45.163025+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 130 65 113 1 2 2
+Submitted batch job 157098
+2026-12-18T09:40:42.848979+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157102
+2026-12-18T09:41:08.567545+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 130 65 113 2 3 1
+Submitted batch job 157103
+2026-12-18T09:41:09.641056+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 124 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 135 60 90 2 3 0
+Submitted batch job 157104
+2026-12-18T09:41:54+08:00 scontrol update JobId=157098 Partition=dev QOS=dev
+2026-12-18T09:41:55+08:00 scontrol update JobId=157103 Partition=dev QOS=dev
+2026-12-18T09:41:55+08:00 scontrol update JobId=157104 Partition=dev QOS=dev
+2026-12-18T09:42:18.283474+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157105
+2026-12-18T09:42:38.882675+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 128 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 130 65 113 2 3 2
+Submitted batch job 157106
+2026-12-18T09:42:46+08:00 scontrol update JobId=157106 Partition=dev QOS=dev
+2026-12-18T09:43:00+08:00
+149baf65e5f941028f46678a1ff4df40cd3d7ac7912fab279ae054ead9628a76  reproduction/u10_branch/period_dispatch.py
+D9 observed max 6354s, reserve 120 min. Interpolate LR and test start for 2+3. Short D10 controls only for 2+3/2+2/1+2.
+2026-12-18T10:15:34.824743+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157143
+2026-12-18T10:15:43.813709+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 119 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 115 70 147 2 2 0
+Submitted batch job 157144
+2026-12-18T10:17:26+08:00
+26d0cb905b19701e42d0722058e2983c0b5d0b0b14a79a9cbce5477dad34ceb4  reproduction/u10_branch/period_dispatch.py
+Calibration 1.40 x .60 2+2 slightly ahead of 1.30 x .65 2+3. Cross peaks and period.
+2026-12-18T10:18:44.931780+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157148
+2026-12-18T10:18:52.094318+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 119 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 9 140 60 113 2 3 0
+Submitted batch job 157149
+2026-12-18T11:20:31.286565+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157171
+2026-12-18T11:20:43.236611+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 37 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 90 80 135 2 3 0
+Submitted batch job 157172
+2026-12-18T11:22:06.391947+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157173
+2026-12-18T11:22:16.364759+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 37 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 90 80 135 2 2 0
+Submitted batch job 157174
+2026-12-18T11:23:41.512060+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157175
+2026-12-18T11:23:51.712326+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 37 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 90 80 135 1 2 0
+Submitted batch job 157176
+2026-12-18T11:25:16.597836+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157177
+2026-12-18T11:25:25.799413+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 66 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 90 80 90 2 3 0
+Submitted batch job 157178
+2026-12-18T11:25:26.328395+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 66 --deadline=2026-12-18T12:36:00 -J period15 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period15.sh trial 10 90 80 90 1 2 0
+Submitted batch job 157179
+2026-12-18T11:26:39+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+ffe78213c79746a4dc3644da2b712b32565d53f062dd6d6f261414f05e159c5c  reproduction/u10_branch/period_report.py
+963e00d231c24ec3f531f42c0fb16e349da754751822857563e6f1d2a74f517e  reproduction/u10_branch/period_report.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=5G -t 00:05:00 --no-requeue -o slurm-%j.out -J per-report /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_report.sh preview
+Submitted batch job 157180
+2026-12-18T11:47:27.192676+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157197
+2026-12-18T11:49:02.296401+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157198
+2026-12-18T11:50:37.431845+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157199
+2026-12-18T12:00:07.688919+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157214
+2026-12-18T12:03:17.801878+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157218
+2026-12-18T12:15:58.136451+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --deadline=2026-12-18T12:40:00 -J per-plan -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_dispatch.sh advance
+Submitted batch job 157224
+2026-12-18T12:17:13+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+88714390e1577307eb3dfacf0173f7db79f73d59fcac1c9e1795d145b2370711  reproduction/u10_branch/period_report.py
+963e00d231c24ec3f531f42c0fb16e349da754751822857563e6f1d2a74f517e  reproduction/u10_branch/period_report.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=5G -t 00:05:00 --no-requeue -o slurm-%j.out -J per-report /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_report.sh final
+Submitted batch job 157226

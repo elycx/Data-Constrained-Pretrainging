@@ -1,0 +1,34 @@
+[
+  {
+    "job": "99413",
+    "role": "D9/D10 noncentral groups, redirected"
+  },
+  {
+    "job": "101719",
+    "role": "remaining 14 groups",
+    "cmd": [
+      "sbatch",
+      "--parsable",
+      "-p",
+      "gpu",
+      "--qos=normal",
+      "-N1",
+      "-n1",
+      "-c8",
+      "--mem=48G",
+      "--gres=gpu:h100:1",
+      "--no-requeue",
+      "-t",
+      "06:00:00",
+      "--array=0-13%8",
+      "-J",
+      "u10-allcuts",
+      "-o",
+      "slurm-%A_%a.out",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/u10_trunk/dense_batch.sh"
+    ],
+    "time": "2026-12-15T00:27:21.302766+08:00"
+  }
+]

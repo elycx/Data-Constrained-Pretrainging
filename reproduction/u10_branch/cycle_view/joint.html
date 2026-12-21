@@ -1,0 +1,13 @@
+<section class="panel" id="joint" hidden>
+<div class="row"><h2>q = 1 · 五参数联合搜索</h2>
+<div class="tabs" id="jointTabs"><button data-id="u10">10M · 10¹⁸</button><button data-id="u20">20M · 10¹⁸</button><button data-id="half">10M · 5×10¹⁷</button><button data-id="double" hidden>20M · 2×10¹⁸</button><button data-id="triple" hidden>20M · 3×10¹⁸</button></div>
+<span class="label" id="jointCount"></span></div>
+<p class="details">按校准 NLL 升序排列。LR 为 Muon 主矩阵组峰值，WD 为峰值。每轮取快照，全量联合拟合，权重大于 10⁻¹⁰ 计为有效。选择作业编号查看对应的调度与权重。</p>
+<p class="info" id="jointLead"></p>
+<div class="scroll"><table><thead><tr><th>作业</th><th>N / M</th><th>主矩阵 LR</th><th>峰值 WD</th><th>A</th><th>y</th><th>decay 数</th><th>有效 / 全部</th><th>校准 NLL</th><th>验证 NLL</th><th>状态</th></tr></thead><tbody id="jointRows"></tbody></table></div>
+<div class="row cap"><h3 id="jointHead"></h3><div class="legend"><span><i style="background:#00796b"></i>decay</span><span><i style="background:#7357bb"></i>stable</span><span><i style="background:#82929b"></i>含 warmup 的前缀</span></div></div>
+<p class="details" id="jointExplain"></p>
+<div class="plot" tabindex="0" id="jointPlot" aria-label="各快照权重和逐轮调度，按左右方向键查看"></div>
+<p class="note" id="jointHover" aria-live="polite"></p>
+<div class="legend cap" id="jointDownloads" hidden><a href="/starts/joint_scores.csv">配置和分数 CSV ↓</a><a href="/starts/joint_snapshots.csv">逐轮权重 CSV ↓</a><a href="/starts/joint_paired.csv">配对区间 CSV ↓</a></div>
+</section>

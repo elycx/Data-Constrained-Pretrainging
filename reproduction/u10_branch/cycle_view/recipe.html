@@ -1,0 +1,17 @@
+<section class="panel" id="recipe" hidden>
+<div class="row"><h2>q = 1 · 给定 U、C、N 选参数</h2><span id="recStatus" class="label"></span></div>
+<p class="details">固定训练数据量和计算预算后，先算可训练轮数 R，再估计 y、A 和实际峰值。主矩阵 LR 是 Muon 参数组的峰值，未含矩阵形状修正。脚本值为 peak_lr。已有充分对照时优先参考实测结果。N 不含输入 embedding。</p>
+<div class="row cap"><div class="tools" id="recInputs">
+<label>U（百万 token）<input id="recU" type="number" min="0.1" max="10000" step="any" value="10"></label>
+<label>C（× 10¹⁸ FLOPs）<input id="recC" type="number" min="0.001" max="10000" step="any" value="1"></label>
+<label>模型大小<select id="recD"></select></label>
+<label id="recCustom" hidden>N（百万）<input id="recN" type="number" min="1" max="10000" step="any" value="70"></label>
+</div><div class="tools"><label>跳转到已测组合<select id="recPreset" aria-label="已测组合"></select></label></div></div>
+<div class="scroll"><table><thead><tr><th>来源</th><th>y</th><th>A</th><th>主矩阵 LR</th><th>峰值 WD</th><th>脚本 peak_lr</th><th>Embedding LR</th><th>输出头 LR</th><th>验证 NLL</th></tr></thead><tbody id="recBody"></tbody></table></div>
+<p class="info" id="recNotes" aria-live="polite"></p>
+<p class="details" id="recFormula"></p>
+<details class="cap"><summary style="cursor:pointer;color:var(--teal)">拟合与留出测试</summary>
+<p class="details">53 条完整的线性频率训练覆盖 15 个 (U, C, N) 组合。7 个组合测了多个候选，6 个比较过不同的 LR 或 WD。每组按校准 NLL 选出一个实测配置。对 y、A、按基线归一化后的 LR 和 WD 对数 分别加权拟合。权重为该参数在组内不同取值数减一后开方，固定不变的参数权重为零。</p>
+<p class="details">按整档 (U,C) 留出，并在留出组内找离拟合值最近的已测配置。7 组命中 5 组，平均验证 NLL 相对校准获选者高 0.001975。若留出 10M / 10¹⁸，D9 损失达 0.012375。仅用 C/U 也能命中 5 组，尚无法独立确认 N 的作用。120 轮为经验分界。超过 120 轮且调过 LR、WD 的只有 D9 的一组长训练。</p></details>
+<div class="legend cap" id="recFiles"><a href="/starts/fit_cells.csv">实测与拟合 CSV ↓</a><a href="/starts/fit_observations.csv">训练记录 CSV ↓</a><a href="/starts/fit_folds.csv">留出明细 CSV ↓</a><a href="/starts/fit_cv.csv">方法对比 CSV ↓</a></div>
+</section>

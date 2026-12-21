@@ -1,0 +1,165 @@
+2026-12-17T11:59:09+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+llmenv + .venv torch 2.14.0+cu130, SDPA, H100, logs relative to submission directory
+a7f2e9e7432036be1c22745164446b3f8c0644be7910917f45dc58bdf506b5f5  reproduction/outputs/u10_branch/tune30/design.json
+b1d246219e790f8be950d3a1e8bfadc07b4f59dab3804af5c8811080da67b77b  reproduction/u10_branch/tune30.py
+b6ab59f93573785c4fc4003f734943a9e421f335de714ef63184e0095dba6930  reproduction/u10_branch/tune30.sh
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 03:20:00 -J u10-hp30 --array=0-7%6 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh initial
+Submitted batch job 151232
+2026-12-17T12:00:14+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+llmenv + .venv torch 2.14.0+cu130, SDPA, H100, logs relative to submission directory
+a7f2e9e7432036be1c22745164446b3f8c0644be7910917f45dc58bdf506b5f5  reproduction/outputs/u10_branch/tune30/design.json
+b1d246219e790f8be950d3a1e8bfadc07b4f59dab3804af5c8811080da67b77b  reproduction/u10_branch/tune30.py
+b6ab59f93573785c4fc4003f734943a9e421f335de714ef63184e0095dba6930  reproduction/u10_branch/tune30.sh
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 02:52:00 -J u10-hp30local -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 10 95 75
+Submitted batch job 151242
+2026-12-17T12:00:42+08:00
+scontrol update JobId=151232_0 Partition=dev QOS=dev
+scontrol update JobId=151232_1 Partition=dev QOS=dev
+scontrol update JobId=151232_2 Partition=dev QOS=dev
+2026-12-17T12:05:19+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+ff5d0089342549e73710c0aa5567026cf6c23a202b0274d8dcbbfcd2145a94a8  reproduction/u10_branch/tune30_control.py
+6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04  reproduction/u10_branch/tune30_control.sh
+llmenv + .venv, CPU only
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c2 --mem=4G -J hp30-ctrl -t 00:15:00 --dependency=afterany:151232:151242 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_control.sh advance
+Submitted batch job 151275
+2026-12-17T12:55:29+08:00
+scontrol update JobId=151232 ArrayTaskThrottle=8
+2026-12-17T13:54:40.811411+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c8 --mem=64G --gres=gpu:h100:1 -J u10-hp30 -t 116 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 10 100 70 0
+Submitted batch job 151862
+{'tune30_control.py': 'ff5d0089342549e73710c0aa5567026cf6c23a202b0274d8dcbbfcd2145a94a8', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+2026-12-17T13:54:40.887745+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c8 --mem=64G --gres=gpu:h100:1 -J u10-hp30 -t 126 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 9 90 80 0
+Submitted batch job 151863
+{'tune30_control.py': 'ff5d0089342549e73710c0aa5567026cf6c23a202b0274d8dcbbfcd2145a94a8', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+2026-12-17T13:54:40.962425+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c8 --mem=64G --gres=gpu:h100:1 -J u10-hp30 -t 116 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 11 90 80 0
+Submitted batch job 151864
+{'tune30_control.py': 'ff5d0089342549e73710c0aa5567026cf6c23a202b0274d8dcbbfcd2145a94a8', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+2026-12-17T13:54:41.020366+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c8 --mem=64G --gres=gpu:h100:1 -J u10-hp30 -t 116 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 10 95 75 0
+Submitted batch job 151865
+{'tune30_control.py': 'ff5d0089342549e73710c0aa5567026cf6c23a202b0274d8dcbbfcd2145a94a8', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+scontrol update JobId=151275 Dependency=afterany:151232:151862:151863:151864:151865
+2026-12-17T14:59:53.173867+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c8 --mem=64G --gres=gpu:h100:1 -J u10-hp30 -t 205 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 8 100 70 0
+Submitted batch job 152290
+{'tune30_control.py': 'ff5d0089342549e73710c0aa5567026cf6c23a202b0274d8dcbbfcd2145a94a8', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+scontrol update JobId=151275 Dependency=afterany:151232:151862:151863:151864:151865:152290
+2026-12-17T15:00:22+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+d9b7b5f7f7ceacbbb21b27344868c1941a6b77038e81b5866a3856643cc0462f  reproduction/u10_branch/tune30_audit.py
+18df5e64166df303acf24f440dfec0f6d446b90a6d1f9ad1116de593bc78ef79  reproduction/u10_branch/tune30_audit.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=5G -t 00:15:00 --no-requeue -o slurm-%j.out -J hp30-audit /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_audit.sh d9_lr100_wd070_s0
+Submitted batch job 152310
+2026-12-17T15:01:23+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+8f6b102dcd4b0253857f0e49cddedfb4bf51155bd75b1e3a41b4646856d9ce9d  reproduction/u10_branch/tune30_matched.py
+0fb7405f7b8195942ed6a8b8b59335a5549f40849272c0acfbdb18eacce66fba  reproduction/u10_branch/tune30_matched.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c6 --mem=32G -t 00:40:00 --no-requeue -o slurm-%j.out -J hp30-match /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_matched.sh d9_lr100_wd070_s0
+Submitted batch job 152313
+2026-12-17T15:08:16+08:00
+Controller prioritizes a second seed after early D8 trial
+5e7db030859f3b994d3959d4b888a64ae0f41919e87daabe9606e613042858dc  reproduction/u10_branch/tune30_control.py
+2026-12-17T18:19:52+08:00
+3a31feffd4021eb366ad19aa84c6268f9e142b7e7974c62e5d5ec072698c3821  reproduction/u10_branch/tune30_control.py
+bash reproduction/u10_branch/tune30_control.sh freeze 151275
+scancel --signal=USR1 --batch 151275
+2026-12-17T18:19:56.036588+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c8 --mem=64G --gres=gpu:h100:1 -J u10-hp30 -t 38 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 8 100 70 0
+Submitted batch job 153657
+{'tune30_control.py': '3a31feffd4021eb366ad19aa84c6268f9e142b7e7974c62e5d5ec072698c3821', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+2026-12-17T18:19:56.754520+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c2 --mem=4G -J hp30-ctrl -t 00:15:00 --dependency=afterany:153657 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_control.sh advance
+Submitted batch job 153658
+{'tune30_control.py': '3a31feffd4021eb366ad19aa84c6268f9e142b7e7974c62e5d5ec072698c3821', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+2026-12-17T18:20:30+08:00
+2d94146004f7520ec3b7a24cc9506f732bda82be6bf25830611f1614bcd41a23  reproduction/u10_branch/tune30_control.py
+bd3d4e4c76533e7e946e5df413684c7ccb7f000940032e4611656e04b5b15dac  reproduction/u10_branch/tune30_observe.sh
+bash reproduction/u10_branch/tune30_observe.sh
+2026-12-17T18:42:31+08:00
+bash reproduction/u10_branch/tune30_control.sh freeze 153658
+2026-12-17T18:42:37.630789+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c8 --mem=64G --gres=gpu:h100:1 -J u10-hp30 -t 172 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 9 100 70 1
+Submitted batch job 153833
+{'tune30_control.py': '2d94146004f7520ec3b7a24cc9506f732bda82be6bf25830611f1614bcd41a23', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+2026-12-17T18:42:38.171055+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c8 --mem=64G --gres=gpu:h100:1 -J u10-hp30 -t 196 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 8 85 90 0
+Submitted batch job 153834
+{'tune30_control.py': '2d94146004f7520ec3b7a24cc9506f732bda82be6bf25830611f1614bcd41a23', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+2026-12-17T18:42:38.727345+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c2 --mem=4G -J hp30-ctrl -t 00:15:00 --dependency=afterany:153833:153834 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_control.sh advance
+Submitted batch job 153835
+{'tune30_control.py': '2d94146004f7520ec3b7a24cc9506f732bda82be6bf25830611f1614bcd41a23', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+2026-12-17T19:06:22.355041
+scancel --state=PENDING 153834
+Highest-ranked D9 follow-up; single-factor LR with current calibration winner, D8 calibration deficit >0.018
+2026-12-17T19:06:22.374927+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c8 --mem=64G --gres=gpu:h100:1 -J u10-hp30 -t 172 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 9 105 70 0
+Submitted batch job 153960
+{'tune30_control.py': '2d94146004f7520ec3b7a24cc9506f732bda82be6bf25830611f1614bcd41a23', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+scontrol update JobId=153835 Dependency=afterany:153833:153960
+2026-12-17T19:06:31+08:00
+b502708b2d5cc04b510b3ed45f9ab6f09dfcca30429413f6af58ae769a1507ef  reproduction/u10_branch/tune30_control.py
+2026-12-17T19:06:39+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+d9b7b5f7f7ceacbbb21b27344868c1941a6b77038e81b5866a3856643cc0462f  reproduction/u10_branch/tune30_audit.py
+18df5e64166df303acf24f440dfec0f6d446b90a6d1f9ad1116de593bc78ef79  reproduction/u10_branch/tune30_audit.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=5G -t 00:15:00 --no-requeue --dependency=afterok:153833:153960 --kill-on-invalid-dep=yes -o slurm-%j.out -J hp30-audit /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_audit.sh d9_lr100_wd070_s1 d9_lr105_wd070_s0
+Submitted batch job 153961
+2026-12-17T21:05:01+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+76d5d5017566374f46aa21668c395bd5695d24e254ea3efec3758ce0235693a2  reproduction/u10_branch/tune30_m2.py
+6dda41580dd05ffb797b883401aba2430c82a47d94c21bea93f1d3a906662e82  reproduction/u10_branch/tune30_m2.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c6 --mem=20G -t 00:25:00 --no-requeue -o slurm-%j.out -J hp30-m2 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_m2.sh
+Submitted batch job 154729
+2026-12-17T21:05:32+08:00
+6a82f7ad456cc30f355ed74817cfbbbf850f6c75b39fb38ef415dacedd362111  reproduction/u10_branch/tune30_matched.py
+f31d7489c662b6ddcf00175813a35629f71c4014508f03c8e1442a3c3aefeeb1  reproduction/u10_branch/tune30_control.py
+9bb30ecd228038891b0b17e83f2686573f62ce6d62f6f44e26d0f7e8e48e1929  reproduction/u10_branch/tune30_audit.py
+Use all_114_joint_simplex for scores and paired intervals. Earlier comparisons archived in previous_scoring.
+2026-12-17T21:05:32+08:00
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c6 --mem=24G -t 00:20:00 --no-requeue --dependency=afterok:154729 --kill-on-invalid-dep=yes -o slurm-%j.out -J hp-joint-matched /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_matched.sh d9_lr100_wd070_s0
+Submitted batch job 154730
+2026-12-17T21:05:32+08:00
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c6 --mem=24G -t 00:20:00 --no-requeue --dependency=afterok:154729 --kill-on-invalid-dep=yes -o slurm-%j.out -J hp-joint-audit /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_audit.sh d9_lr100_wd070_s0
+Submitted batch job 154731
+2026-12-17T21:07:46+08:00
+43f755deaf9aef7a3c3fb55457b4e4d3c17c6c751639d6174b068815d8a99bd8  reproduction/u10_branch/tune30_matched.py
+scancel --signal=USR1 --batch 154730
+2026-12-17T21:32:25.626676+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c8 --mem=64G --gres=gpu:h100:1 -J u10-hp30 -t 55 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30.sh trial 9 105 70 0
+Submitted batch job 154885
+{'tune30_control.py': 'f31d7489c662b6ddcf00175813a35629f71c4014508f03c8e1442a3c3aefeeb1', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+2026-12-17T21:32:26.161479+08:00
+sbatch -p gpu --qos=normal -N1 -n1 --no-requeue -o slurm-%j.out -c2 --mem=4G -J hp30-ctrl -t 00:15:00 --dependency=afterany:154885 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_control.sh advance
+Submitted batch job 154886
+{'tune30_control.py': 'f31d7489c662b6ddcf00175813a35629f71c4014508f03c8e1442a3c3aefeeb1', 'tune30_control.sh': '6eccf75fcc983c24f0508a4d9dc71ba8a33e43a0fa3b37dd0ef932bb28a4cc04'}
+2026-12-17T21:32:35+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+9bb30ecd228038891b0b17e83f2686573f62ce6d62f6f44e26d0f7e8e48e1929  reproduction/u10_branch/tune30_audit.py
+18df5e64166df303acf24f440dfec0f6d446b90a6d1f9ad1116de593bc78ef79  reproduction/u10_branch/tune30_audit.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=5G -t 00:15:00 --no-requeue --dependency=afterok:154885 --kill-on-invalid-dep=yes -o slurm-%j.out -J hp30-audit /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_audit.sh d9_lr100_wd070_s1 d9_lr105_wd070_s0
+Submitted batch job 154887
+2026-12-17T22:00:37+08:00
+bash reproduction/u10_branch/tune30_control.sh freeze 154886
+2026-12-17T22:03:48+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43f755deaf9aef7a3c3fb55457b4e4d3c17c6c751639d6174b068815d8a99bd8  reproduction/u10_branch/tune30_matched.py
+0fb7405f7b8195942ed6a8b8b59335a5549f40849272c0acfbdb18eacce66fba  reproduction/u10_branch/tune30_matched.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c6 --mem=32G -t 00:25:00 --no-requeue -o slurm-%j.out -J hp30-match /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/tune30_matched.sh d9_lr105_wd070_s0
+Submitted batch job 155111

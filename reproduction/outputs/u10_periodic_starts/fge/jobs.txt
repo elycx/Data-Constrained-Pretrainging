@@ -1,0 +1,19 @@
+2026-12-19T01:49:50+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+b75e9fcd4c457122a1d81a5c074cce993bbfe5e1075501dfd573398cd21aa8d0  reproduction/u10_branch/fge.py
+f0b151f5c5777dc484d26c85fc90200d366fab09fe450c8eabc9cf7157c5d82e  reproduction/u10_branch/fge.sh
+14c02180932660ef028afb7837a65ed900ad5dbbf9af7fd9c8521c9a987c92e9  reproduction/u10_branch/period_starts.py
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+8ace5db1608c2b27e3b1f642cd53571978342c238c5ddbe11cc9596506118196  reproduction/u10_trunk/worker.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+llmenv + .venv H100 Slurm
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -t 92 --no-requeue -o slurm-%j.out -J fge40 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/fge.sh train
+Submitted batch job 158236
+2026-12-19T01:50:36+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+ed498aeb663557baf0098cb1b7e775ae737b24b32589b627cc0b92aa46dc5995  reproduction/u10_branch/fge_report.py
+0191c220682c1d738c165cfd09b9857e6bcd124e95ebe94eb2d38a9ef9a46e32  reproduction/u10_branch/fge_report.sh
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+llmenv + .venv CPU Slurm
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --dependency=afterok:158236 --kill-on-invalid-dep=yes -o slurm-%j.out -J fge-stats /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/fge_report.sh report
+Submitted batch job 158245

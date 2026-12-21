@@ -1,0 +1,8 @@
+Sat Dec 19 19:32:58 CST 2026
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+b1003447a6b751fe9867af77e1180dfb979b8d547a3d621e790def2b04e16084  reproduction/u10_branch/power_next_report.py
+3be8ca7f65bf1c056347ff2631ba8f0b9b97b671989147089fb434e598329f52  reproduction/u10_branch/power_next_report.sh
+8349042ac3bbf6b2fb9a3a4c5cb8c28d0a4a52b2dcaa37bf1cd41a0c2f1c7af9  reproduction/u10_branch/power_next.py
+llmenv + .venv
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue -J pw2-report -o slurm-%j.out --dependency=afterany:161606:161607:161608:161609:161610:161611:161612 /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/power_next_report.sh report 
+Submitted batch job 161613

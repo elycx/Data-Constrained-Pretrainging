@@ -1,0 +1,22 @@
+2026-12-16T21:20:23+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+llmenv + .venv, torch 2.14.0+cu130 SDPA. Logs below relative to working directory.
+b168155250f8f745f41be1d6d6f368d5bd9368bb2fa6c86f7f1439eb87d435df  reproduction/outputs/u10_branch/cycles/design.json
+b38580960fbdd332f0abbf50a58fe656f8446092b411227920086b70675da83d  reproduction/u10_branch/cycles.py
+3af4e17454577292d29dc53349614c439181975ab75c8ab64b85a49105a922c8  reproduction/u10_branch/cycles.sh
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:10:00 -J u10-cycles --array=0-2 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/cycles.sh train
+Submitted batch job 139774
+2026-12-16T21:21:38+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+llmenv + .venv CPU only
+b168155250f8f745f41be1d6d6f368d5bd9368bb2fa6c86f7f1439eb87d435df  reproduction/outputs/u10_branch/cycles/design.json
+2723299a13084b906c994916bd8344d1a99fe1109149bb5de0db2a6a9ac12798  reproduction/u10_branch/cycles_score.py
+a72fbdd5329fff84fe54975712ccd3864e98c2382023a32b29aa7d5206c6fb39  reproduction/u10_branch/length_score.py
+bfae78f84ba9a4324e25afc79f17be08f7d60f496a8547ee6661812899b6ced6  reproduction/u10_branch/ablation_score.py
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=48G --no-requeue -t 01:00:00 -J u10-cyc-score --dependency=afterok:139774 --kill-on-invalid-dep=yes -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/cycles.sh score
+Submitted batch job 139780

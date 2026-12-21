@@ -1,0 +1,84 @@
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+247046f569b30559d1beef3eb02501cd215b68d299f7cc6ef254391791581fa9  reproduction/u10_branch/period_decay.py
+9c7238049d128ebb57397d521ad592ec0f09754accb34abd4fd57e2262b4c4e1  reproduction/u10_branch/period_decay.sh
+llmenv + .venv H100 SDPA llm, Slurm logs in project root slurm-%j.out
+2026-12-18T12:57:51+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 72 --no-requeue -J dcy-prefix -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay.sh prefix
+Submitted batch job 157306
+2026-12-18T12:57:59+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 75 --no-requeue --dependency=afterok:157306 --kill-on-invalid-dep=yes -J dcy-0 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay.sh 0
+Submitted batch job 157307
+2026-12-18T12:57:59+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 75 --no-requeue --dependency=afterok:157306 --kill-on-invalid-dep=yes -J dcy-1 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay.sh 1
+Submitted batch job 157308
+2026-12-18T12:57:59+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 75 --no-requeue --dependency=afterok:157306 --kill-on-invalid-dep=yes -J dcy-2 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay.sh 2
+Submitted batch job 157309
+2026-12-18T12:57:59+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 75 --no-requeue --dependency=afterok:157306 --kill-on-invalid-dep=yes -J dcy-3 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay.sh 3
+Submitted batch job 157310
+2026-12-18T12:57:59+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 75 --no-requeue --dependency=afterok:157306 --kill-on-invalid-dep=yes -J dcy-4 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay.sh 4
+Submitted batch job 157311
+2026-12-18T12:57:59+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 75 --no-requeue --dependency=afterok:157306 --kill-on-invalid-dep=yes -J dcy-5 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay.sh 5
+Submitted batch job 157312
+2026-12-18T13:50:44+08:00 scontrol hold 157311 (pending comparison choice)
+2026-12-18T13:52:38+08:00
+9d0af8de1cb6d277563230f65b86a4670b4aef4b893a2f96a0532c87886a7615  reproduction/u10_branch/period_decay_control.py
+896b4f1873a9388187900b6e4842b668759cf71ced831be81955c6deaede87a5  reproduction/u10_branch/period_decay_control.sh
+Same prefix control, llmenv + .venv H100 SDPA
+2026-12-18T13:52:38+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 75 --no-requeue -J dcy-control -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay_control.sh control
+Submitted batch job 157335
+2026-12-18T13:52:38+08:00 scancel 157311 (6+2 pending; replaced by matched 2+3)
+2026-12-18T15:41:45+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+bf8eee3fb2f8f19745f9661058cdbc5dfb9496db3759b795019ba6f57825ee40  reproduction/u10_branch/period_decay_report.py
+defe54a97898d1466097ec0ad9264c289f14ec97d680292bcfcab5d284e9e86a  reproduction/u10_branch/period_decay_report.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=5G -t 00:05:00 --no-requeue --dependency=afterok:157309:157310:157312:157335 --kill-on-invalid-dep=yes -o slurm-%j.out -J dcy-report /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay_report.sh final
+Submitted batch job 157362
+2026-12-18T16:28:52+08:00 scontrol update JobId=157335 Partition=dev QOS=dev TimeLimit=53
+2026-12-18T16:28:52+08:00 scontrol update JobId=157312 Partition=dev QOS=dev TimeLimit=53
+2026-12-18T16:35:30+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+83cc9897f837256ad34fdb7a4b085ec755e552a503244b84fe841f2a8c4db6e8  reproduction/u10_branch/period_decay_weights.py
+52e5cf015d6d6063bb759e9d8a92f6b132e6256f45ba908fd6bcdf374987cf85  reproduction/u10_branch/period_decay_weights.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue -o slurm-%j.out -J dcy-weights /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay_weights.sh partial
+Submitted batch job 157407
+2026-12-18T16:36:36+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+dcebf2b6b867fc79e735e266a5261898238ba5a24651c4a1298e482cac4be453  reproduction/u10_branch/period_decay_weights.py
+52e5cf015d6d6063bb759e9d8a92f6b132e6256f45ba908fd6bcdf374987cf85  reproduction/u10_branch/period_decay_weights.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue -o slurm-%j.out -J dcy-weights /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay_weights.sh partial
+Submitted batch job 157408
+2026-12-18T16:47:10+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+83ca483b3f73f942f61bd0762519c46ad41b85c352e87f1900b06d2f63998d61  reproduction/u10_branch/cycle_view/plot.py
+abc72827ffb989d7d4488385378d290ef23a00d2bd133e48ded30158b12e13c4  reproduction/u10_branch/cycle_view/plot.sh
+02d3c55076ecbbb99b18ebae597974f4d25ffe1c9056cd5694722d67e3df35a3  reproduction/u10_branch/cycle_view/serve.py
+11b0a0dd37f0b64aa69a571e4b9f15c14fce99bde13ed328a9346d4ecd5661d9  reproduction/u10_branch/cycle_view/index.html
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue -o slurm-%j.out -J dcy-plot /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/cycle_view/plot.sh
+Submitted batch job 157417
+2026-12-18T16:47:23+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+83ca483b3f73f942f61bd0762519c46ad41b85c352e87f1900b06d2f63998d61  reproduction/u10_branch/cycle_view/plot.py
+abc72827ffb989d7d4488385378d290ef23a00d2bd133e48ded30158b12e13c4  reproduction/u10_branch/cycle_view/plot.sh
+02d3c55076ecbbb99b18ebae597974f4d25ffe1c9056cd5694722d67e3df35a3  reproduction/u10_branch/cycle_view/serve.py
+11b0a0dd37f0b64aa69a571e4b9f15c14fce99bde13ed328a9346d4ecd5661d9  reproduction/u10_branch/cycle_view/index.html
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --dependency=afterok:157312:157335 --kill-on-invalid-dep=yes -o slurm-%j.out -J dcy-plot /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/cycle_view/plot.sh
+Submitted batch job 157418
+2026-12-18T16:47:23+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+dcebf2b6b867fc79e735e266a5261898238ba5a24651c4a1298e482cac4be453  reproduction/u10_branch/period_decay_weights.py
+52e5cf015d6d6063bb759e9d8a92f6b132e6256f45ba908fd6bcdf374987cf85  reproduction/u10_branch/period_decay_weights.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --dependency=afterok:157312:157335 --kill-on-invalid-dep=yes -o slurm-%j.out -J dcy-weights /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_decay_weights.sh final
+Submitted batch job 157419

@@ -1,0 +1,8 @@
+2026-12-16T13:57:44+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+a997c3484697cb58fb94ac705942d689976c1ba650133750b3df64635f9fba86  reproduction/outputs/paper_u10_c1e18/diagnostics/stable.sh
+a31d8026ed620b97d7e9e8680d5c38524604bfa3072d240fab977255f8d9adcc  reproduction/outputs/paper_u10_c1e18/diagnostics/stable.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+llmenv + .venv, CPU only, log slurm-%A_%a.out
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=14G -t 00:18:00 --array=0-1 -J u20-stable-ablation -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/outputs/paper_u10_c1e18/diagnostics/stable.sh 
+Submitted batch job 133392

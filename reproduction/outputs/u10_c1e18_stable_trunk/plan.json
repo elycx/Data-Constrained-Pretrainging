@@ -1,0 +1,135 @@
+{
+  "U": 10000000,
+  "C": 1000000000000000000,
+  "arch": {
+    "depth": 13,
+    "N": 149839872,
+    "row_flops": 2066530172928,
+    "decode_flops": 357800115
+  },
+  "rows": 483902,
+  "actual_flops": 999998083740205056,
+  "whole": 99,
+  "leading": 485,
+  "rows_per_epoch": 4883,
+  "transfer_epochs": 99.099328,
+  "base_elr": 0.9410003490038586,
+  "base_wd": 3.2335509592379594,
+  "base_lr_multiplier": 0.29101144867239737,
+  "seed": 0,
+  "batch": 30,
+  "warmup_updates": 200,
+  "groups": [
+    {
+      "index": 0,
+      "lr": 0.6,
+      "wd": 0.5,
+      "id": "lr060_wd050"
+    },
+    {
+      "index": 1,
+      "lr": 0.6,
+      "wd": 1.0,
+      "id": "lr060_wd100"
+    },
+    {
+      "index": 2,
+      "lr": 0.6,
+      "wd": 1.5,
+      "id": "lr060_wd150"
+    },
+    {
+      "index": 3,
+      "lr": 0.8,
+      "wd": 0.5,
+      "id": "lr080_wd050"
+    },
+    {
+      "index": 4,
+      "lr": 0.8,
+      "wd": 1.0,
+      "id": "lr080_wd100"
+    },
+    {
+      "index": 5,
+      "lr": 0.8,
+      "wd": 1.5,
+      "id": "lr080_wd150"
+    },
+    {
+      "index": 6,
+      "lr": 1.0,
+      "wd": 0.5,
+      "id": "lr100_wd050"
+    },
+    {
+      "index": 7,
+      "lr": 1.0,
+      "wd": 1.0,
+      "id": "lr100_wd100"
+    },
+    {
+      "index": 8,
+      "lr": 1.0,
+      "wd": 1.5,
+      "id": "lr100_wd150"
+    }
+  ],
+  "arms": [
+    {
+      "suffix_fraction": 0.25,
+      "actual_fraction": 0.2528466609017145,
+      "first": 60,
+      "last": 79,
+      "k": 20,
+      "trunk_rows": 386242
+    },
+    {
+      "suffix_fraction": 0.5,
+      "actual_fraction": 0.49924867472417844,
+      "first": 34,
+      "last": 66,
+      "k": 33,
+      "trunk_rows": 322763
+    },
+    {
+      "suffix_fraction": 0.75,
+      "actual_fraction": 0.7355603695627224,
+      "first": 16,
+      "last": 57,
+      "k": 42,
+      "trunk_rows": 278816
+    }
+  ],
+  "data": {
+    "train": {
+      "tokens": 10000000,
+      "sha256": "deab2e5b33060f932ec6d741d9f340af9f7defaff243efd50b8d1e1bc9adefde"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "torch": "2.14.0+cu130",
+  "git": "571e367fc84ec1e52e6fbb2f57a8af64df316626",
+  "source_sha256": {
+    "reproduction/u10_trunk/plan.py": "d467f3c1a958a37822afc2784e9eec059b63b0c3869b5c7c79a247b1e9ebddf7",
+    "reproduction/u10_trunk/worker.py": "8ace5db1608c2b27e3b1f642cd53571978342c238c5ddbe11cc9596506118196",
+    "reproduction/u10_trunk/run.sh": "e2d660722ceccd839c42f234e810440abd563b92b99fa05da29bef492806e10b",
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+    "reproduction/cim_high/cim_train.py": "fde36796106027e09782893a55f55e5399dc88a71a2ce65d3c4705b19a191075",
+    "reproduction/cycle_grid/runtime.py": "286c318f321fac95bd31bc1f0220b83e4de194b030507a997ca4338703cf9e23",
+    "reproduction/cycle_budget_1e18.py": "8b2ec75211b68aeb6de683731e8c5564d29cdd096f29c854499ff938c24cf907",
+    "reproduction/cycle30_search/macro_worker.py": "fbb2cb86e36c35288bca239e2f944bcb2335e10c3b6160c94f9b689459619fbe",
+    "reproduction/cim_fine/cim_select.py": "1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db"
+  },
+  "schedule": "200-update linear warmup; stable LR = peak, stable WD = .85*peak; linear branch LR peak to .08*peak, WD .70*peak to peak. Full optimizer/model/RNG inherited and restored. First optimizer step of each branch uses its peak LR, last its floor.",
+  "accounting": "Each arm uses trunk_rows plus one complete epoch for each endpoint. Train an identical main path only once per LR/WD; score only the suffix anchors of its own arm.",
+  "objective": "All decay endpoints; simplex weights and schedule selected on calibration, report validation NLL."
+}

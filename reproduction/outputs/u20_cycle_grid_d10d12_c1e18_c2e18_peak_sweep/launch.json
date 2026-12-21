@@ -1,0 +1,21 @@
+{
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "git_commit": "571e367fc84ec1e52e6fbb2f57a8af64df316626",
+  "environment": "llmenv + project .venv",
+  "plan_sha256": "efaadf74b467964f776348dc5aed1f282e367e3f9b7d2de4a47660018211eb7e",
+  "gate_job": 71315,
+  "gate_command": "sbatch --parsable -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -p gpu --qos=normal -t 00:30:00 --time-min=00:12:00 -o slurm-%j.out -J cycle-grid-gate /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_grid.sh gate",
+  "reused_gate_sha256": "2074347b7a276ff586738727bdb5325134aa6fe17642e6b0b7f207cd2b3d7282",
+  "worker_source_sha256": {
+    "reproduction/cycle_grid/__init__.py": "e8d3e911f888305ae15c0f857a60653e095cc8d65b2177b80325ab9cc4f70eae",
+    "reproduction/cycle_grid/plan.py": "712a5cf51b9db32dcf187eeaa3eef74583e8417e349a84b5b85b3ef29bab7c48",
+    "reproduction/cycle_grid/report.py": "2d7c1829a2fb2d3403495dc903e4b366c6cc06c3ded8663c325f6e92f0c8c820",
+    "reproduction/cycle_grid/runtime.py": "2e303cd8e74b84e6e4116e17b846bc13f9446bf65153134bb88937423412ebe1",
+    "reproduction/cycle_grid/score.py": "6dfa84be6c0d36e9ddd940393714574f17bb83970b2a69a325c6ec3311ab5869",
+    "reproduction/cycle_grid/watch.py": "78b5578a28e9c15ac5acc8b0248e650e2758a0aa66a63cc52636af25fa044e30",
+    "reproduction/slurm/cycle_grid.sh": "44461a4468d95fe411480c1dbe4e4dc34d43cbfab3dbbbb098c93b0360250ceb"
+  },
+  "controller_job": 78866,
+  "controller_command": "sbatch --hold --parsable -N1 -n1 -c2 --mem=8G -p dev --qos=dev -t 08:00:00 --export=ALL,CYCLE_GRID_VARIANT=peak_sweep -o slurm-%j.out -J cycle-grid-peak-control /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_grid.sh watch",
+  "controller_log": "slurm-78866.out"
+}

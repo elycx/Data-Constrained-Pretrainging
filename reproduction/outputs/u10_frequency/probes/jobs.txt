@@ -1,0 +1,19 @@
+2026-12-19T05:48:27+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+c5e3b68a676c776d2dbd0dc2a138d3ad28694a623c61e720bf0ae5b5e768f690  reproduction/u10_branch/frequency.py
+fd99d6dc656cbfc323dd2a4a4af792b0229d9be3b62aacdbfa88745e2c9729d8  reproduction/u10_branch/frequency.sh
+9352705ee3d954212cd31428c21c09df8b52397791bea6faba50d78f1074573b  reproduction/u10_branch/frequency_probe.py
+b422074cdc974ac34c5affc1b7a9629fa92942a917dd57dac60d1b09c03d8574  reproduction/u10_branch/frequency_probe.sh
+llmenv + .venv Slurm H100. Development check, every step; partial only.
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -t 35 --no-requeue -J fdebug-0-140 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/frequency_probe.sh 0 9 140 60 0
+Submitted batch job 159139
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -t 35 --no-requeue -J fdebug-0-155 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/frequency_probe.sh 0 9 155 55 0
+Submitted batch job 159140
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -t 35 --no-requeue -J fdebug-1-140 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/frequency_probe.sh 1 9 140 60 0
+Submitted batch job 159141
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -t 35 --no-requeue -J fdebug-1-155 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/frequency_probe.sh 1 9 155 55 0
+Submitted batch job 159142
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -t 35 --no-requeue -J fdebug-2-140 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/frequency_probe.sh 2 9 140 60 0
+Submitted batch job 159143
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -t 35 --no-requeue -J fdebug-2-155 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/frequency_probe.sh 2 9 155 55 0
+Submitted batch job 159144

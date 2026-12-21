@@ -1,0 +1,38 @@
+2026-12-17T01:03:18+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+llmenv + .venv, logs relative to submission directory.
+b6c23cf5d2093901ad900786a963602ad7aad49000b652c27fe7990a03382f69  reproduction/u10_branch/suffix.py
+9867a74962cafc58c429c31a839a36b4a21fa57584f0ad476ad379c52128e9eb  reproduction/u10_branch/suffix_extend.py
+5747329cdab3e5bff9c9591cef5ffa06df20b6f93d821217c3ed9dafe4dab621  reproduction/u10_branch/suffix_full.py
+2539b1940c095edd948cc057fcb81352e14b333ab426634b515e928da5d67b3c  reproduction/u10_branch/suffix_score.py
+57682d448b9acddab8225e5ae67d428dfe156e6910e0b9c033b5c29163f4a592  reproduction/u10_branch/suffix.sh
+6f3a8ef5b8c7c222be09f9caa7bdd054537775824036b3a8f3166b6409d645e3  reproduction/u10_branch/suffix_extend.sh
+573727673f7453a5ae49d3d343079996c0d3317bacc7907750a5712486cb60fd  reproduction/u10_branch/suffix_full.sh
+c5528caf3695b0f98a8d136b36565f856bb11b5f20327cdeb62a2caeca7c9c32  reproduction/u10_branch/suffix_score.sh
+b38580960fbdd332f0abbf50a58fe656f8446092b411227920086b70675da83d  reproduction/u10_branch/cycles.py
+2723299a13084b906c994916bd8344d1a99fe1109149bb5de0db2a6a9ac12798  reproduction/u10_branch/cycles_score.py
+bfae78f84ba9a4324e25afc79f17be08f7d60f496a8547ee6661812899b6ced6  reproduction/u10_branch/ablation_score.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+sbatch -p gpu --qos=normal -N1 -n1 -c1 --mem=2G --no-requeue -t 00:15:00 -J suffix-check -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_extend.sh smoke
+Submitted batch job 143043
+2026-12-17T01:03:49+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+llmenv + .venv, logs relative to submission directory.
+b6c23cf5d2093901ad900786a963602ad7aad49000b652c27fe7990a03382f69  reproduction/u10_branch/suffix.py
+9867a74962cafc58c429c31a839a36b4a21fa57584f0ad476ad379c52128e9eb  reproduction/u10_branch/suffix_extend.py
+5747329cdab3e5bff9c9591cef5ffa06df20b6f93d821217c3ed9dafe4dab621  reproduction/u10_branch/suffix_full.py
+2539b1940c095edd948cc057fcb81352e14b333ab426634b515e928da5d67b3c  reproduction/u10_branch/suffix_score.py
+57682d448b9acddab8225e5ae67d428dfe156e6910e0b9c033b5c29163f4a592  reproduction/u10_branch/suffix.sh
+6f3a8ef5b8c7c222be09f9caa7bdd054537775824036b3a8f3166b6409d645e3  reproduction/u10_branch/suffix_extend.sh
+573727673f7453a5ae49d3d343079996c0d3317bacc7907750a5712486cb60fd  reproduction/u10_branch/suffix_full.sh
+c5528caf3695b0f98a8d136b36565f856bb11b5f20327cdeb62a2caeca7c9c32  reproduction/u10_branch/suffix_score.sh
+b38580960fbdd332f0abbf50a58fe656f8446092b411227920086b70675da83d  reproduction/u10_branch/cycles.py
+2723299a13084b906c994916bd8344d1a99fe1109149bb5de0db2a6a9ac12798  reproduction/u10_branch/cycles_score.py
+bfae78f84ba9a4324e25afc79f17be08f7d60f496a8547ee6661812899b6ced6  reproduction/u10_branch/ablation_score.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+sbatch -p gpu --qos=normal -N1 -n1 -c1 --mem=2G --no-requeue -t 00:15:00 -J u10-cycles-gate --dependency=afterok:141474 --kill-on-invalid-dep=yes -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_extend.sh gate
+Submitted batch job 143051

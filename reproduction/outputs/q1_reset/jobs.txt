@@ -1,0 +1,25 @@
+2026-12-21T14:20:50+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+dc6f53292055988c7e13ec4fa45ccbf724378620701fc350cf061512e03d289c  reproduction/u10_branch/q1_reset.py
+654c646bd35d6bccf07c16c697bcc551ad8be2ce9b0214251d48fe4cd956c02e  reproduction/u10_branch/q1_reset_score.py
+7d9d827354beb7e09d179bd0af93f64deeec30cd09a92f210d29540c86634515  reproduction/u10_branch/q1_reset.sh
+bb9a88b9df72f93e4dafb39222e1a8d35e433341e7c09d21ec7420577e55320a  reproduction/u10_branch/q1_pair_train.py
+c094d717679bca37142661e2889e90bfa642845ae83f977b287c1a86e8836d5d  reproduction/u10_branch/q1_pair.py
+2c4df93452f9d3ce22149594fc698cc0a5c05d82d86f042778d55a64e3ddfd0d  reproduction/u10_branch/q1_joint.py
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+8ace5db1608c2b27e3b1f642cd53571978342c238c5ddbe11cc9596506118196  reproduction/u10_trunk/worker.py
+286c318f321fac95bd31bc1f0220b83e4de194b030507a997ca4338703cf9e23  reproduction/cycle_grid/runtime.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb  upstream/train.py
+ca8cf5257387743eaeb380077e5b43a8b79f0abebe25b5bf368928bec9a2b722  reproduction/outputs/q1_reset/plan.json
+llmenv + .venv | torch 2.14.0+cu130 numpy 2.5.3 scipy 1.18.1 triton 3.8.0 | H100 BF16 torch.compile
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 02:10:00 --no-requeue -J q1_reset -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/q1_reset.sh train 
+Submitted batch job 167086
+/mnt/oss/user/xcyle/project/slurm-167086.out
+2026-12-21T14:22:15+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+96ae58470d6a1f71fdd9b5a6665256100e3c2bc48e1b917d44edf077919c3464  reproduction/u10_branch/q1_reset_report.py
+CPU only .venv standard library
+sbatch -p dev --qos=dev -N1 -n1 -c1 --mem=2G -t 00:04:00 --dependency=afterok:167086 --kill-on-invalid-dep=yes -J q1_reset_report -o slurm-%j.out /cfs/software/slurm/session.sbatch /mnt/oss/user/xcyle/project/.venv/bin/python reproduction/u10_branch/q1_reset_report.py 167086 
+Submitted batch job 167087
+/mnt/oss/user/xcyle/project/slurm-167087.out

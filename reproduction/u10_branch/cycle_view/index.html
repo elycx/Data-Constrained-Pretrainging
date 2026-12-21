@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周期权重分布 · U10M</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#162f35;--muted:#597074;--faint:#75878c;--line:#dde5e4;--teal:#00786b;--dim:#87c6b8;--blue:#5974a1;--sand:#bd691b;--light:#e9f5f0;--paper:#f5f7f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+button,select,a{font:inherit;color:inherit}button,select{cursor:pointer}a{text-decoration:none}button{background:none;border:0;padding:0}button:focus-visible,a:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #19988c;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.7px;line-height:1.35}h2{font-size:17px;letter-spacing:-.2px}strong{font-weight:650}
+.wrap{width:min(1290px,94%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.row,.logo,.tools,.legend,.inline,.title{display:flex;align-items:center}
+.row{justify-content:space-between;gap:14px;flex-wrap:wrap}
+header .row{min-height:63px}.logo{gap:10px;font-weight:650;font-size:15px}
+.logo svg{width:30px;height:30px}.sep{color:#c7d0cf;margin:0 4px}.meta{font-size:13px;font-weight:450;color:var(--muted)}
+.tools{gap:16px}.download{border:1px solid #ccd7d4;background:#fff;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:7px;font-size:13px;font-weight:550}.download:hover{background:#eff6f3}.download svg{width:15px}
+#state{color:var(--muted);font-size:12px;display:flex;gap:7px;align-items:center}#state:before{content:"";width:7px;height:7px;background:#1f9f77;border-radius:50%;box-shadow:0 0 0 3px #e6f5f0}
+#state.off:before{background:#bf843b;box-shadow:none}
+main{padding:28px 0 36px}.heading{margin:0 0 21px}
+.subtitle,.quiet{color:var(--muted);font-size:13px}.subtitle{margin-top:6px;letter-spacing:.1px}
+.tabs{display:inline-flex;gap:3px;padding:4px;background:#e6ecea;border-radius:9px;font-size:13px}
+.tabs button{color:#516768;padding:7px 15px;border-radius:6px;font-weight:550}
+.tabs [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #0c363015}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #253d3503}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 306px}
+.graph{padding:21px 23px 13px;min-width:0}
+.title{gap:12px;flex-wrap:wrap}
+select{background:#fff;border:1px solid #d4dfdc;border-radius:7px;padding:6px 9px;font-size:13px;color:var(--ink)}
+.graph .quiet{margin:9px 0 2px}.legend{gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}.dot{width:10px;height:10px;background:var(--teal);border-radius:2px}.tail{background:repeating-linear-gradient(135deg,#cc8036,#cc8036 2px,#f8e2c4 2px,#f8e2c4 4px)}
+.dash{width:17px;border-top:1.5px dashed #6a8196}
+#plot{width:100%;height:257px;outline-offset:0;user-select:none;position:relative}#plot svg{display:block;width:100%;height:100%;overflow:visible}
+#axis{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding-left:6px;gap:8px}
+#axis span:first-child{font-weight:500}
+aside{background:#f8fbf9;border-left:1px solid var(--line);padding:24px 23px;border-radius:0 13px 13px 0}
+.kicker{font-size:12px;color:var(--muted)}.big{font-size:34px;letter-spacing:-.9px;line-height:1.25;font-weight:620;color:#006f62}
+#cycleNo{font-size:15px;font-weight:600}.highlight{background:#def1e9;color:#126654;border-radius:5px;padding:3px 8px;font-weight:550;font-size:12px}
+.highlight.partial{color:#935419;background:#f8e8d1}.number{display:flex;align-items:baseline;gap:10px;margin:9px 0 2px}
+.divider{border-top:1px solid var(--line);padding-top:14px;margin-top:15px}
+#members{display:grid;gap:5px;margin-top:9px;max-height:170px;overflow:auto}
+.member{display:grid;grid-template-columns:70px 1fr 57px;align-items:center;gap:8px;font-size:12px;min-height:15px}
+.track{background:#e2ebe7;height:7px;border-radius:2px;overflow:hidden}.track div{height:100%;background:var(--teal)}
+.member span:last-child{text-align:right}.member span:first-child{color:#566c70}
+#insight{margin:15px 0 18px;display:flex;gap:11px;align-items:flex-start;font-size:14px;color:#385b56;background:#e6f2ed;border-radius:9px;padding:13px 17px}
+#insight b{color:#006858}#insight svg{flex:none;margin-top:2px}
+.comparison{padding:21px 23px 11px}.compare-head{margin-bottom:14px}.compare-head .quiet{margin-top:4px}
+.line{display:grid;grid-template-columns:110px minmax(250px,1fr) 86px 86px 86px 92px 92px;align-items:center;gap:14px;min-width:900px}
+#matrix{overflow-x:auto;padding-bottom:3px}
+.line>span:not(:first-child){text-align:right}.line>span:nth-child(2){text-align:left}
+.colheads{font-size:12px;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:#f6f8f7;border-radius:5px}
+.entry{position:relative;width:100%;text-align:left;border-bottom:1px solid #e9efec;padding:7px 12px;font-size:13px;min-height:61px}
+.entry:last-child{border-bottom:none}.entry:hover{background:#f7faf8}.entry[aria-pressed=true]{background:#eff8f4;box-shadow:inset 3px 0 var(--teal)}
+.entry:focus-visible{outline-offset:-2px}.name{display:flex;align-items:center;gap:8px}.name b{font-size:16px}
+.name small{font-size:11px;font-weight:500;background:#edf1f6;color:#546987;padding:2px 6px;border-radius:4px}.name small.new{background:#e1f1ea;color:#176d5c}
+.spark{display:block;width:100%;height:46px}.spark svg{display:block;width:100%;height:100%}
+#pending{font-size:12px;color:var(--muted);margin:8px 0 5px}
+.notes{margin:16px 2px 0;color:var(--muted);font-size:12px;line-height:1.85}
+summary{cursor:pointer;font-size:13px;font-weight:550;color:var(--ink)}
+.notes p{margin:6px 0}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) 245px}aside,.graph{padding:17px}.heading{gap:12px}.legend{gap:10px}.wrap{width:95%}}
+@media(max-width:780px){.hero{display:block}aside{border-left:0;border-top:1px solid var(--line);border-radius:0 0 13px 13px}.meta,.sep{display:none}h1{font-size:24px}.wrap{width:94%}.heading{margin-bottom:15px}main{padding-top:20px}.tools{gap:11px}.tabs button{padding:6px 10px}#plot{height:220px}.comparison,.graph{padding:15px}#axis span:last-child{display:none}.legend{font-size:11px}.comparison .quiet{font-size:12px}.download{padding:6px 9px}#state{font-size:11px}.logo{font-size:13px;gap:6px}.logo svg{width:24px}.line{min-width:765px;gap:9px;grid-template-columns:82px minmax(168px,1fr) 75px 75px 75px 80px 85px}.line>span:first-child{position:sticky;left:0;background:inherit;z-index:1}.entry{background:white}.entry .name{padding:5px 0}#insight{font-size:13px}}
+#nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:13px;color:var(--teal);font-weight:600;margin:0 0 12px}
+#nav[hidden]{display:none}#nav a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<!--MIDDLE_REPORT-->
+<header id="archive"><div class="wrap row">
+<div class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#00786b"/><path d="M7 8v16M13 14v10M19 17v7M25 11v13" stroke="white" stroke-width="3.5"/></svg>快照分析<span class="sep">/</span><span class="meta">无分叉周期训练</span></div>
+<div class="tools"><span id="state"></span><a class="download" id="download" download="cycles.csv" href="cycles.csv"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1v9m-3.5-3.5L8 10l3.5-3.5M2 10v4h12v-4"/></svg>导出 CSV</a></div>
+</div></header>
+<main class="wrap">
+<div id="nav" hidden><a id="switch"></a></div>
+<div class="row heading"><div><h1>周期权重分布</h1><p class="subtitle">U = 10M　 C = 10¹⁸　 D9　 主矩阵 LR 0.023160　 WD 2.396893　 起点 50%　 seed 0</p></div>
+<div class="tabs" aria-label="显示单位"><button id="raw" aria-pressed="true">总权重占比</button><button id="ratio" aria-pressed="false">相对周期均值</button></div></div>
+<section class="panel hero"><div class="graph">
+<div class="row"><div class="title"><h2>单组分布</h2><select id="pick" aria-label="训练配置"></select></div>
+<div class="legend"><span><i class="dot"></i>完整周期</span><span><i class="dot tail"></i>末尾残段</span><span><i class="dash"></i>完整周期均值</span></div></div>
+<p class="quiet" id="desc"></p>
+<div id="plot" tabindex="0" role="group" aria-label="周期权重柱状图，可用左右方向键检查各周期"></div>
+<div id="axis"><span id="axislabel"></span><span>悬停查看 · 点击锁定 · ← → 切换周期</span></div>
+</div><aside aria-label="周期明细">
+<div class="row"><span id="cycleNo"></span><span class="highlight" id="badge"></span></div>
+<div class="number"><span class="big" id="big"></span><span class="quiet" id="other"></span></div>
+<div class="kicker" id="range"></div>
+<div class="divider"><div class="row"><strong>周期内各快照</strong><span class="kicker">占全部权重</span></div>
+<div id="members"></div></div>
+</aside></section>
+<div id="insight"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="#00786b" fill="none"/><path d="M9 5v2m0 1.5V13" stroke="#00786b" stroke-width="1.7"/></svg><div id="finding"></div></div>
+<section class="panel comparison"><div class="row compare-head"><div><h2>各配置对照</h2><p class="quiet">点击一行查看上图。横向对齐后缀的 113 轮训练进度，柱宽表示实际轮数。</p></div>
+<select id="scale" aria-label="对照图纵轴范围"><option value="same">统一纵轴</option><option value="each">各行独立纵轴</option></select></div>
+<div id="matrix"><div class="line colheads"><span>n + m</span><span id="matrixLabel"></span><span>前缀占比</span><span>首周期</span><span>完整均值</span><span title="权重大于 1e-10 的快照数 / 总候选数">快照数</span><span>验证 NLL</span></div><div id="lines"></div></div>
+<div id="pending"></div></section>
+<details class="notes" open><summary>计算口径与比较范围</summary>
+<p>前 113 个快照来自 warmup + stable 前缀。自第 114 个快照起，依次将 n 个 decay 和 m 个 stable 的系数相加。总权重占比以 226 个快照的系数总和为分母，前缀不计入任何周期。橙色斜纹保留末尾未完成的周期，计算均值时排除它。</p>
+<p>相对周期均值 = 该周期权重 ÷ 本配置所有完整周期的平均权重。D1、D2 等表示该周期内第几次 decay，S1、S2 等表示第几次 stable。每行快照数为权重大于 1e-10 的数量 / 参与拟合的总数。所有权重均来自校准集上的全量联合拟合，图中未按阈值删减。</p>
+<p>本轮各组从同一份重建的 113.248 轮前缀继续训练。上一轮的前缀使用相同超参数，预测有数值差异。4+0 表示连续 decay，图中每 4 轮分成一组以便阅读。</p>
+</details></main>
+<script>
+'use strict';
+let data=/*DATA*/null, csv=/*CSV*/null;
+const $=id=>document.getElementById(id);
+const pct=x=>(x*100).toFixed(2)+'%', times=x=>x.toFixed(2)+'×';
+let selected=location.hash.slice(1)||'new-2-3',relative=false,locked=0,active=0,pinned=false;
+const ready=()=>data.filter(s=>s.ready),current=()=>ready().find(x=>x.id===selected)||ready()[0];
+const value=c=>relative?c.ratio:c.mass*100;
+const axisMax=x=>{const max=Math.max(...x.cycles.map(value));let step=relative ? .5 : max>16 ? 4 : 2;return Math.ceil(max*1.04/step)*step};
+
+const metric=(s,c)=>relative?times(c.ratio):pct(c.mass);
+
+const mode=location.protocol==='file:';
+const starts=data[0].id.startsWith('prefix-');
+if(!mode){
+ $('nav').hidden=false;
+ $('switch').textContent=starts?'← 查看固定起点的 n + m 对照':'查看 2+3 的不同起点 →';
+ $('switch').href=starts?'/':'/starts/#archive';
+ $('nav').insertAdjacentHTML('afterbegin',starts?'<a href="#middle">↑ 中段 stable 新旧对比</a>':'<a href="/starts/">40% 中段 stable · 新旧权重对比 →</a>');
+ if(starts) $('nav').insertAdjacentHTML('beforeend','<a href="validation_starts.png">30% / 40% / 50% 全程验证曲线 ↗</a><a href="validation_starts.pdf" download>下载 PDF</a><a href="validation_starts.csv" download>逐轮 NLL 数据 ↓</a><a href="validation_curve.png">仅看 30% 与 40% ↗</a>');
+}
+if(starts){
+ document.title='中段 stable 与 2+3 起点对照 · U10M';
+ if(location.hash.startsWith('#prefix-')) requestAnimationFrame(()=>$('archive').scrollIntoView());
+ document.querySelector('h1').textContent='2+3 的起点对照';
+ document.querySelector('.subtitle').textContent='U = 10M　 C = 10¹⁸　 D9　 主矩阵 LR 0.023160　 WD 2.396893　 seed 0';
+ document.querySelector('.compare-head .quiet').textContent='横轴对齐第 69 至 226 个快照，左侧留白表示仍处于稳定前缀。点击一行查看各周期。';
+ document.querySelector('.colheads span').textContent='n+m · 起点';
+ const notes=document.querySelectorAll('.notes p');
+ notes[0].textContent='第 68、90、113 个快照后开始重复 2 decay + 3 stable，分别对应约 30%、40%、50% 的训练进度。每根柱子是一个周期内所有快照的拟合系数之和，分母包括前缀。末尾不完整的周期标成橙色，计算均值时排除它。';
+ notes[2].textContent='30% 与 40% 沿用同一个 68.248 轮的模型和优化器状态。50% 是此前两次独立训练，旧版标有“旧”。模型和数据种子均为 0，前缀有浮点差异。';
+}
+function drawDetail(i){
+ const s=current(),c=s.cycles[i];active=i;document.getElementById('axis').lastElementChild.textContent=pinned?'再次点击解锁 · ← → 切换周期':'悬停查看 · 点击锁定 · ← → 切换周期';
+ $('plot').querySelectorAll('[data-cycle]').forEach(el=>{const k=+el.dataset.cycle;el.setAttribute('fill',s.cycles[k].full?(k===i?'#005e54':'#56ad9d'):'url(#stripe)'); el.setAttribute('stroke',k===i?'#153d40':'none')});
+ $('cycleNo').textContent='第 '+c.i+' / '+s.cycles.length+' 组';$('badge').textContent=c.full?(s.m?'完整周期':'连续 decay'):'末尾残段';$('badge').className='highlight'+(c.full?'':' partial');
+ $('big').textContent=metric(s,c);$('other').textContent=relative?'占比 '+pct(c.mass):'均值的 '+times(c.ratio);
+ $('range').textContent='快照 #'+c.first+' – #'+c.last+'　共 '+c.weights.length+' 个';
+ const max=Math.max(...c.weights);
+ $('members').innerHTML=c.weights.map((w,j)=>`<div class="member" title="权重 ${w.toPrecision(7)}"><span>#${c.first+j}　${j<s.n?'D'+(j+1):'S'+(j-s.n+1)}</span><div class="track"><div style="width:${max?w/max*100:0}%;background:${j<s.n?'#00786b':'#5974a1'}"></div></div><span>${w>0&&w<.00005?'&lt;0.005%':pct(w)}</span></div>`).join('');
+}
+function svgDefs(id){
+ return `<defs><pattern patternUnits="userSpaceOnUse" width="6" height="6" id="${id}"><rect width="6" height="6" fill="#fae6ce"/><path d="M-1 1L1 -1 M0 6L6 0 M5 7L7 5" stroke="#c67931" stroke-width="2.5"/></pattern></defs>`
+}
+function chart(){
+ const s=current(),W=$('plot').clientWidth,H=$('plot').clientHeight;
+ const l=41,r=5,t=20,b=26,pw=W-l-r,ph=H-t-b;
+ const N=s.cycles.length,dx=pw/N,top=axisMax(s);
+ const y=v=>t+ph*(1-v/top), gap=Math.min(9,Math.max(1.4,dx*.22));
+ let v=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" style="font-size:11px;fill:#627a80">${svgDefs('stripe')}`;
+ for(let j=0;j<=4;j++){
+  let z=top*j/4,yy=y(z);
+  v+=`<path d="M${l},${yy}h${pw}" stroke="#e2e9e7" stroke-width="1"/><text x="${l-6}" y="${yy+4}" text-anchor="end">${+z.toFixed(2)}${relative?'×':'%'}</text>`;
+ }
+ const step=Math.ceil(30/dx);
+ s.cycles.forEach((c,k)=>{
+   const x=l+k*dx,yy=y(value(c));
+   v+=`<rect x="${x+gap/2}" y="${yy}" width="${dx-gap}" height="${t+ph-yy}" rx="2" data-cycle="${k}" stroke-width="1.3"/>`;
+   if((k%step===0 && k<N-step)||k===N-1)v+=`<text x="${x+dx/2}" y="${H-6}" text-anchor="middle">${k+1}</text>`;
+ });
+ const avg=y(relative?1:s.avg*100);
+ v+=`<path d="M${l},${avg}h${pw}" stroke="#405e79" stroke-width="1.4" stroke-dasharray="5,4"/>`;
+ s.cycles.forEach((c,k)=>{v+=`<rect x="${l+k*dx}" y="${t}" width="${dx}" height="${ph}" fill="transparent" style="cursor:pointer" data-idx="${k}"/>`});
+ $('plot').innerHTML=v+'</svg>';
+ const el=$('plot');
+ el.onpointermove=e=>{if(!pinned&&e.pointerType==='mouse'&&e.target.hasAttribute('data-idx'))drawDetail(+e.target.dataset.idx)};
+ el.onpointerleave=()=>drawDetail(locked);
+ el.onclick=e=>{if(e.target.hasAttribute('data-idx')){const idx=+e.target.dataset.idx;pinned=!pinned||locked!==idx;locked=idx;drawDetail(locked)}};
+ el.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();locked=e.key==='Home'?0:e.key==='End'?N-1:Math.max(0,Math.min(N-1,active+(e.key==='ArrowLeft'?-1:1)));drawDetail(locked)}};
+ drawDetail(locked);
+ $('desc').textContent=(starts?'后缀 '+(226-s.start)+' 轮 · ':'')+s.full+' 个完整'+(s.m?'周期':'分组')+' + '+((226-s.start)%s.k)+' 轮残段 · 前缀 '+pct(s.prefix)+' · 后缀 '+pct(1-s.prefix);
+ $('axislabel').textContent=(s.m?'周期序号':'连续训练的分组序号')+'　 ·　 完整均值 '+pct(s.avg);
+ const full=s.cycles.filter(c=>c.full),first=full[0],last=full.at(-1),peak=full.reduce((a,b)=>a.mass>b.mass?a:b);
+ const mid=full.slice(Math.floor(full.length/3),Math.ceil(2*full.length/3));
+ const middle=mid.reduce((a,c)=>a+c.mass,0)/mid.length;
+ $('finding').innerHTML=`<b>${s.source} ${s.label}</b>　完整${s.m?'周期':'分组'}中，第 ${peak.i} 组权重最高，合计 <b>${pct(peak.mass)}</b>，是完整均值的 <b>${times(peak.ratio)}</b>。中段（第 ${mid[0].i}–${mid.at(-1).i} 组）平均 ${pct(middle)}，最后一个完整${s.m?'周期':'分组'}占 ${pct(last.mass)}。`;
+}
+function rows(){
+ const list=ready(),top=Math.max(...list.map(axisMax)),same=$('scale').value==='same';
+ $('matrixLabel').textContent='周期分布　'+(same?'0 – '+top+(relative?'×':'%'):'独立缩放');
+ $('lines').innerHTML=list.map((s,z)=>{
+   let ymax=same?top:axisMax(s);
+   const span=starts?158:113,unitWidth=565/span;
+   const rects=s.cycles.map(c=>{
+     const h=value(c)/ymax*44;
+     return `<rect x="${(c.first-227+span)*unitWidth+.6}" width="${(c.last-c.first+1)*unitWidth-1.2}" height="${h}" y="${45-h}" fill="${c.full?((s.source==='上轮'||s.start===113&&starts)?'#5974a1':'#1c8879'):'url(#end'+z+')'}" rx=".8"><title>第 ${c.i} 组 · #${c.first}–${c.last} · ${pct(c.mass)} · ${times(c.ratio)}</title></rect>`
+   }).join('');
+   return `<button class="line entry" data-id="${s.id}" aria-pressed="${selected===s.id}"><span class="name"><b>${s.label}</b><small class="${(s.source==='本轮'||s.start<113)?'new':''}">${s.source}</small></span><span class="spark"><svg viewBox="0 0 565 46" preserveAspectRatio="none">${svgDefs('end'+z)}<path d="M0 45H565" stroke="#d3dfdc"/>${rects}</svg></span><span>${pct(s.prefix)}</span><span>${metric(s,s.cycles[0])}</span><span>${pct(s.avg)}</span><span>${s.active} / 226</span><span>${s.nll.toFixed(6)}</span></button>`
+ }).join('');
+ $('lines').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{pick(btn.dataset.id);if($('plot').getBoundingClientRect().top<0)document.querySelector('.heading').scrollIntoView({behavior:'smooth'})});
+}
+function pick(id){
+ selected=id;locked=0;pinned=false;
+ $('pick').value=id;
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ chart();rows();
+}
+function display(){
+ const list=ready();selected=current().id;
+ $('pick').innerHTML=list.map(s=>`<option value="${s.id}">${s.source}　${s.label}${s.m===0?' 连续 decay':''}</option>`).join('');
+ $('pick').value=selected;
+ $('state').textContent=(mode?'离线数据':'已完成')+' '+list.length+' / '+data.length;
+ $('state').className='';
+ const missing=data.filter(x=>!x.ready);
+ $('pending').textContent=missing.length?('待出分　'+missing.map(s=>starts?s.source:s.label).join('、')+(mode?'':'　·　每 30 秒检查一次')):'全部配置已出分';
+ chart();rows();
+}
+$('pick').onchange=e=>pick(e.target.value);
+$('scale').onchange=rows;
+for(const key of ['raw','ratio'])$(key).onclick=()=>{
+ relative=key==='ratio';
+ $('raw').setAttribute('aria-pressed',String(!relative));$('ratio').setAttribute('aria-pressed',String(relative));
+ chart();rows()
+};
+if(mode)$('download').href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+display();
+new ResizeObserver(()=>chart()).observe($('plot'));
+if(!mode)setInterval(async()=>{
+ try{
+   const resp=await fetch('data.json',{cache:'no-store'});if(!resp.ok)throw Error();
+   const newer=await resp.json();
+   if(JSON.stringify(newer)!==JSON.stringify(data)||$('state').className){data=newer;display()}
+ }catch(e){$('state').className='off';$('state').textContent='刷新失败 · 已保留数据'}
+},30000);
+</script></body></html>

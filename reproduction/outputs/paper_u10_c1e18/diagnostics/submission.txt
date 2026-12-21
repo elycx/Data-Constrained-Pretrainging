@@ -1,0 +1,7 @@
+2026-12-16T13:56:45+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+1fdd5f7822fa6101086163f89702bdd45e55bd822d000c4a85ccbb41dee44c13  reproduction/outputs/paper_u10_c1e18/diagnostics/run.sh
+3aaa5a3577f46fd8c23526fad195bcc2f2c452b4f26220d632e54d44ae83bac4  reproduction/outputs/paper_u10_c1e18/diagnostics/compare.py
+llmenv + .venv, CPU only, log slurm-%j.out
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=6G -t 00:12:00 -J u10-seed-analysis /cfs/software/slurm/session.sbatch bash reproduction/outputs/paper_u10_c1e18/diagnostics/run.sh 
+Submitted batch job 133391

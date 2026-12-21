@@ -1,0 +1,21 @@
+Sun Dec 20 17:55:22 CST 2026
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+014905823f34184d8df6ff6be9e4713a3eade29fc125ca113988d3143106d941  reproduction/u10_branch/q08_report.sh
+c15e262a6bdbe187779bdc7afa287b44125876b51af2a35811e2f4ebb6a78747  reproduction/u10_branch/q08_report.py
+llmenv + .venv, logs slurm-%j.out
+sbatch -p dev --qos=dev -N1 -n1 -c2 --mem=4G -t 00:05:00 -J q08_report -o slurm-%j.out --dependency=afterany:164518:164519:164520:164521:164522:164523:164524:164525 reproduction/u10_branch/q08_report.sh report
+Submitted batch job 164526
+Sun Dec 20 19:40:42 CST 2026
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+014905823f34184d8df6ff6be9e4713a3eade29fc125ca113988d3143106d941  reproduction/u10_branch/q08_report.sh
+9888eabce5644c8c1e36e228ff4092e18308b837512e65f309fda5f6ff1b65eb  reproduction/u10_branch/q08_report.py
+llmenv + .venv, logs slurm-%j.out
+sbatch -p dev --qos=dev -N1 -n1 -c2 --mem=4G -t 00:05:00 -J q08_report -o slurm-%j.out --dependency=afterany:164852:164853:164854:164855 reproduction/u10_branch/q08_report.sh report
+Submitted batch job 164856
+Sun Dec 20 20:45:25 CST 2026
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+ac1fc7e59121d319afc301111af7c6a8eaea77b782b1b143eebdc7daa814dfe1  reproduction/u10_branch/q08_plot.sh
+a7bfabeb5972f926c3c83c0cf2d3968e757c50f9f93b86563314175fc6d54216  reproduction/u10_branch/q08_plot.py
+llmenv + .venv, logs slurm-%j.out
+sbatch -p dev --qos=dev -N1 -n1 -c2 --mem=4G -t 00:05:00 -J q08_plot -o slurm-%j.out --dependency=afterok:164856 --kill-on-invalid-dep=yes reproduction/u10_branch/q08_plot.sh report
+Submitted batch job 165007

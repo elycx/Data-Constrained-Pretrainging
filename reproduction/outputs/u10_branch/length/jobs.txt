@@ -1,0 +1,25 @@
+2026-12-16T18:11:13+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+llmenv + .venv, torch 2.14.0+cu130 SDPA. Logs below relative to working directory.
+c48764e3116d260e2e1aa6b12161cff9d9b840f14b9349dd70b91c8a8eed0472  reproduction/outputs/u10_branch/length/design.json
+e2ce8a9964d4950f35e727134214cfd3ab93643234883f9e28e1ed178276fd99  reproduction/u10_branch/length.py
+e9da2189653011b85464fa478b34472e5099f6dbff94a8afe34b237a01399b04  reproduction/u10_branch/length.sh
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:20:00 -J u10-length --array=0-4 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/length.sh train
+Submitted batch job 136859
+2026-12-16T18:12:44+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+llmenv + .venv, CPU only, logs /mnt/oss/user/xcyle/project/slurm-%j.out
+a72fbdd5329fff84fe54975712ccd3864e98c2382023a32b29aa7d5206c6fb39  reproduction/u10_branch/length_score.py
+bfae78f84ba9a4324e25afc79f17be08f7d60f496a8547ee6661812899b6ced6  reproduction/u10_branch/ablation_score.py
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=32G --no-requeue -t 00:35:00 -J u10-len-1 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/length.sh score 1
+Submitted batch job 136864
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=48G --no-requeue -t 01:10:00 -J u10-len-2 -o slurm-%j.out --dependency=afterok:136859_0:136859_1 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/length.sh score 2
+Submitted batch job 136865
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=48G --no-requeue -t 01:10:00 -J u10-len-3 -o slurm-%j.out --dependency=afterok:136859_2:136859_3:136859_4 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/length.sh score 3
+Submitted batch job 136866
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=4G --no-requeue -t 00:10:00 -J u10-len-summary -o slurm-%j.out --dependency=afterok:136864:136865:136866 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/length.sh report
+Submitted batch job 136867

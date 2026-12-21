@@ -1,0 +1,794 @@
+{
+  "groups": [
+    {
+      "depth": 9,
+      "N": 64806912,
+      "row_flops": 905166323712,
+      "decode_flops": 158092851,
+      "name": "d9-r62",
+      "target_prefix_flops": 550000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 62,
+      "prefix_rows": 605492,
+      "prefix_flops": 548070967677026304,
+      "transfer_epochs": 124,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 1104769,
+          "train_flops": 999999694280982528,
+          "cycles": 51
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 2209538,
+          "train_flops": 1999999388561965056,
+          "cycles": 164
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 4419077,
+          "train_flops": 3999999682290253824,
+          "cycles": 390
+        }
+      ],
+      "elr": 0.3805677556335985,
+      "wd": 1.4695130208772416,
+      "lr_multiplier": 0.2589754226243021,
+      "reuse_prefix": {
+        "path": "/mnt/oss/user/xcyle/project/reproduction/outputs/u20_d9_c2e18_cycle_m_comparison/peak_wd_probe/prefix.pt",
+        "size": 1677764957,
+        "sha256": "288875de133b17da96be69d58bceff01778a83f0c95200afc1c1423f19e642ce",
+        "identity": {
+          "plan_sha256": "b00a88148d16385dcb157fa50c94486154884878aa5303a32b1f66ac41a10474",
+          "source_sha256": "2b3dd1c29c4a578277f4993327c06cf0b8d13a2edf08cf57a2d3c8927fd53c30",
+          "original_precycle_sha256": "ee9d14d51804b4bf3515229013804f5ddada65c1f4c5af52ee14b5dc6f4e6c05",
+          "torch": "2.14.0+cu130",
+          "attention": "SDPA",
+          "stage": "prefix"
+        },
+        "completed": 2523
+      }
+    },
+    {
+      "depth": 10,
+      "N": 81346560,
+      "row_flops": 1132587909120,
+      "decode_flops": 196943731,
+      "name": "d10-r50",
+      "target_prefix_flops": 550000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 50,
+      "prefix_rows": 488300,
+      "prefix_flops": 553042676023296000,
+      "transfer_epochs": 100,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 882933,
+          "train_flops": 999999240363048960,
+          "cycles": 40
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 1765867,
+          "train_flops": 1999999613314007040,
+          "cycles": 130
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 3531734,
+          "train_flops": 3999999226628014080,
+          "cycles": 311
+        }
+      ],
+      "elr": 0.39466631872293984,
+      "wd": 1.3956775496455676,
+      "lr_multiplier": 0.28277757912145635
+    },
+    {
+      "depth": 11,
+      "N": 100835328,
+      "row_flops": 1398670884864,
+      "decode_flops": 242218355,
+      "name": "d11-r40",
+      "target_prefix_flops": 550000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 40,
+      "prefix_rows": 390640,
+      "prefix_flops": 546376794463272960,
+      "transfer_epochs": 80,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 714964,
+          "train_flops": 999999330525904896,
+          "cycles": 33
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 1429928,
+          "train_flops": 1999998661051809792,
+          "cycles": 106
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 2859857,
+          "train_flops": 3999998720774504448,
+          "cycles": 252
+        }
+      ],
+      "elr": 0.40749366626092354,
+      "wd": 1.311984461783127,
+      "lr_multiplier": 0.31059336305484603
+    },
+    {
+      "depth": 12,
+      "N": 123568128,
+      "row_flops": 1707030872064,
+      "decode_flops": 294505203,
+      "name": "d12-r33",
+      "target_prefix_flops": 550000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 33,
+      "prefix_rows": 322278,
+      "prefix_flops": 550138495387041792,
+      "transfer_epochs": 66,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 585812,
+          "train_flops": 999999169225555968,
+          "cycles": 26
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 1171624,
+          "train_flops": 1999998338451111936,
+          "cycles": 86
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 2343249,
+          "train_flops": 3999998383933095936,
+          "cycles": 206
+        }
+      ],
+      "elr": 0.42097085790006544,
+      "wd": 1.2528859879694585,
+      "lr_multiplier": 0.33600093060528935
+    },
+    {
+      "depth": 9,
+      "N": 64806912,
+      "row_flops": 905166323712,
+      "decode_flops": 158092851,
+      "name": "d9-r79",
+      "target_prefix_flops": 700000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 79,
+      "prefix_rows": 771514,
+      "prefix_flops": 698348491072339968,
+      "transfer_epochs": 158,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 1104769,
+          "train_flops": 999999694280982528,
+          "cycles": 34
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 2209538,
+          "train_flops": 1999999388561965056,
+          "cycles": 147
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 4419077,
+          "train_flops": 3999999682290253824,
+          "cycles": 373
+        }
+      ],
+      "elr": 0.3917867223889892,
+      "wd": 1.724363429655214,
+      "lr_multiplier": 0.22720658281840672
+    },
+    {
+      "depth": 10,
+      "N": 81346560,
+      "row_flops": 1132587909120,
+      "decode_flops": 196943731,
+      "name": "d10-r63",
+      "target_prefix_flops": 700000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 63,
+      "prefix_rows": 615258,
+      "prefix_flops": 696833771789352960,
+      "transfer_epochs": 126,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 882933,
+          "train_flops": 999999240363048960,
+          "cycles": 27
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 1765867,
+          "train_flops": 1999999613314007040,
+          "cycles": 117
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 3531734,
+          "train_flops": 3999999226628014080,
+          "cycles": 298
+        }
+      ],
+      "elr": 0.4057555726534364,
+      "wd": 1.6256597475296466,
+      "lr_multiplier": 0.24959440206969682
+    },
+    {
+      "depth": 11,
+      "N": 100835328,
+      "row_flops": 1398670884864,
+      "decode_flops": 242218355,
+      "name": "d11-r51",
+      "target_prefix_flops": 700000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 51,
+      "prefix_rows": 498066,
+      "prefix_flops": 696630412940673024,
+      "transfer_epochs": 102,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 714964,
+          "train_flops": 999999330525904896,
+          "cycles": 22
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 1429928,
+          "train_flops": 1999998661051809792,
+          "cycles": 95
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 2859857,
+          "train_flops": 3999998720774504448,
+          "cycles": 241
+        }
+      ],
+      "elr": 0.419538222617054,
+      "wd": 1.5401584876389547,
+      "lr_multiplier": 0.2723993835596759
+    },
+    {
+      "depth": 12,
+      "N": 123568128,
+      "row_flops": 1707030872064,
+      "decode_flops": 294505203,
+      "name": "d12-r42",
+      "target_prefix_flops": 700000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 42,
+      "prefix_rows": 410172,
+      "prefix_flops": 700176266856235008,
+      "transfer_epochs": 84,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 585812,
+          "train_flops": 999999169225555968,
+          "cycles": 17
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 1171624,
+          "train_flops": 1999998338451111936,
+          "cycles": 77
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 2343249,
+          "train_flops": 3999998383933095936,
+          "cycles": 197
+        }
+      ],
+      "elr": 0.433321064097205,
+      "wd": 1.4690510351744908,
+      "lr_multiplier": 0.29496665107059133
+    },
+    {
+      "depth": 9,
+      "N": 64806912,
+      "row_flops": 905166323712,
+      "decode_flops": 158092851,
+      "name": "d9-r102",
+      "target_prefix_flops": 900000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 102,
+      "prefix_rows": 996132,
+      "prefix_flops": 901665140371881984,
+      "transfer_epochs": 204,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 1104769,
+          "train_flops": 999999694280982528,
+          "cycles": 11
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 2209538,
+          "train_flops": 1999999388561965056,
+          "cycles": 124
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 4419077,
+          "train_flops": 3999999682290253824,
+          "cycles": 350
+        }
+      ],
+      "elr": 0.4039758338590068,
+      "wd": 2.04113174345661,
+      "lr_multiplier": 0.19791756958072826
+    },
+    {
+      "depth": 10,
+      "N": 81346560,
+      "row_flops": 1132587909120,
+      "decode_flops": 196943731,
+      "name": "d10-r81",
+      "target_prefix_flops": 900000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 81,
+      "prefix_rows": 791046,
+      "prefix_flops": 895929135157739520,
+      "transfer_epochs": 162,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 882933,
+          "train_flops": 999999240363048960,
+          "cycles": 9
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 1765867,
+          "train_flops": 1999999613314007040,
+          "cycles": 99
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 3531734,
+          "train_flops": 3999999226628014080,
+          "cycles": 280
+        }
+      ],
+      "elr": 0.41816811491302686,
+      "wd": 1.9189559354803856,
+      "lr_multiplier": 0.21791439145701066
+    },
+    {
+      "depth": 11,
+      "N": 100835328,
+      "row_flops": 1398670884864,
+      "decode_flops": 242218355,
+      "name": "d11-r66",
+      "target_prefix_flops": 900000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 66,
+      "prefix_rows": 644556,
+      "prefix_flops": 901521710864400384,
+      "transfer_epochs": 132,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 714964,
+          "train_flops": 999999330525904896,
+          "cycles": 7
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 1429928,
+          "train_flops": 1999998661051809792,
+          "cycles": 80
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 2859857,
+          "train_flops": 3999998720774504448,
+          "cycles": 226
+        }
+      ],
+      "elr": 0.4327102548657493,
+      "wd": 1.8258626080695652,
+      "lr_multiplier": 0.23698949359790114
+    },
+    {
+      "depth": 12,
+      "N": 123568128,
+      "row_flops": 1707030872064,
+      "decode_flops": 294505203,
+      "name": "d12-r54",
+      "target_prefix_flops": 900000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 54,
+      "prefix_rows": 527364,
+      "prefix_flops": 900226628815159296,
+      "transfer_epochs": 108,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 1000000000000000000,
+          "rows": 585812,
+          "train_flops": 999999169225555968,
+          "cycles": 5
+        },
+        {
+          "budget": 2000000000000000000,
+          "rows": 1171624,
+          "train_flops": 1999998338451111936,
+          "cycles": 65
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 2343249,
+          "train_flops": 3999998383933095936,
+          "cycles": 185
+        }
+      ],
+      "elr": 0.4465768673013455,
+      "wd": 1.734092394029879,
+      "lr_multiplier": 0.25752772391991174
+    },
+    {
+      "depth": 9,
+      "N": 64806912,
+      "row_flops": 905166323712,
+      "decode_flops": 158092851,
+      "name": "d9-r153",
+      "target_prefix_flops": 1350000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 153,
+      "prefix_rows": 1494198,
+      "prefix_flops": 1352497710557822976,
+      "transfer_epochs": 306,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 2000000000000000000,
+          "rows": 2209538,
+          "train_flops": 1999999388561965056,
+          "cycles": 73
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 4419077,
+          "train_flops": 3999999682290253824,
+          "cycles": 299
+        }
+      ],
+      "elr": 0.42410044486967363,
+      "wd": 2.667419169003287,
+      "lr_multiplier": 0.1589928009058073
+    },
+    {
+      "depth": 10,
+      "N": 81346560,
+      "row_flops": 1132587909120,
+      "decode_flops": 196943731,
+      "name": "d10-r122",
+      "target_prefix_flops": 1350000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 122,
+      "prefix_rows": 1191452,
+      "prefix_flops": 1349424129496842240,
+      "transfer_epochs": 244,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 2000000000000000000,
+          "rows": 1765867,
+          "train_flops": 1999999613314007040,
+          "cycles": 58
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 3531734,
+          "train_flops": 3999999226628014080,
+          "cycles": 239
+        }
+      ],
+      "elr": 0.4392159519803847,
+      "wd": 2.5145621726412184,
+      "lr_multiplier": 0.17466895698945709
+    },
+    {
+      "depth": 11,
+      "N": 100835328,
+      "row_flops": 1398670884864,
+      "decode_flops": 242218355,
+      "name": "d11-r99",
+      "target_prefix_flops": 1350000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 99,
+      "prefix_rows": 966834,
+      "prefix_flops": 1352282566296600576,
+      "transfer_epochs": 198,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 2000000000000000000,
+          "rows": 1429928,
+          "train_flops": 1999998661051809792,
+          "cycles": 47
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 2859857,
+          "train_flops": 3999998720774504448,
+          "cycles": 193
+        }
+      ],
+      "elr": 0.45426631052461075,
+      "wd": 2.3860982694254136,
+      "lr_multiplier": 0.19038038640126953
+    },
+    {
+      "depth": 12,
+      "N": 123568128,
+      "row_flops": 1707030872064,
+      "decode_flops": 294505203,
+      "name": "d12-r81",
+      "target_prefix_flops": 1350000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 81,
+      "prefix_rows": 791046,
+      "prefix_flops": 1350339943222738944,
+      "transfer_epochs": 162,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 2000000000000000000,
+          "rows": 1171624,
+          "train_flops": 1999998338451111936,
+          "cycles": 38
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 2343249,
+          "train_flops": 3999998383933095936,
+          "cycles": 158
+        }
+      ],
+      "elr": 0.4688237073040037,
+      "wd": 2.2661698871160736,
+      "lr_multiplier": 0.20687932973137704
+    },
+    {
+      "depth": 9,
+      "N": 64806912,
+      "row_flops": 905166323712,
+      "decode_flops": 158092851,
+      "name": "d9-r204",
+      "target_prefix_flops": 1800000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 204,
+      "prefix_rows": 1992264,
+      "prefix_flops": 1803330280743763968,
+      "transfer_epochs": 408,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 2000000000000000000,
+          "rows": 2209538,
+          "train_flops": 1999999388561965056,
+          "cycles": 22
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 4419077,
+          "train_flops": 3999999682290253824,
+          "cycles": 248
+        }
+      ],
+      "elr": 0.4389841931524573,
+      "wd": 3.2251568005728846,
+      "lr_multiplier": 0.13611251182407025
+    },
+    {
+      "depth": 10,
+      "N": 81346560,
+      "row_flops": 1132587909120,
+      "decode_flops": 196943731,
+      "name": "d10-r163",
+      "target_prefix_flops": 1800000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 163,
+      "prefix_rows": 1591858,
+      "prefix_flops": 1802919123835944960,
+      "transfer_epochs": 326,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 2000000000000000000,
+          "rows": 1765867,
+          "train_flops": 1999999613314007040,
+          "cycles": 17
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 3531734,
+          "train_flops": 3999999226628014080,
+          "cycles": 198
+        }
+      ],
+      "elr": 0.45474177750718525,
+      "wd": 3.0444490382790823,
+      "lr_multiplier": 0.14936751175320526
+    },
+    {
+      "depth": 11,
+      "N": 100835328,
+      "row_flops": 1398670884864,
+      "decode_flops": 242218355,
+      "name": "d11-r132",
+      "target_prefix_flops": 1800000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 132,
+      "prefix_rows": 1289112,
+      "prefix_flops": 1803043421728800768,
+      "transfer_epochs": 264,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 2000000000000000000,
+          "rows": 1429928,
+          "train_flops": 1999998661051809792,
+          "cycles": 14
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 2859857,
+          "train_flops": 3999998720774504448,
+          "cycles": 160
+        }
+      ],
+      "elr": 0.4702087258202959,
+      "wd": 2.885013780323133,
+      "lr_multiplier": 0.16298318192699607
+    },
+    {
+      "depth": 12,
+      "N": 123568128,
+      "row_flops": 1707030872064,
+      "decode_flops": 294505203,
+      "name": "d12-r108",
+      "target_prefix_flops": 1800000000000000000,
+      "U": 20000000,
+      "seed": 0,
+      "M": 1,
+      "prefix_epochs": 108,
+      "prefix_rows": 1054728,
+      "prefix_flops": 1800453257630318592,
+      "transfer_epochs": 216,
+      "warmup_updates": 200,
+      "budgets": [
+        {
+          "budget": 2000000000000000000,
+          "rows": 1171624,
+          "train_flops": 1999998338451111936,
+          "cycles": 11
+        },
+        {
+          "budget": 4000000000000000000,
+          "rows": 2343249,
+          "train_flops": 3999998383933095936,
+          "cycles": 131
+        }
+      ],
+      "elr": 0.48527701248895466,
+      "wd": 2.7400092597433394,
+      "lr_multiplier": 0.1771078001883874
+    }
+  ],
+  "training_budgets": [
+    1000000000000000000,
+    2000000000000000000,
+    4000000000000000000
+  ],
+  "peaks": [
+    100,
+    105,
+    110
+  ],
+  "inference_budgets": [
+    1200000000,
+    2400000000,
+    4800000000,
+    7200000000,
+    9600000000,
+    14400000000
+  ],
+  "data": {
+    "train": {
+      "tokens": 20000000,
+      "sha256": "1bae829f73af92ec1bf69804dad3093b1121c0e8240720c4c32385ae2a5f68be"
+    },
+    "val": {
+      "tokens": 10000000,
+      "sha256": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac"
+    },
+    "calib": {
+      "tokens": 2098374,
+      "sha256": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+    }
+  },
+  "source_sha256": {
+    "upstream/train.py": "ec2031082245912f5767db400752c5fb43e03eaf519f904b312fb97a265a20eb",
+    "reproduction/cim_high/cim_train.py": "fde36796106027e09782893a55f55e5399dc88a71a2ce65d3c4705b19a191075",
+    "reproduction/cim_common.py": "27f262e54ea5f4da268501ef9fe05bf8d692746185296f5eb55487dd01207111",
+    "reproduction/cycle_budget_followup.py": "d67479c471fa9790d953a28383d53b0552847c4177afd607fe5fb684ec19ec83",
+    "reproduction/cim_fine/cim_select.py": "1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db",
+    "reproduction/cycle_budget_1e18.py": "8b2ec75211b68aeb6de683731e8c5564d29cdd096f29c854499ff938c24cf907",
+    "reproduction/cycle_compute_curve.py": "2fa2f0fa0af772ec92c683c20da1310579c2175c62aa5ef83b9d65e60c35019c"
+  },
+  "unique_train_flops": 197045367386848493568,
+  "selection": "Fully corrective forward greedy: largest calibration NLL directional improvement over all eligible snapshots, then simplex-refit all selected weights.",
+  "storage": "Lossless zstd-compressed float32 log probabilities retained until branch scoring succeeds."
+}

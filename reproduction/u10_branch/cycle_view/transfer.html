@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中段 stable · 40% 起点的快照分析</title>
+<style>
+:root{--ink:#162f39;--muted:#566e76;--line:#dbe5e5;--teal:#00796b;--iris:#7357bb;--lite:#f3f7f7}
+*{box-sizing:border-box}html{scroll-padding-top:15px}
+body{margin:0;background:#f4f7f7;color:var(--ink);font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+a{text-decoration:none;color:var(--teal)}a:hover{text-decoration:underline}button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #d1dddd;border-radius:7px;padding:7px 12px}button:hover{background:#eef5f3}
+button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,31px);letter-spacing:-.6px;line-height:1.4}h2{font-size:19px}h3{font-size:15px}
+.wrap{width:min(1200px,94%);margin:auto}.row,.brand,.tools,.legend,.tabs,nav{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.row{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line)}header .row{min-height:62px;padding:10px 0}.brand{font-size:16px;gap:10px;font-weight:650}.brand span{font-size:13px;color:var(--muted);font-weight:450}.brand svg{width:30px}
+nav{gap:22px;font-size:13px}nav a{color:var(--muted)}nav button{color:var(--teal);font-weight:600}
+main{padding:26px 0 45px}.subtitle,.note,small,footer{font-size:13px;color:var(--muted)}.subtitle{margin-top:6px}.tools{gap:9px;font-size:13px}.tools label{display:grid;gap:4px;font-size:12px;color:var(--muted)}select{color:var(--ink);font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;margin-top:18px;padding:21px 24px;box-shadow:0 2px 3px #173e3c03}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:19px 0}.metrics>div{padding:0 25px}.metrics>div+div{border-left:1px solid var(--line)}
+.metrics strong{display:block;font-size:clamp(23px,2.1vw,30px);font-weight:630;letter-spacing:-.4px;line-height:1.47}
+.metrics b{display:block;font-weight:500;font-size:13px;color:var(--muted)}.metrics small{font-size:12px}
+.teal{color:var(--teal)}.iris{color:var(--iris)}
+.tabs{gap:0;padding:3px;background:#edf2f2;border-radius:9px;font-size:13px}.tabs button{background:none;border:0;padding:6px 13px;color:var(--muted);font-weight:500}.tabs button[aria-pressed=true]{color:var(--teal);background:white;box-shadow:0 1px 4px #183e3b18;font-weight:650}
+.legend{font-size:13px;gap:20px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cap{margin:12px 0 6px}.plot{position:relative;overflow:hidden;touch-action:pan-y;cursor:crosshair;user-select:none}.plot svg{display:block;width:100%;font-family:inherit}.plot text{fill:#59707b;font-size:12px}.plot text.hot{font-weight:bold;fill:var(--teal)}
+tip{position:absolute;z-index:2;pointer-events:none;border-radius:8px;background:#122934f5;color:white;box-shadow:0 3px 16px #1233;padding:10px 14px;font-size:12px;line-height:1.85}tip b{font-size:13px}tip i{font-style:normal;color:#8ae4cb}
+.focus{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#f5f8f8;border:1px solid #e2eaea;border-radius:10px;margin:13px 0 10px;padding:13px 18px}
+#focusText{flex:1}#focusText b{font-size:15px}.focus small{display:block;margin-top:3px}
+.stepper{display:flex;align-items:center;gap:6px}.stepper button{padding:4px 11px;font-size:16px}
+.mini{display:flex;gap:6px}.tile{min-width:75px;display:grid;font-size:12px;text-align:right;border-left:1px solid var(--line);padding:0 9px}.tile b{font-weight:550}.tile span:first-child{font-size:11px;color:var(--muted)}
+.insight{padding:10px 0 0;color:#35505a;line-height:1.8}.summary{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.block{padding:0 15px;border-left:1px solid var(--line)}.block:first-child{border:0;padding-left:0}.block:last-child{padding-right:0}.block small{font-size:12px}.track{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}.track em{flex:1;background:#edf2f2;border-radius:4px;overflow:hidden;height:8px}.track i{display:block;height:100%;border-radius:4px}.track span{width:55px;text-align:right}
+.block .row{gap:4px;margin-bottom:6px}.block .row span{font-size:13px}
+.scroll{overflow-x:auto}table{width:100%;font-size:13px;border-collapse:collapse;white-space:nowrap;margin:12px 0}
+td,th{text-align:right;padding:10px 14px;border-bottom:1px solid #e6ebed}
+td:first-child,th:first-child{text-align:left}th{font-size:12px;color:var(--muted);background:var(--lite);font-weight:500}
+tr.feature{background:#edf8f5;font-weight:600}.label{font-size:12px;background:#e9f5f1;font-weight:550;color:var(--teal);border-radius:5px;padding:3px 7px}
+.details{line-height:1.9;margin:13px 0 0;font-size:13px;color:var(--muted)}
+footer{margin:18px 4px}.note{line-height:1.7}.info{margin-top:14px;border-left:3px solid #28998b;padding:4px 12px;color:#33515b;font-size:13px;background:#f5faf9}
+@media(max-width:900px){.metrics{grid-template-columns:1fr 1fr;gap:14px 0}.metrics>div:nth-child(3){border-left:0}.focus{flex-wrap:wrap}.mini{width:100%;justify-content:space-between}.tile{flex:1;min-width:0}.summary{grid-template-columns:1fr 1fr}.block:nth-child(3){padding-left:0;border:0}.block:nth-child(2){padding-right:0}}
+@media(max-width:620px){.wrap{width:94%}nav{width:100%;justify-content:space-between;gap:6px;font-size:12px}header .row{gap:9px}.panel{padding:14px 12px;border-radius:10px;margin-top:12px}.metrics{padding:14px 0}.metrics>div{padding:0 10px}.metrics small,.metrics b{font-size:11px}.row{gap:10px}.tools{width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:6px}.tools select{padding:7px 4px;max-width:100%;width:100%;font-size:12px}.tabs{font-size:12px}.tabs button{padding:6px 10px}.focus{padding:10px;gap:9px}.mini{gap:3px}.tile{padding:0 2px;border:none;font-size:11px;text-align:center}.tile span:first-child{font-size:10px}.summary{grid-template-columns:1fr;gap:12px}.block{padding:0;border:0}.note{font-size:12px}.legend{font-size:12px;gap:13px}.plot text{font-size:10px}h2{font-size:17px}.insight{font-size:13px}.scroll td,.scroll th{padding:8px}.stepper button{padding:3px 8px}}
+#recInputs input {font:inherit;font-size:14px;color:var(--ink);background:white;border:1px solid #d1dddd;border-radius:7px;padding:8px;width:115px}
+#recipe select{max-width:100%}#recipe .tools,#recipe label{min-width:0}#recipe th,#recipe td{padding:10px}
+</style>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#00786b"/><path d="M7 8v16M13 14v10M19 17v7M25 11v13" stroke="white" stroke-width="3.5"/></svg>快照分析 <span> /　40% 起点实验</span></div>
+<nav><a id="back" href="/starts/">起点对照 ↗</a><a href="#weights">权重分布</a><a href="#validation">验证曲线</a><a id="recLink" href="#recipe" hidden>参数估算</a><a id="jointLink" href="#joint" hidden>联合调参</a><a id="powerLink" href="#power" hidden>幂函数</a><a id="freqLink" href="#frequency" hidden>频率实验</a><a id="abLink" href="#snapshot-counts" hidden>单快照预测</a><a id="fgeLink" href="#fge" hidden>FGE</a><a href="#methods">实验记录</a><button id="csv">导出 CSV ↓</button></nav>
+</div></header>
+<main class="wrap">
+<div class="row"><div><h1>将中间 6 个周期改为连续 stable</h1>
+<p class="subtitle">U = 10M　 C = 10¹⁸　 D9 · 64.81M　 主矩阵 LR 0.023160　 WD 2.396893　 seed 0</p></div>
+<div class="tools"><label>对照组<select id="ref"><option value="control">同检查点 · 连续 2+3</option><option value="original">历史 40% · 连续 2+3</option></select></label>
+<label>两组的拟合范围<select id="fit"><option value="full">全量 · 226 个快照</option><option value="mask">去中段 · 196 个快照</option></select></label></div></div>
+<div class="panel metrics" id="metrics" aria-live="polite"></div>
+<section class="panel" id="weights">
+<div class="row"><h2>新旧权重分布</h2>
+<div class="tabs" id="weightTabs"><button data-id="cycle">逐周期</button><button data-id="point">逐快照</button><button data-id="acc">累计权重</button></div></div>
+<div class="row cap"><div class="legend"><span><i style="background:var(--teal)"></i>中段 stable</span><span><i style="background:var(--iris)"></i><span class="baseline"></span></span></div>
+<span class="note" id="graphHint"></span></div>
+<div id="distribution" class="plot" tabindex="0" aria-label="权重分布图。按左右方向键查看相邻位置"></div>
+<div class="focus"><div class="stepper"><button id="prev" aria-label="上一个位置">‹</button><button id="next" aria-label="下一个位置">›</button></div>
+<div id="focusText" aria-live="polite"></div><div id="mini" class="mini"></div></div>
+<p class="note" id="foot"></p>
+<div id="summary" class="summary"></div>
+<div id="takeaway" class="info"></div>
+</section>
+<section class="panel" id="validation"><div class="row"><h2>单快照验证 NLL</h2><div class="tabs" id="curveTabs"><button data-id="zoom">改动前后</button><button data-id="d1">第 1 个 decay</button><button data-id="d2">第 2 个 decay</button><button data-id="all">全程</button></div></div>
+<div class="row cap"><div class="legend"><span><i style="background:var(--teal)"></i>中段 stable</span><span><i style="background:var(--iris)"></i><span class="baseline"></span></span></div><span id="valHint" class="note"></span></div>
+<div id="curve" class="plot" tabindex="0" aria-label="验证 NLL 曲线，可用左右方向键查看逐快照数值"></div>
+<p class="note" id="valRead"></p><p class="insight" id="valStory"></p></section>
+<section class="panel" id="methods"><div class="row"><h2>实验记录与消融</h2><span class="label">固定训练预算 · 无分叉</span></div>
+<p class="details">前 90.248 轮为 warmup 和 stable，随后进行 11 个 2+3 周期。第 12–17 个周期对应快照 146–175，实验组把这 30 轮全部换成 stable，对照组继续 2+3。从第 176 个快照开始，两组都再跑 10 个完整周期和 1 轮 decay。</p>
+<div class="scroll"><table><thead><tr><th>训练方式</th><th>全量验证 NLL</th><th>去中段后 NLL</th><th>去中段的变化</th><th>有效数 / 226</th><th>有效数 / 196</th></tr></thead><tbody id="records"></tbody></table></div>
+<p id="conclusion" class="insight"></p>
+<p class="details">两组共用第 145.248 轮的模型、优化器状态和前 145 个快照。历史 40% 只共用前 68 个快照。去中段实验排除快照 146–175，在剩余 196 个候选上重新联合拟合。所有拟合都在 2,097,152 个校准 token 上优化非负、和为 1 的概率混合权重，验证使用 9,998,336 个 token。有效数统计权重大于 10⁻¹⁰ 的快照，验证保留所有正权重。</p>
+<p class="details" id="ci"></p>
+</section>
+<section class="panel" id="fge" hidden>
+<div class="row"><h2>FGE · 1 轮下降，1 轮上升</h2><button id="fgeCSV">FGE 权重 CSV ↓</button></div>
+<p class="details">同样从第 90.248 轮开始，连续做 68 个三角形周期。学习率从峰值线性降至 8%，再升回峰值。WD 同步从峰值的 70% 升至 100% 再回落。不插入 stable，每轮取一个快照。</p>
+<div class="scroll"><table><thead><tr><th>拟合范围</th><th>验证 NLL</th><th>有效数 / 候选数</th><th>前缀权重</th><th>低谷权重</th><th>峰顶权重</th></tr></thead><tbody id="fgeRows"></tbody></table></div>
+<p class="info" id="fgeCompare"></p>
+<div class="row cap"><div class="legend"><span><i style="background:var(--teal)"></i>下降结束 · 低谷</span><span><i style="background:var(--iris)"></i>上升结束 · 峰顶</span></div><div class="tabs" id="fgeTabs"><button data-id="w">全量拟合权重</button><button data-id="nll">验证 NLL</button><button data-id="low">仅看低谷 NLL</button></div></div>
+<div class="plot" id="fgeChart" tabindex="0" aria-label="FGE 的 68 个周期，可用左右方向键切换"></div>
+<div id="fgeRead" class="note"></div>
+<p class="details">横轴为 FGE 周期编号。该表独立于页首的对照与拟合选项。与上方 2+3 实验共用前 68 个快照，第 69–90 个来自重新训练的 stable 前缀。三种拟合都从头求解校准权重。</p>
+</section>
+<!--RECIPE-->
+<!--JOINT-->
+<section class="panel" id="power" hidden>
+<div class="row"><h2>幂函数调度 · 8 组对照</h2><div class="tabs" id="powRounds"><button data-id="third">③ y = 0.3 / 0.4</button><button data-id="new">② y = 0.2 / 0.3</button><button data-id="old">① y = 0.1 / 0.2</button></div><span class="label" id="powStatus"></span></div>
+<p class="details">f(x) = A · max(0, (x − y) / (1 − y))<sup>q</sup>。沿用逐轮累计规则，固定 D9、主矩阵 LR 0.023160、WD 2.396893、seed 0。每组共 226 个快照，按校准 NLL 选配置。线性对照使用相同的 y，A = q = 1。</p>
+<p class="info" id="powLead"></p>
+<div class="scroll"><table><thead><tr><th>y</th><th>A</th><th>q</th><th>decay 数</th><th>Slurm</th><th>进度</th><th>校准 NLL</th><th>验证 NLL</th><th>相对线性</th><th>相对 4.299481</th></tr></thead><tbody id="powTable"></tbody></table></div>
+<div class="row cap"><h3>逐轮频率与 decay 位置</h3><select id="powPick" aria-label="幂函数参数"></select></div>
+<div class="legend"><span><i style="background:#00796b"></i>幂函数</span><span><i style="background:#7357bb"></i>同起点线性对照</span></div>
+<div class="plot" tabindex="0" id="powChart" aria-label="频率曲线，方向键查看各轮"></div>
+<div id="powTicks"></div><p id="powPoint" class="note"></p><p id="powDelta" class="details"></p>
+<div id="powFiles" class="legend cap" hidden><a href="/starts/power_scores.csv">结果 CSV ↓</a><a href="/starts/power_snapshots.csv">逐轮数据 CSV ↓</a><a href="/starts/power_paired.csv">配对差值 CSV ↓</a></div>
+</section>
+<section class="panel" id="frequency" hidden>
+<div class="row"><h2>线性增加 decay 频率</h2><span class="label" id="numReady"></span></div>
+<p class="details">U = 10M，C = 10¹⁸，目标频率 f(x) = max(0, (x − y) / (1 − y))。前 200 步 warmup 结束后，从下一个完整 epoch 开始，把首尾轮次标为 x = 0 和 1。若截至当前轮的目标累计次数超过此前实际 decay 次数，此轮就做 decay。</p>
+<div class="row cap"><h3>各轮的 decay 位置</h3><div class="tabs" id="freqDepth"><button data-id="9">D9 · 64.81M</button><button data-id="10">D10 · 81.35M</button></div></div>
+<div id="stripes"></div><p class="note" id="frRead"></p>
+<p class="details">每条竖线对应一轮 decay，灰底为 stable，左侧深灰底为含 warmup 的前缀。同一模型的各组共用时间轴。</p>
+<h3 style="margin-top:19px">完整预算 · 按校准 NLL 选配置</h3><div class="scroll">
+<table><thead><tr><th>y</th><th>模型</th><th>主矩阵 LR</th><th>峰值 WD</th><th>decay / 总数</th><th>有效快照</th><th>校准 NLL</th><th>验证 NLL</th><th>相对 4.299481</th></tr></thead><tbody id="frResults"></tbody></table></div>
+<div id="frWeightPanel" hidden>
+<div class="row cap"><h3>逐轮联合拟合权重</h3><select aria-label="选择频率实验" id="frPick"></select></div>
+<p id="frDelta" class="info"></p>
+<div class="scroll"><table><thead><tr><th>方案</th><th>单快照 NLL 加权均值</th><th>集成收益</th><th>集成 NLL</th><th>最后 20% 权重</th></tr></thead><tbody id="frBreakdown"></tbody></table></div>
+<p class="note">每个方案使用各自拟合出的权重。单快照 NLL 加权均值减去集成收益，等于集成 NLL。最后 20% 按快照个数取整。</p>
+<div class="legend cap"><span><i style="background:#087c70"></i>decay</span><span><i style="background:#7357bb"></i>stable</span><span><i style="background:#8099a4"></i>前缀</span><span id="frScale"></span></div>
+<div id="frBars"></div>
+<p class="note" id="frHover"></p>
+<p class="details">横轴按各自的快照总数归一化，左端为第一个快照，右端为最后一个。两行共用权重刻度。拟合使用全部候选，有效数按权重大于 10⁻¹⁰ 统计。配对区间仅覆盖验证文本的抽样波动。</p>
+</div>
+<h3 style="margin-top:19px">短程调试 · D9 前 55 个快照</h3>
+<p class="details">这 6 次调试只走了完整调度的前 24.4%，每次约 2.442 × 10¹⁷ FLOPs。结果用于选择下一批候选，不参与完整预算排名。</p>
+<div class="scroll"><table><thead><tr><th>y</th><th>decay 数</th><th>主矩阵 LR</th><th>峰值 WD</th><th>校准 NLL</th><th>验证 NLL</th></tr></thead><tbody id="probeRows"></tbody></table></div>
+</section>
+<section class="panel" id="snapshot-counts" hidden>
+<div class="row"><h2>累计轮数能预测 decay 快照的 NLL 吗？</h2><span id="abSize" class="label"></span></div>
+<p class="details">固定 D9、主矩阵 LR 0.023160、WD 2.396893、seed 0。a 和 b 分别统计当前轮之前的 decay 和 stable 次数，跳过含 warmup 的前 10 轮。只分析以 decay 结束的快照，当前这次 decay 不计入 a。目标是单快照验证 NLL。</p>
+<p class="info" id="abMatched"></p>
+<div class="row cap"><h3>实测与预测</h3><div class="tools"><label>训练轨迹<select id="abRun"></select></label>
+
+<label>拟合输入<select id="abMethod"><option value="5">a、b · 八项</option><option value="6">加近期历史 · 十一项</option><option value="7">a、b · 四项</option><option value="8">仅 a+b · 四项</option><option value="9">仅 b · 四项</option></select></label></div></div>
+<div class="row"><div class="legend"><span><i style="background:#00796b"></i>实测</span><span><i style="background:#7357bb"></i>预测</span></div><b id="abError"></b></div>
+<div class="plot" id="abPlot" tabindex="0" aria-label="当前轨迹的单快照 NLL，按方向键查看各轮"></div><p id="abRead" class="note"></p>
+<p class="details">横轴是快照编号。共享前缀只在第一条使用它的轨迹中展示。近期顺序包括上一轮类型、过去 5 轮及 20 轮的 decay 频率。</p>
+<div class="info"><b>所选公式</b>　令 t = (a + b + 11) / 100，u = a / 100。<p style="margin:7px 0;font-size:14px" id="abFormula"></p>
+<p class="note">系数用普通最小二乘法求解，最小化单快照验证 NLL 的预测误差平方和。公式展示用全部历史轨迹拟合的系数，保留五位小数。历史曲线和误差表使用留出整种调度后重拟合的系数。</p></div>
+<div class="row cap"><h3>预测误差</h3><select id="abSplit" aria-label="验证方式"><option value="held_schedule">整条调度留出</option><option value="held_ramp">历史线性频率轨迹</option><option value="from55">整条调度留出 · 第 55 轮起</option></select></div>
+<div class="scroll"><table><thead><tr><th>当前轮</th><th>输入</th><th>快照数</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead><tbody id="abScores"></tbody></table></div>
+<p class="details">每次留出采用同一调度的全部轨迹。y=0.3、0.4 在训练完成前已冻结预测，独立于拟合和交叉验证。MAE 为平均绝对误差。RMSE 为均方根误差，对大误差更敏感。两者均以 NLL 为单位，越小越好。R² = 1 − 误差平方和 / 实测值相对均值的离差平方和，1 表示完全拟合，0 表示与预测均值相当，负数说明更差。</p>
+<div id="pairPanel" hidden>
+<h3 style="margin-top:20px">连续 decay 的第二轮更好吗？</h3>
+<p class="details">逐段比较第 2 轮和第 1 轮。NLL 差值为第二轮减第一轮，正值说明第二轮单体更差。相同的预测对只统计一次，集成权重取首次出现时的整条轨迹拟合结果。</p>
+<div class="scroll"><table><thead><tr><th>范围</th><th>配对数</th><th>第二轮 NLL 更低</th><th>平均 NLL 差值</th><th>第二轮权重更高</th></tr></thead><tbody id="abPairs"></tbody></table></div>
+<h3 style="margin-top:15px">线性频率实验中孤立 decay 的集成权重</h3>
+<p class="details">只统计前后均为 stable 的单轮 decay，排除结尾截断的单轮。权重均来自每条轨迹的全量联合拟合。有效数按权重大于 10⁻¹⁰ 统计。</p>
+<div class="scroll"><table><thead><tr><th>y</th><th>孤立 decay 数</th><th>有效数</th><th>合计权重</th></tr></thead><tbody id="abMass"></tbody></table></div>
+</div>
+<div class="legend cap" id="abFiles"><a href="/starts/pairs.csv">相邻 decay 明细 ↓</a><a href="/starts/position_mass.csv">分位置权重 ↓</a><a href="/starts/all_snapshots.csv">decay 快照 CSV ↓</a><a href="/starts/predictions.csv">逐轮预测 CSV ↓</a><a href="/starts/collisions.csv">相同计数对照 CSV ↓</a><a href="/starts/metrics.csv">误差表 CSV ↓</a><a href="/starts/model.json">系数 JSON ↓</a><a href="/starts/forecast.csv">预先保存的预测 CSV ↓</a></div>
+</section>
+<footer class="row"><span>2026-12-19　·　Slurm 157841 / 157977　·　中段实验 2.08 GPU 小时</span><a href="#weights">返回权重分布 ↑</a></footer>
+</main>
+<script>
+'use strict';
+const data=/*REPORT_DATA*/null;
+const hostNode=document.getElementById("middle");const root=hostNode?hostNode.shadowRoot:document;
+const $=id=>root.getElementById(id), S=data.series, A=S.stable;
+const green='#00796b',violet='#7357bb', digits=x=>x.toFixed(6),pct=(x,n=2)=>(100*x).toFixed(n)+'%';
+const sum=xs=>xs.reduce((a,b)=>a+b,0), mean=xs=>sum(xs)/xs.length;
+const signed=(x,n=6)=>Math.abs(x)<0.5*10**(-n)?(0).toFixed(n):(x>0?'+':'−')+Math.abs(x).toFixed(n);
+const pp=x=>signed(x*100,2), range=(a,b)=>Array.from({length:b-a+1},(_,i)=>i+a);
+let B=S.control, ref='control', mode='full', wt='cycle', view='zoom', anchor=176, mark=176;
+const cycle=i=>Math.floor((i-91)/5)+1, start=i=>91+5*(i-1), role=(s,i)=>({prefix:'前缀',stable:'stable',decay:'D'+((i-91)%5+1)})[s.role[i-1]];
+const suffix=range(176,226).filter(i=>A.role[i-1]==='decay');
+const colors=[green,violet], roles=['中段 stable','连续 2+3'];
+function tabs(id,active){for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.id===active)}
+function stats(){
+ ref=$('ref').value;mode=$('fit').value;B=S[ref];roles[1]=ref==='control'?'连续 2+3':'历史 2+3';
+ root.querySelectorAll('.baseline').forEach(el=>el.textContent=roles[1]);
+ const a=A[mode],b=B[mode],l=sum(a.w.slice(175)),r=sum(b.w.slice(175));
+ const wins=suffix.filter(i=>A.val[i-1]<B.val[i-1]).length;
+ $('metrics').innerHTML=[
+ ['中段 stable · 验证 NLL',digits(a.nll),'有效 '+a.active+' 个 · Δ '+signed(a.nll-b.nll),'teal'],
+ [roles[1]+' · 验证 NLL',digits(b.nll),'有效快照 '+b.active+' 个','iris'],
+ ['恢复 2+3 后的总权重',pct(l),'较对照 '+pp(l-r)+' 个百分点',''],
+ ['恢复后 NLL 更低的 decay',wins+' / '+suffix.length,'逐位置对比单快照','']
+ ].map(([k,v,d,c])=>'<div><b>'+k+'</b><strong class="'+c+'">'+v+'</strong><small>'+d+'</small></div>').join('');
+ const groups=[[0,90,'前缀'],[90,145,'前 11 个周期'],[145,175,'中段 6 个周期'],[175,226,'恢复后']];
+ $('summary').innerHTML=groups.map(([x,y,t])=>{
+ const m=[a,b].map(z=>sum(z.w.slice(x,y)));
+ return '<div class="block"><div class="row"><h3>'+t+'</h3><small>#'+(x+1)+'–'+y+'</small></div>'+m.map((v,i)=>'<div class="track"><em><i style="background:'+colors[i]+';width:'+pct(v)+'"></i></em><span>'+pct(v)+'</span></div>').join('')+'</div>'
+ }).join('');
+ const diff=sum(a.w.slice(175,180))-sum(b.w.slice(175,180));
+ $('takeaway').textContent=(mode==='full'?'对照组中段占 '+pct(sum(b.w.slice(145,175)))+'，实验组这 30 个快照的权重接近零。':'两组均已排除中间 30 个快照，并对剩余快照重新拟合。')+'恢复后的首个周期（第 18 个）权重从 '+pct(sum(b.w.slice(175,180)))+' 升至 '+pct(sum(a.w.slice(175,180)))+'，变化 '+pp(diff)+' 个百分点。';
+ drawWeights();drawCurve();
+}
+function canvas(id,lo,hi,min,max,ticks,xlabels,shade,fmt,units){
+ const node=$(id),width=Math.max(node.clientWidth,250),small=width<640;
+ const H=id==='curve'?245:small?235:268,L=small?36:52,R=width-(small?14:23),T=34,D=H-30;
+ const dx=(R-L)/(hi-lo+1), x=i=>L+(i-lo+.5)*dx,y=v=>D-(v-min)/(max-min)*(D-T);
+ const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+ const line=(x1,y1,x2,y2,c)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'"/>';
+ const text=(u,v,s,anchor='middle')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+anchor+'">'+s+'</text>';
+ let html='';
+ for(const [from,to,name,c] of shade){
+  const a=x(from)-dx/2,b=x(to)+dx/2;
+  html+=rect(a,T-3,b-a,D-T+3,c);
+  if(b-a>23)html+=text((a+b)/2,19,b-a<70?name.split(' ')[0]:name);
+ }
+ for(const t of ticks)html+=line(L,y(t),R,y(t),'#dce6e7')+text(L-6,y(t)+4,fmt(t),'end');
+ for(const t of xlabels)html+=text(x(t),D+19,units(t));
+ function path(idx,v,color,points=false){
+  html+='<polyline points="'+idx.map((i,j)=>x(i)+','+y(v[j])).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+(small?1.6:2.1)+'" stroke-linejoin="round"/>';
+  if(points)html+=idx.map((i,j)=>'<circle cx="'+x(i)+'" cy="'+y(v[j])+'" r="3.4" fill="'+color+'"/>').join('');
+ }
+ function bars(idx,v,k){
+  const bar=Math.max(.48,Math.min(15,dx*.37));
+  idx.forEach((i,j)=>{if(v[j]>1e-10)html+=rect(x(i)+(k===0?-bar-.035*dx:.035*dx),y(v[j]),bar,D-y(v[j]),colors[k],Math.min(bar*.15,2))});
+ }
+ function finish(idx,selected,action,tooltip,step){
+  node.innerHTML='<svg width="'+width+'" height="'+H+'" viewBox="0 0 '+width+' '+H+'" aria-hidden="true">'+html+'<rect data-highlight y="'+(T-3)+'" height="'+(D-T+3)+'" fill="#193b4b" opacity=".09" rx="3"/><line data-line y1="'+T+'" y2="'+D+'" stroke="#365c65" stroke-dasharray="3,3"/></svg><tip hidden></tip>';
+  const box=node.querySelector('[data-highlight]'),guide=node.querySelector('[data-line]'),tip=node.querySelector('tip');
+  function select(i,show){
+   selected=i;
+   const size=Math.max(2,dx*.95);
+   box.setAttribute('x',x(i)-size/2);box.setAttribute('width',size);
+   guide.setAttribute('x1',x(i));guide.setAttribute('x2',x(i));guide.style.display=dx>14&&id==='distribution'?'none':'';
+   action(i);
+   tip.hidden=!show;
+   if(show){tip.innerHTML=tooltip(i);tip.style.top='24px';tip.style.left=Math.max(0,Math.min(width-tip.offsetWidth,x(i)<width/2?x(i)+10:x(i)-tip.offsetWidth-10))+'px'}
+  }
+  function hit(e){let u=e.clientX-node.getBoundingClientRect().left;
+   let nearest=idx.reduce((a,b)=>Math.abs(u-x(a))<Math.abs(u-x(b))?a:b);
+   select(nearest,true)
+  }
+  node.onpointermove=e=>{if(e.pointerType==='mouse')hit(e)};
+  node.onclick=hit;
+  node.onpointerleave=()=>{tip.hidden=true};
+  node.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}};
+  function move(dir){select(idx[Math.min(idx.length-1,Math.max(0,idx.indexOf(selected)+dir))],false)}
+  if(step){$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)}
+  select(idx.includes(selected)?selected:idx[0],false);
+ }
+ return {path,bars,finish};
+}
+function drawWeights(){
+ tabs('weightTabs',wt);
+ const cyc=wt==='cycle',acc=wt==='acc',small=$('distribution').clientWidth<640;
+ const idx=range(1,cyc?28:226);
+ const series=[A,B].map(s=>idx.map(i=>cyc?sum(s[mode].w.slice(start(i)-1,start(i)+4)):acc?sum(s[mode].w.slice(0,i)):s[mode].w[i-1]));
+ const peak=Math.max(...series.flat()),top=acc?1:Math.ceil(peak*100/2)*.02;
+ const xt=cyc?(small?[1,5,9,12,17,21,25,28]:idx):(small?[1,50,90,145,175,226]:[1,20,40,60,90,110,130,146,175,190,210,226]);
+ const bands=cyc?[[1,11,'前段  ·  1–11','#f7f9fa'],[12,17,'中段  ·  12–17','#e2f3ed'],[18,28,'恢复后  ·  18–28','#f7f9fa']]:
+ [[1,90,'前缀  ·  1–90','#f7f9fa'],[91,145,'前段  ·  91–145','#fff'],[146,175,'中段  ·  146–175','#e2f3ed'],[176,226,'恢复后  ·  176–226','#f7f9fa']];
+ const p=canvas('distribution',1,idx.length,0,top,range(0,4).map(i=>i*top/4),xt,bands,t=>parseFloat((t*100).toFixed(2))+'%',i=>i);
+ for(const k of [1,0]){if(acc)p.path(idx,series[k],colors[k]);else p.bars(idx,series[k],k)}
+ const title=i=>cyc?'第 '+i+' 个周期'+(i===28?' · 残段':''):'快照 #'+i+(i<=90?' · 前缀':' · 周期 '+cycle(i));
+ function info(i){
+  anchor=cyc?start(i):i;
+  const j=cyc?Math.min(anchor+4,226):anchor;
+  const a=series[0][i-1],b=series[1][i-1],excluded=mode==='mask'&&anchor>=146&&anchor<=175;
+  $('prev').disabled=i===1;$('next').disabled=i===idx.length;
+  $('focusText').innerHTML='<b>'+title(i)+'</b>　<span class="note">'+(cyc?'#'+anchor+(anchor!==j?'–'+j:''):'epoch '+(anchor+data.offset).toFixed(3))+'</span><small><span class="teal">'+pct(a,3)+'</span>　<span class="iris">'+pct(b,3)+'</span>　'+pp(a-b)+' 个百分点'+(excluded?' · 已排除':'')+'</small>';
+  $('mini').innerHTML=range(anchor,j).map(n=>{
+   const left=role(A,n),right=role(B,n),kind=left===right?left:(cyc?'S':'stable')+'/'+right;
+   return '<div class="tile"><span>#'+n+' '+kind+'</span><b class="teal">'+pct(A[mode].w[n-1],cyc?2:4)+'</b><b class="iris">'+pct(B[mode].w[n-1],cyc?2:4)+'</b></div>'
+  }).join('');
+ }
+ p.finish(idx,cyc?Math.max(1,cycle(anchor)):anchor,info,i=>'<b>'+title(i)+'</b><br>中段 stable　<i>'+pct(series[0][i-1],3)+'</i><br>'+roles[1]+'　'+pct(series[1][i-1],3)+'<br>差值　'+pp(series[0][i-1]-series[1][i-1])+' 个百分点',true);
+ $('graphHint').textContent=(cyc?'周期编号':'快照编号')+'　·　悬停、点按或用方向键查看';
+ $('foot').textContent=cyc?'按原计划每 5 轮分组，各组权重均为占整个 ensemble 的比例。前 90 个快照单列在下方，第 28 个周期仅有 #226。D1 / D2 为两次 decay，S 为 stable。':(acc?'累计到所选编号的总权重，右侧明细为该快照单独的权重。':'每个快照占整个 ensemble 的权重，含前 90 个前缀快照。')+' 阴影标出改为 stable 的 30 轮。';
+}
+function drawCurve(){
+ tabs('curveTabs',view);
+ const dc=view==='d1'||view==='d2',full=view==='all',n=view==='d2'?1:0;
+ const idx=dc?suffix.filter(i=>(i-176)%5===n):range(full?0:130,226);
+ const series=[A,B].map(s=>idx.map(i=>i===0?data.zero:s.val[i-1]));
+ const lo=dc?Math.floor((Math.min(...series.flat())-.001)*1000)/1000:full?4.3:4.45;
+ const hi=dc?Math.ceil((Math.max(...series.flat())+.001)*1000)/1000:full?11.2:4.85;
+ const narrow=$('curve').clientWidth<640;
+ const xt=dc?idx.filter((_,j)=>j%(narrow?3:1)===0):full?[0,45,90,145,175,226]:narrow?[130,146,175,200,226]:[130,140,146,155,165,175,185,195,205,215,226];
+ const shades=dc?[]:[[146,175,'中段 stable','#e2f3ed']];
+ const ticks=dc?range(0,4).map(i=>lo+(hi-lo)*i/4):full?[4.5,6,8,10]:[4.5,4.6,4.7,4.8];
+ const p=canvas('curve',idx[0],idx[idx.length-1],lo,hi,ticks,xt,shades,t=>dc?t.toFixed(3):t,i=>i);
+ for(const k of [1,0])p.path(idx,series[k],colors[k],dc);
+ function read(i,tag){
+  const j=idx.indexOf(i),a=series[0][j],b=series[1][j];
+  return (i?'#'+i+' · epoch '+(i+data.offset).toFixed(3):'初始模型')+tag+'中段 stable　'+digits(a)+tag+roles[1]+'　'+digits(b)+tag+'差值　'+signed(a-b)
+ }
+ p.finish(idx,mark,i=>{mark=i;$('valRead').textContent=read(i,'　')},i=>read(i,'<br>'),false);
+ $('valHint').textContent=full?'横轴为快照编号，第 0 轮用相同 seed 补测':'横轴为快照编号 · NLL 越低越好';
+ const sample=dc?idx:suffix;
+ const diffs=sample.map(i=>A.val[i-1]-B.val[i-1]);
+ $('valStory').textContent='恢复后'+(dc?'该位置的':'的')+sample.length+' 对 decay 快照中，中段 stable 有 '+diffs.filter(d=>d<0).length+' 个 NLL 更低，平均差值为 '+signed(mean(diffs))+'。'+(ref==='control'?'两组在第 145.248 轮共享同一检查点。':'历史运行的前缀从第 69 轮开始已有数值差异。');
+}
+function records(){
+ $('records').innerHTML=[['stable','中段 stable'],['control','连续 2+3 · 同检查点'],['original','连续 2+3 · 历史 40%']].map(([k,label])=>{
+ const s=S[k],a=s.full,b=s.mask;
+ return '<tr class="'+(k==='stable'?'feature':'')+'"><td>'+[label,digits(a.nll),digits(b.nll),signed(b.nll-a.nll),a.active,b.active].join('</td><td>')+'</td></tr>'
+ }).join('');
+ const [diff,lo,hi]=data.pairs['stable-control'];
+ $('conclusion').textContent='两组都去掉中段后，实验组的 NLL 低 '+digits(S.control.mask.nll-A.mask.nll)+'。把中间 30 个快照放回对照组，可以降低 '+digits(S.control.mask.nll-S.control.full.nll)+'。实验组放回这 30 个快照后，NLL 在数值精度内不变。';
+ $('ci').textContent='同检查点全量比较的 NLL 差值为 '+signed(diff)+'，配对 95% 区间为 ['+signed(lo)+', '+signed(hi)+']。按验证文本每 32 行分块抽样 10,000 次。仅有一次配对训练，区间只反映验证文本的抽样波动。两组都曾因存储配额从第 160 轮续训。';
+}
+
+$('csv').onclick=()=>{
+ const csv=[['anchor','epoch','cycle','selected_fit','stable_stage','stable_weight','baseline','baseline_stage','baseline_weight','delta_weight','stable_nll','baseline_nll']];
+ for(const i of range(1,226)){
+  const a=A[mode].w[i-1],b=B[mode].w[i-1];
+  csv.push([i,i+data.offset,i<=90?0:cycle(i),mode,role(A,i),a,ref,role(B,i),b,a-b,A.val[i-1],B.val[i-1]])
+ }
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+csv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='stable-vs-'+ref+'-'+mode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+};
+$('fit').onchange=$('ref').onchange=stats;
+for(const b of $('weightTabs').children)b.onclick=()=>{wt=b.dataset.id;drawWeights()};
+for(const b of $('curveTabs').children)b.onclick=()=>{view=b.dataset.id;drawCurve()};
+if(root!==document){
+ $('back').href='#archive';
+ root.querySelectorAll('a[href^="#"]').forEach(el=>el.onclick=e=>{
+   const dest=$(el.hash.slice(1));
+   if(dest){e.preventDefault();dest.scrollIntoView({block:'start'});}
+ });
+ if(location.protocol!=='file:')root.querySelector('.brand').innerHTML='<a href="/" style="display:flex;align-items:center;gap:10px" title="回到 n + m 对照">'+root.querySelector('.brand').innerHTML+'</a>';
+}else if(location.protocol==='file:')$('back').hidden=true;
+function initFGE(f){
+ if(!f)return;
+ $('fge').hidden=$('fgeLink').hidden=false;
+ const names={all:'全部快照',valleys:'仅低谷',prefix_valleys:'前缀 + 低谷'};
+ $('fgeRows').innerHTML=f.scores.map(r=>'<tr class="'+(r.name==='all'?'feature':'')+'"><td>'+[names[r.name],digits(+r.val),r.active+' / '+r.candidates,pct(+r.prefix_mass),pct(+r.low_mass),pct(+r.high_mass)].join('</td><td>')+'</td></tr>').join('');
+ const v=+f.scores[0].val;
+ $('fgeCompare').textContent='FGE 全量拟合的验证 NLL 为 '+digits(v)+'。相对连续 2+3（'+digits(S.control.full.nll)+'）变化 '+signed(v-S.control.full.nll)+'，相对中段 stable（'+digits(A.full.nll)+'）变化 '+signed(v-A.full.nll)+'。';
+ let kind='w',active=1;
+ function render(){
+  tabs('fgeTabs',kind);
+  const weight=kind==='w',idx=range(1,68),ys=['low','high'].map(k=>f.cycles.map(row=>Number(row[k+(weight?'_w':'')])));
+  const vs=kind==='low'?ys[0]:ys.flat(),hi=weight?Math.ceil(Math.max(...vs)*105)/100:Math.max(...vs)+.003;
+  const lo=weight?0:Math.min(...vs)-.003;
+  const p=canvas('fgeChart',1,68,lo,hi,range(0,4).map(i=>lo+(hi-lo)*i/4),$('fgeChart').clientWidth<600?[1,12,24,36,48,60,68]:[1,5,10,15,20,25,30,35,40,45,50,55,60,65,68],[],x=>weight?pct(x,1):x.toFixed(3),i=>i);
+  for(const k of (kind==='low'?[0]:[1,0])){if(weight)p.bars(idx,ys[k],k);else p.path(idx,ys[k],colors[k],true)}
+  function read(i,sep){
+   const r=f.cycles[i-1];
+   return '第 '+i+' 个周期'+sep+'低谷 #'+(89+i*2)+'　'+digits(+r.low)+' · '+pct(+r.low_w,3)+sep+'峰顶 #'+(90+i*2)+'　'+digits(+r.high)+' · '+pct(+r.high_w,3)
+  }
+  p.finish(idx,active,i=>{active=i;$('fgeRead').textContent=read(i,'　')},i=>read(i,'<br>'),false);
+ }
+ for(const b of $('fgeTabs').children)b.onclick=()=>{kind=b.dataset.id;render()};
+ $('fgeCSV').onclick=()=>{
+  const a=document.createElement('a');a.download='fge-snapshots.csv';
+  a.href=URL.createObjectURL(new Blob([f.csv],{type:'text/csv;charset=utf-8'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ };
+ new ResizeObserver(render).observe($('fgeTabs'));
+ render();
+ if(location.hash==='#fge')requestAnimationFrame(()=>$('fge').scrollIntoView());
+}
+/*RECIPE*/
+/*JOINT*/
+let powerObserver;
+function powerViewer(grid){
+ if(!grid)return;
+ $('power').hidden=$('powerLink').hidden=false;
+ const isNew=grid===data.powerNext,isThird=grid===data.powerThird;
+ tabs('powRounds',isThird?'third':isNew?'new':'old');
+ for(const btn of $('powRounds').children)btn.onclick=()=>powerViewer(({third:data.powerThird,new:data.powerNext,old:data.power})[btn.dataset.id]);
+ const rows=grid.rows,ready=rows.filter(r=>r.val!=null).sort((a,b)=>a.cal-b.cal),best=ready[0],pick=$('powPick');
+ const ctrl=r=>data.freq.results.find(s=>s.depth===9&&s.lr===1.4&&s.wd===.6&&s.y===r.y);
+ const label=r=>'y = '+r.y+' · A = '+r.A.toFixed(1)+' · q = '+r.q;
+ $('powStatus').textContent='完成 '+ready.length+' / 8';
+ $('powLead').textContent=best?'当前校准最优为 '+label(best)+'，验证 NLL '+digits(best.val)+'，相对同起点线性调度 '+signed(best.val-ctrl(best).val)+'。':grid.ready?'第 32、54 轮前缀均已通过校验。刷新可查看各组的最新进度。':'共享前缀 '+grid.prefixState+'，已完成 '+grid.prefix+' / 54 轮。';
+ if(isThird){
+   const status=grid.ready?'第 75、97 轮前缀均已通过校验。':'第 97 轮共享前缀'+grid.prefixState+'，进度 '+Math.max(grid.prefix,75)+' / 97。';
+   $('powLead').textContent=best?$('powLead').textContent+' 相对上轮最优 4.303787 为 '+signed(best.val-4.303787093093369)+'。':status+'刷新可查看训练进度。';
+ }
+ if(isNew){
+   const msg='沿用上轮作业 161134。'+(grid.ready?'':'第 75 轮共享前缀'+grid.prefixState+'，进度 '+Math.max(grid.prefix,54)+' / 75。');
+   $('powLead').textContent=msg+(ready.length>1?$('powLead').textContent:'其余 7 组等待完整评分。');
+ }
+ pick.replaceChildren();
+ $('powTable').innerHTML=rows.map((r,i)=>{
+  pick.add(new Option(label(r),i));
+  const fields=[r.y,r.A.toFixed(1),r.q,r.ids.length,r.job,r.done>0&&r.done<226?r.done+' / 226':r.state,r.cal?digits(r.cal):'—',r.val?digits(r.val):'—',r.val?signed(r.val-ctrl(r).val):'—',r.val?signed(r.val-A.full.nll):'—'];
+  return '<tr class="'+(r===best?'feature':'')+'"><td>'+fields.join('</td><td>')+'</td></tr>'
+ }).join('');
+ if(best)pick.value=String(rows.indexOf(best));
+ $('powFiles').hidden=!grid.paired.length||location.protocol==='file:';
+ Array.from($('powFiles').children).forEach((link,i)=>link.href='/starts/'+(isThird?'third':isNew?'next':'power')+'_'+['scores','snapshots','paired'][i]+'.csv');
+ let mark=rows[+pick.value].ids[0];
+ function draw(){
+  const r=rows[+pick.value],base=data.freq.schedules['9-'+Math.round(10*r.y)],idx=range(1,226);
+  const graph=canvas('powChart',1,226,0,1,[0,.25,.5,.75,1],[1,45,90,135,180,226],[],t=>pct(t,0),i=>i);
+  graph.path(idx,base.frequency,violet);graph.path(idx,r.input,green);
+  function row(i,sp){
+   const t=i<=10?'前缀':r.ids.includes(i)?'decay':'stable';
+   return '#'+i+' · '+t+sp+'目标频率 '+pct(r.input[i-1])+sp+'累计 decay '+r.ids.filter(n=>n<=i).length+(r.weights?sp+'权重 '+pct(r.weights[i-1],4):'');
+  }
+  graph.finish(idx,mark,i=>{mark=i;$('powPoint').textContent=row(i,'　')},i=>row(i,'<br>'),false);
+  $('powTicks').innerHTML=[r.ids,base.decays].map((arr,j)=>'<svg style="width:100%;height:17px;background:#f1f4f6" preserveAspectRatio="none" viewBox="0 0 226 16">'+arr.map(n=>'<rect x="'+(n-.93)+'" height="16" width=".86" fill="'+[green,violet][j]+'"/>').join('')+'</svg>').join('');
+  const pair=grid.paired.find(p=>p.key===r.key&&p.reference==='linear'+Math.round(r.y*10));
+  $('powDelta').textContent='上排为幂函数，下排为线性调度。竖线表示一次 decay，首次出现在第 '+r.ids[0]+' 轮。'+(r.val?'有效快照 '+r.active+' / 226，decay 权重 '+pct(r.mass)+'。':'')+(pair?'相对线性对照的验证 NLL 差值为 '+signed(pair.delta)+'，按验证文本配对的 95% 区间为 ['+signed(pair.low)+', '+signed(pair.high)+']。':'');
+ }
+ pick.onchange=()=>{mark=rows[+pick.value].ids[0];draw()};
+ powerObserver?.disconnect();draw();powerObserver=new ResizeObserver(draw);powerObserver.observe($('powChart'));
+ if(location.hash==='#power')requestAnimationFrame(()=>$('power').scrollIntoView());
+}
+powerViewer(data.powerThird||data.powerNext||data.power);
+function frequency(f){
+ if(!f)return;
+ $('frequency').hidden=$('freqLink').hidden=false;
+ let depth='9';
+ const colors=['#087c70','#7357bb','#bc5c22','#2467ae','#bb4674'];
+ function stripes(){
+  tabs('freqDepth',depth);
+  const ys=Object.keys(f.schedules).filter(k=>k.startsWith(depth+'-')).map(k=>Number(k.split('-')[1]));
+  $('stripes').innerHTML=ys.map(y=>{
+    const sched=f.schedules[depth+'-'+y];
+    const bars=sched.decays.map(n=>'<rect x="'+(n-1+.07)+'" width=".86" height="24" fill="'+colors[y]+'"/>').join('');
+    return '<div style="display:flex;align-items:center;gap:9px;margin:9px 0"><b style="width:50px;font-size:13px;color:'+colors[y]+'">y = '+(y/10).toFixed(1)+'</b><svg data-y="'+y+'" style="height:24px;flex:1;min-width:0;cursor:crosshair" preserveAspectRatio="none" viewBox="0 0 '+sched.size+' 24"><rect width="'+sched.size+'" height="24" fill="#edf2f2"/><rect width="'+sched.start+'" height="24" fill="#bfcfd2"/>'+bars+'</svg><b style="width:68px;text-align:right">'+sched.decays.length+' / '+sched.size+'</b></div>';
+  }).join('');
+  $('frRead').textContent='首次 decay 的快照编号依次为 '+ys.map(y=>'#'+f.schedules[depth+'-'+y].decays[0]).join('、')+'。悬停或点按查看具体位置。';
+  $('stripes').querySelectorAll('svg').forEach(el=>el.onpointermove=el.onclick=e=>{
+    const b=el.getBoundingClientRect(),y=el.dataset.y,s=f.schedules[depth+'-'+y],n=Math.min(s.size,Math.max(1,1+Math.floor(s.size*(e.clientX-b.left)/b.width)));
+    $('frRead').textContent='y = '+(y/10).toFixed(1)+'　#'+n+'　'+(n<=s.start?'warmup 前缀':s.decays.includes(n)?'decay':'stable')+'　目标频率 '+pct(s.frequency[n-1])+'　累计 '+s.decays.filter(v=>v<=n).length+' 次 decay';
+  });
+ }
+ for(const b of $('freqDepth').children)b.onclick=()=>{depth=b.dataset.id;stripes()};
+ stripes();
+ $('numReady').textContent='完整预算已完成 '+f.results.length+' / '+f.status.length;
+ const tr=(values,hi)=>'<tr class="'+(hi?'feature':'')+'"><td>'+values.join('</td><td>')+'</td></tr>';
+ $('probeRows').innerHTML=f.probes.map(r=>tr([r.y.toFixed(1),r.decays,digits(.08*r.peak_lr),digits(r.peak_wd),digits(r.cal),digits(r.val)],false)).join('');
+ $('frResults').innerHTML=[...f.status].sort((a,b)=>a.depth-b.depth||a.lr-b.lr||b.wd-a.wd||a.y-b.y).map(s=>{
+  const r=f.results.find(t=>t.job===s.job);
+  const label=({RUNNING:'训练中',PENDING:'排队中',DEADLINE:'到时未启动',CANCELLED:'已取消',FAILED:'失败',TIMEOUT:'超时'})[s.state]||s.state;
+  return tr([s.y.toFixed(1),'D'+s.depth,r?digits(.08*r.peak_lr):'—',r?digits(r.peak_wd):'—',s.decays+' / '+s.epochs,r?r.active:'—',r?digits(r.cal):label,r?digits(r.val):'—',r?signed(r.val-f.reference):'—'],f.leaders.some(t=>t.job===s.job))
+ }).join('');
+ if(f.results.length && f.series){
+  $('frWeightPanel').hidden=false;
+  const pick=$('frPick'), legend={prefix:'前缀',stable:'stable',decay:'decay'};
+  const base=A.full.w.map((w,i)=>[A.role[i],w,A.val[i]]);
+  pick.innerHTML=f.results.map((r,i)=>'<option value="'+i+'">y='+r.y.toFixed(1)+' · D'+r.depth+' · LR '+digits(.08*r.peak_lr)+' · WD '+digits(r.peak_wd)+'</option>').join('');
+  pick.onchange=()=>{
+   const r=f.results[+pick.value], pair=f.paired.find(p=>p.key===r.key);
+   const rows=[f.series[r.key],base],top=Math.max(...rows.flat().map(s=>s[1]));
+   $('frScale').textContent='权重范围 0 – '+pct(top);
+   $('frDelta').textContent='验证 NLL '+digits(r.val)+'，相对中段 stable 为 '+signed(r.val-f.reference)+(pair?'，95% 配对区间 ['+signed(pair.lo)+', '+signed(pair.hi)+']':'')+'。';
+   const vs2=f.matched?.find(p=>p.key===r.key);
+   if(vs2)$('frDelta').textContent+=' 相对同超参 y = 0.2 为 '+signed(vs2.diff)+'，95% 配对区间 ['+signed(vs2.lo)+', '+signed(vs2.hi)+']。';
+   $('frBreakdown').innerHTML=rows.map((series,k)=>{
+    const avg=sum(series.map(s=>s[1]*s[2])),val=k?A.full.nll:r.val;
+    return tr([k?'中段 stable':'y = '+r.y.toFixed(1),digits(avg),digits(avg-val),digits(val),pct(sum(series.slice(Math.round(series.length*.8)).map(s=>s[1])))],!k);
+   }).join('');
+   $('frBars').innerHTML=rows.map((series,k)=>{
+    const marks=series.map(([t,w],i)=>'<rect x="'+(i+.05)+'" y="'+(100-100*w/top)+'" width=".90" height="'+(100*w/top)+'" fill="'+({prefix:'#8099a4',stable:violet,decay:green})[t]+'"/>').join('');
+    const mass=sum(series.filter(s=>s[0]==='decay').map(s=>s[1]));
+    return '<div class="row note"><b>'+(k?'中段 stable':'y = '+r.y.toFixed(1))+' · '+series.length+' 个快照</b><span>decay 权重 '+pct(mass)+'</span></div><svg style="background:#f5f8f8;width:100%;height:90px;cursor:crosshair" preserveAspectRatio="none" viewBox="0 0 '+series.length+' 100">'+marks+'</svg>';
+   }).join('');
+   $('frHover').textContent='悬停或点按任意快照，可查看其权重与单模型验证 NLL。';
+   $('frBars').querySelectorAll('svg').forEach((el,k)=>el.onpointermove=el.onclick=e=>{
+    const box=el.getBoundingClientRect(),n=rows[k].length,i=Math.max(0,Math.min(n-1,Math.floor(n*(e.clientX-box.left)/box.width)));
+    const [t,w,v]=rows[k][i];
+    $('frHover').textContent=(k?'中段 stable':'y = '+r.y.toFixed(1))+'　#'+(i+1)+'　'+legend[t]+'　权重 '+pct(w,4)+'　单模型验证 NLL '+digits(v);
+   });
+  };
+  pick.onchange();
+ }
+ if(location.hash==='#frequency')requestAnimationFrame(()=>$('frequency').scrollIntoView());
+}
+function countViewer(ab){
+ if(!ab)return;
+ $('snapshot-counts').hidden=$('abLink').hidden=false;
+ if(location.protocol==='file:')$('abFiles').style.display='none';
+ $('abSize').textContent=ab.unique_postwarm+' 个去重后的 decay 快照';
+ if(ab.pairs){
+   $('pairPanel').hidden=false;
+   const formats={first_two:'所有连续段',completed_exactly_two:'恰好两轮后恢复 stable',linear:'线性频率',periodic:'周期与中段 stable',all_adjacent:'扩展比较 · 任意相邻两轮'};
+   const row=xs=>'<tr><td>'+xs.join('</td><td>')+'</td></tr>';
+   $('abPairs').innerHTML=Object.entries(formats).map(([key,title])=>{
+     const r=ab.pairs.find(v=>v.group===key);
+     return row([title,r.n,r.second_wins,signed(+r.mean),r.second_weight_larger]);
+   }).join('');
+   $('abMass').innerHTML=ab.mass.filter(r=>r.trajectory.startsWith('y')).map(r=>row([r.trajectory.slice(1),r.isolated,r.isolated_active,pct(+r.mass_isolated)])).join('');
+ }
+ const cmp=ab.collisions.different_history;
+ $('abMatched').textContent='相同 (a, b) 且历史顺序不同的 '+cmp.groups+' 组中，组内最大差值的中位数为 '+digits(cmp.median)+'。例如 a = 35、b = 103 时，y = 0.1 的 NLL 为 4.498913，连续 decay 的 NLL 为 4.577826。';
+ const run=$('abRun'),split=$('abSplit'),method=$('abMethod');
+ if(Object.values(ab.chart)[0][0].length<9)method.querySelector('[value="8"]').disabled=true;
+ const label=k=>k.startsWith('y0.')?'y = '+k.slice(1):({middle_stable:'40% · 中段 stable',middle_control:'40% · 配对对照'})[k]||k.replace(/(.*)_p([0-9]+)_n([0-9]+)_m([0-9]+)/,(_,g,n,a,b)=>Math.round(+n/226*100)+'% · '+a+'+'+b+(g==='2h'?' · 初次':''));
+ for(const k of Object.keys(ab.chart))run.add(new Option(label(k),k));
+ run.value=ab.chart['y0.4']?'y0.4':'y0.2';
+ for(const [k,s] of [['new','新轨迹合计'],['y0.3','y = 0.3'],['y0.4','y = 0.4']])if(ab.scores.some(r=>r.section===k))split.add(new Option(s,k));
+ if(ab.chart['y0.4'])split.value='new';
+ function table(){
+   const names={counts:'a、b · 八项',time:'仅 a+b',b_only:'仅 b',recent:'加近期历史 · 十一项',compact:'a、b · 四项'};
+   $('abScores').innerHTML=ab.scores.filter(r=>r.section===split.value).map(r=>'<tr><td>'+[r.scope==='all'?'不区分':r.scope,names[r.kind],r.n,r.mae.toFixed(5),r.rmse.toFixed(5),r.r2.toFixed(3)].join('</td><td>')+'</td></tr>').join('');
+ }
+ function renderAB(){
+   const k=Number(method.value),series=ab.chart[run.value];
+   $('abFormula').textContent=({
+    5:'f = 4.15531 + 0.12232/t + 0.28431t − 0.07114t² + 0.19765u − 0.03154u/t − 0.13130ut + 0.20882u²',
+    6:'f = 4.28267 + 0.10891/t + 0.04961t + 0.02003t² + 0.27427u − 0.06071u/t − 0.24835ut + 0.26555u² + 0.01308D + 0.04038p₅ + 0.04124p₂₀。上一轮为 decay 时 D 取 1，否则取 0。p₅、p₂₀ 分别是此前 5 轮、20 轮中 decay 的比例，历史不足时按零补齐。',
+    9:'设 z = (b + 11) / 100。f = 3.91885 + 0.14779/z + 0.69597z − 0.24153z²。仅使用已完成的 stable 轮数 b。',
+    8:'f = 4.19442 + 0.11781/t + 0.22085t − 0.03931t²。这里只用当前快照编号 t × 100，同一轮得到相同预测。',
+    7:'f = 4.42721 + 0.07664/t − 0.00694t + 0.14032u'
+   })[k];
+   const rows=series,idx=rows.map(r=>r[0]),vs=rows.flatMap(r=>[r[4],r[k]]);
+   const lo=Math.floor(Math.min(...vs)*100-1)/100,hi=Math.ceil(Math.max(...vs)*100+1)/100;
+   const xt=range(0,4).map(j=>Math.round(idx[0]+j*(idx.at(-1)-idx[0])/4));
+   const p=canvas('abPlot',idx[0],idx.at(-1),lo,hi,range(0,4).map(j=>lo+j*(hi-lo)/4),[...new Set(xt)],[],t=>t.toFixed(2),i=>i);
+   for(const j of [k,4])p.path(idx,rows.map(r=>r[j]),j===4?green:violet,idx.length<35);
+   function value(i,sep){
+     const row=rows[idx.indexOf(i)];
+     return '#'+i+' · a='+row[2]+'，b='+row[3]+sep+'实测 '+digits(row[4])+sep+'预测 '+digits(row[k])+sep+'预测偏差 '+signed(row[k]-row[4]);
+   }
+   p.finish(idx,idx[0],i=>$('abRead').textContent=value(i,'　'),i=>value(i,'<br>'),false);
+   $('abError').textContent=rows.length+' 个快照 · MAE '+mean(rows.map(r=>Math.abs(r[k]-r[4]))).toFixed(5);
+ }
+ split.onchange=table;run.onchange=method.onchange=renderAB;
+ table();renderAB();
+ new ResizeObserver(renderAB).observe($('abPlot'));
+ if(location.hash==='#snapshot-counts')requestAnimationFrame(()=>$('snapshot-counts').scrollIntoView());
+}
+countViewer(data.ab);
+records();stats();initFGE(data.fge);frequency(data.freq);
+new ResizeObserver(()=>{drawWeights();drawCurve()}).observe($('metrics'));
+</script>
+</body></html>

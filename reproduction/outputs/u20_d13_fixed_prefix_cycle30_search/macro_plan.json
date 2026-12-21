@@ -1,0 +1,269 @@
+{
+  "base_plan_sha256": "f3efbd0073bddeb609dbf7c17e5ef72b7c8270538d2cd4ca6f0b5821124a4159",
+  "worker_sha256": "fbb2cb86e36c35288bca239e2f944bcb2335e10c3b6160c94f9b689459619fbe",
+  "runner_sha256": "29a37fe3e56b0ad2134b58eb37e39b6ceb884f064967750098a8ebe7586a4d62",
+  "seed0_calibration_leader": "s0-ab4a5354783632",
+  "frozen": "2026-12-12T02:53:37.530626+08:00",
+  "variants": [
+    {
+      "label": "stable_trunk_independent_1e_decay",
+      "mode": "trunk",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.0,
+        "floor": 0.08,
+        "power": 1.0,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.7,
+        "wd_end": 1.0,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "decay"
+      ],
+      "stable_lr": 1.05,
+      "stable_wd": 0.85
+    },
+    {
+      "label": "two_epoch_linear",
+      "mode": "two",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.0,
+        "floor": 0.08,
+        "power": 1.0,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.7,
+        "wd_end": 1.0,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "decay"
+      ],
+      "stable_lr": 1.05,
+      "stable_wd": 0.85
+    },
+    {
+      "label": "four_decays_two_stable",
+      "mode": "periodic",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.0,
+        "floor": 0.08,
+        "power": 1.0,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.7,
+        "wd_end": 1.0,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "decay",
+        "decay",
+        "decay",
+        "decay",
+        "stable",
+        "stable"
+      ],
+      "stable_lr": 1.05,
+      "stable_wd": 0.85
+    },
+    {
+      "label": "one_epoch_linear_reference",
+      "mode": "one",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.0,
+        "floor": 0.08,
+        "power": 1.0,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.7,
+        "wd_end": 1.0,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "decay"
+      ],
+      "stable_lr": 1.05,
+      "stable_wd": 0.85
+    },
+    {
+      "label": "one_epoch_calibration_leader",
+      "mode": "one",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.1,
+        "floor": 0.14,
+        "power": 0.65,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.58298,
+        "wd_end": 0.83282,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "decay"
+      ],
+      "stable_lr": 1.05,
+      "stable_wd": 0.85
+    },
+    {
+      "label": "continuous_stable",
+      "mode": "flat",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.0,
+        "floor": 0.08,
+        "power": 1.0,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.7,
+        "wd_end": 1.0,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "stable"
+      ],
+      "stable_lr": 1.05,
+      "stable_wd": 0.85
+    },
+    {
+      "label": "two_epoch_tuned",
+      "mode": "two",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.1,
+        "floor": 0.14,
+        "power": 0.65,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.58298,
+        "wd_end": 0.83282,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "decay"
+      ],
+      "stable_lr": 1.05,
+      "stable_wd": 0.85
+    },
+    {
+      "label": "two_decays_two_stable",
+      "mode": "periodic",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.0,
+        "floor": 0.08,
+        "power": 1.0,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.7,
+        "wd_end": 1.0,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "decay",
+        "decay",
+        "stable",
+        "stable"
+      ],
+      "stable_lr": 1.05,
+      "stable_wd": 0.85
+    },
+    {
+      "label": "stable_trunk_tuned_decay",
+      "mode": "trunk",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.1,
+        "floor": 0.14,
+        "power": 0.65,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.58298,
+        "wd_end": 0.83282,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "decay"
+      ],
+      "stable_lr": 0.85,
+      "stable_wd": 0.85
+    },
+    {
+      "label": "six_decays_one_stable_tuned",
+      "mode": "periodic",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.1,
+        "floor": 0.14,
+        "power": 0.65,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.58298,
+        "wd_end": 0.83282,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "decay",
+        "decay",
+        "decay",
+        "decay",
+        "decay",
+        "decay",
+        "stable"
+      ],
+      "stable_lr": 1.05,
+      "stable_wd": 0.85
+    },
+    {
+      "label": "stable_epoch_then_decay_epoch",
+      "mode": "periodic",
+      "params": {
+        "peak": 1.05,
+        "end_peak_ratio": 1.0,
+        "floor": 0.08,
+        "power": 1.0,
+        "peak_hold": 0.0,
+        "cosine_mix": 0.0,
+        "floor_hold": 0.0,
+        "wd_start": 0.7,
+        "wd_end": 1.0,
+        "wd_late_ratio": 1.0,
+        "peak_alternation": 0.0
+      },
+      "pattern": [
+        "stable",
+        "decay"
+      ],
+      "stable_lr": 1.05,
+      "stable_wd": 0.85
+    }
+  ],
+  "primary": "first 30 natural endpoints with actual post-prefix training cost",
+  "fixed_compute": "15 eligible endpoints within 30 epochs, 30 within 60. Deterministic uniform thinning.",
+  "trunk": "For each stable epoch restore its complete state after a separate next-data-epoch decay. Charge both paths."
+}

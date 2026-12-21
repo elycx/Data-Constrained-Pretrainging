@@ -1,0 +1,8 @@
+Mon Dec 21 02:15:01 CST 2026
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+58d25a0bc47e441a5e6dc315ae1f8377b3bfa4a6241f157306291d6f0c72dc49  reproduction/u10_branch/q12_report.sh
+847445520343be0ce5a5f644c0894cf672d25c42cf783145cf192241fc7169bb  reproduction/u10_branch/q12_report.py
+3a6787faa2d57cc687700a0d9893a96f478ba77a03833f4c49ed27ca7d3abd76  reproduction/u10_branch/q12_plot.py
+llmenv + .venv CPU log slurm-%j.out
+sbatch -p dev --qos=dev -N1 -n1 -c2 --mem=4G -t 00:06:00 -J q12_report -o slurm-%j.out --dependency=afterany:165649:165650:165651:165652 reproduction/u10_branch/q12_report.sh report
+Submitted batch job 165653

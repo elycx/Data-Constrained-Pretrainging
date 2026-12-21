@@ -1,5 +1,11 @@
 # 2610.37842 小规模复现
 
+**2026-12-21 · 最新实验**　[10M / 20M 的 q 调度、独立双轨迹与优化器重置实验，含环境清单和复现命令](reproduction/u10_branch/EXPERIMENTS.md)
+
+**2026-12-16 · U10，K=58**　[共享主干重建、分支改动与 M=2 对照](reproduction/outputs/u10_branch/README.md)
+
+**2026-12-16 · U10，1e18 FLOPs**　[原论文 M=1、2、3 的训练预算、官方评分与最终快照](reproduction/outputs/paper_u10_c1e18/README.md)
+
 **2026-12-15 · U10，1e18 FLOPs**　[当前六组实验的环境、配置与 Slurm 复现步骤](reproduction/u10_law/README.md)
 
 状态：四次 GPU 训练和 ensemble 评估均已完成。Slurm 作业 `20413` 于北京时间 2026-11-07 22:34:34–22:52:18 在 llm-node02 的 1 张 H100 80GB 上运行，耗时 17分44秒，状态 COMPLETED、退出码 0:0。结果见 `reproduction/outputs/results.json`，完整日志见 `slurm-20413.out`。

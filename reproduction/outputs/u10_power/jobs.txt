@@ -1,0 +1,63 @@
+2026-12-19T17:13:11.003512+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+{'power_grid.py': '4c1e731f3fca9770a9fcc518ee94fed3e7fa46701ed0f7ac65f3ee8f74077ee9', 'power_grid.sh': 'a4783f7090f7680870a750a8512bba08102611e22befba944fae9d17bdb66bce', 'power_submit.py': '86c3a2b3c9e0458101fefcbe391167ccb7cfcca4ec517d4544a29c330d545241', 'period2h.py': '16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a', 'frequency.py': '0d5b57c8aa16298d2c0d56f3f21f648f3c821fb9e57f5fcf8e2235b3ce1f40e0'}
+llmenv + .venv, BF16 H100 SDPA torch.compile
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 38 --no-requeue -J pow_prefix -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/power_grid.sh prefix
+Submitted batch job 161128
+/mnt/oss/user/xcyle/project/slurm-161128.out
+2026-12-19T17:13:11.049508+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+{'power_grid.py': '4c1e731f3fca9770a9fcc518ee94fed3e7fa46701ed0f7ac65f3ee8f74077ee9', 'power_grid.sh': 'a4783f7090f7680870a750a8512bba08102611e22befba944fae9d17bdb66bce', 'power_submit.py': '86c3a2b3c9e0458101fefcbe391167ccb7cfcca4ec517d4544a29c330d545241', 'period2h.py': '16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a', 'frequency.py': '0d5b57c8aa16298d2c0d56f3f21f648f3c821fb9e57f5fcf8e2235b3ce1f40e0'}
+llmenv + .venv, BF16 H100 SDPA torch.compile
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 105 --no-requeue -J pow_y1_A9_q4 -o slurm-%j.out --dependency=afterok:161128 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/power_grid.sh y1_A9_q4
+Submitted batch job 161129
+/mnt/oss/user/xcyle/project/slurm-161129.out
+2026-12-19T17:13:11.079117+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+{'power_grid.py': '4c1e731f3fca9770a9fcc518ee94fed3e7fa46701ed0f7ac65f3ee8f74077ee9', 'power_grid.sh': 'a4783f7090f7680870a750a8512bba08102611e22befba944fae9d17bdb66bce', 'power_submit.py': '86c3a2b3c9e0458101fefcbe391167ccb7cfcca4ec517d4544a29c330d545241', 'period2h.py': '16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a', 'frequency.py': '0d5b57c8aa16298d2c0d56f3f21f648f3c821fb9e57f5fcf8e2235b3ce1f40e0'}
+llmenv + .venv, BF16 H100 SDPA torch.compile
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 105 --no-requeue -J pow_y1_A9_q5 -o slurm-%j.out --dependency=afterok:161128 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/power_grid.sh y1_A9_q5
+Submitted batch job 161130
+/mnt/oss/user/xcyle/project/slurm-161130.out
+2026-12-19T17:13:11.112084+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+{'power_grid.py': '4c1e731f3fca9770a9fcc518ee94fed3e7fa46701ed0f7ac65f3ee8f74077ee9', 'power_grid.sh': 'a4783f7090f7680870a750a8512bba08102611e22befba944fae9d17bdb66bce', 'power_submit.py': '86c3a2b3c9e0458101fefcbe391167ccb7cfcca4ec517d4544a29c330d545241', 'period2h.py': '16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a', 'frequency.py': '0d5b57c8aa16298d2c0d56f3f21f648f3c821fb9e57f5fcf8e2235b3ce1f40e0'}
+llmenv + .venv, BF16 H100 SDPA torch.compile
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 105 --no-requeue -J pow_y1_A10_q4 -o slurm-%j.out --dependency=afterok:161128 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/power_grid.sh y1_A10_q4
+Submitted batch job 161131
+/mnt/oss/user/xcyle/project/slurm-161131.out
+2026-12-19T17:13:11.148499+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+{'power_grid.py': '4c1e731f3fca9770a9fcc518ee94fed3e7fa46701ed0f7ac65f3ee8f74077ee9', 'power_grid.sh': 'a4783f7090f7680870a750a8512bba08102611e22befba944fae9d17bdb66bce', 'power_submit.py': '86c3a2b3c9e0458101fefcbe391167ccb7cfcca4ec517d4544a29c330d545241', 'period2h.py': '16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a', 'frequency.py': '0d5b57c8aa16298d2c0d56f3f21f648f3c821fb9e57f5fcf8e2235b3ce1f40e0'}
+llmenv + .venv, BF16 H100 SDPA torch.compile
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 105 --no-requeue -J pow_y1_A10_q5 -o slurm-%j.out --dependency=afterok:161128 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/power_grid.sh y1_A10_q5
+Submitted batch job 161132
+/mnt/oss/user/xcyle/project/slurm-161132.out
+2026-12-19T17:13:11.179407+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+{'power_grid.py': '4c1e731f3fca9770a9fcc518ee94fed3e7fa46701ed0f7ac65f3ee8f74077ee9', 'power_grid.sh': 'a4783f7090f7680870a750a8512bba08102611e22befba944fae9d17bdb66bce', 'power_submit.py': '86c3a2b3c9e0458101fefcbe391167ccb7cfcca4ec517d4544a29c330d545241', 'period2h.py': '16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a', 'frequency.py': '0d5b57c8aa16298d2c0d56f3f21f648f3c821fb9e57f5fcf8e2235b3ce1f40e0'}
+llmenv + .venv, BF16 H100 SDPA torch.compile
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 96 --no-requeue -J pow_y2_A9_q4 -o slurm-%j.out --dependency=afterok:161128 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/power_grid.sh y2_A9_q4
+Submitted batch job 161133
+/mnt/oss/user/xcyle/project/slurm-161133.out
+2026-12-19T17:13:11.211752+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+{'power_grid.py': '4c1e731f3fca9770a9fcc518ee94fed3e7fa46701ed0f7ac65f3ee8f74077ee9', 'power_grid.sh': 'a4783f7090f7680870a750a8512bba08102611e22befba944fae9d17bdb66bce', 'power_submit.py': '86c3a2b3c9e0458101fefcbe391167ccb7cfcca4ec517d4544a29c330d545241', 'period2h.py': '16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a', 'frequency.py': '0d5b57c8aa16298d2c0d56f3f21f648f3c821fb9e57f5fcf8e2235b3ce1f40e0'}
+llmenv + .venv, BF16 H100 SDPA torch.compile
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 96 --no-requeue -J pow_y2_A9_q5 -o slurm-%j.out --dependency=afterok:161128 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/power_grid.sh y2_A9_q5
+Submitted batch job 161134
+/mnt/oss/user/xcyle/project/slurm-161134.out
+2026-12-19T17:13:11.264089+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+{'power_grid.py': '4c1e731f3fca9770a9fcc518ee94fed3e7fa46701ed0f7ac65f3ee8f74077ee9', 'power_grid.sh': 'a4783f7090f7680870a750a8512bba08102611e22befba944fae9d17bdb66bce', 'power_submit.py': '86c3a2b3c9e0458101fefcbe391167ccb7cfcca4ec517d4544a29c330d545241', 'period2h.py': '16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a', 'frequency.py': '0d5b57c8aa16298d2c0d56f3f21f648f3c821fb9e57f5fcf8e2235b3ce1f40e0'}
+llmenv + .venv, BF16 H100 SDPA torch.compile
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 96 --no-requeue -J pow_y2_A10_q4 -o slurm-%j.out --dependency=afterok:161128 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/power_grid.sh y2_A10_q4
+Submitted batch job 161135
+/mnt/oss/user/xcyle/project/slurm-161135.out
+2026-12-19T17:13:11.297603+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+{'power_grid.py': '4c1e731f3fca9770a9fcc518ee94fed3e7fa46701ed0f7ac65f3ee8f74077ee9', 'power_grid.sh': 'a4783f7090f7680870a750a8512bba08102611e22befba944fae9d17bdb66bce', 'power_submit.py': '86c3a2b3c9e0458101fefcbe391167ccb7cfcca4ec517d4544a29c330d545241', 'period2h.py': '16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a', 'frequency.py': '0d5b57c8aa16298d2c0d56f3f21f648f3c821fb9e57f5fcf8e2235b3ce1f40e0'}
+llmenv + .venv, BF16 H100 SDPA torch.compile
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 96 --no-requeue -J pow_y2_A10_q5 -o slurm-%j.out --dependency=afterok:161128 --kill-on-invalid-dep=yes /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/power_grid.sh y2_A10_q5
+Submitted batch job 161136
+/mnt/oss/user/xcyle/project/slurm-161136.out

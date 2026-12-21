@@ -1,0 +1,22 @@
+{
+  "first_launch": "327f45a253b602827245678986a7425b4f05d70da1580dd20e1f4dfb1db29704",
+  "deadline": 1797568860,
+  "training_stop": 1797568650,
+  "start": 1797514910,
+  "device": "llmenv + .venv H100 SDPA",
+  "sources": {
+    "period2h.py": "16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a",
+    "period15.py": "1a7efd4f972eb1b636b53883ff36afa6314e2b581df9d7ae085b0ce9e00720d7",
+    "period15.sh": "fe389de1cc2ac7762bff16f3ad18104bdbaf8c46bb869aa329d97d208e1c9127"
+  },
+  "versions": {
+    "8": "0f469285d111fe0a9608682147d1ed55f1cb3741ada88af63dc37a9e95255214",
+    "9": "d917e7fddd0b89eb6775a48502129877ff7413d123ce8e954522c5e9d013161c",
+    "10": "2cf12bcc1b81e8bc98b55026071022939aa991f3d719b05911b0800136588a57",
+    "11": "8f836ba7aba5314589ff42b6d4bd49e4922e7f5f544f0c7c79986734c604d3e4",
+    "12": "73d8d82f3d2195c4035a200d978e30a2328062b6e0e033cd412ae9d87c8396b5"
+  },
+  "objective": "minimize full-budget joint calibration NLL; validation never used to propose",
+  "seed_policy": "search on seed 0; repeat promising configurations on other seeds",
+  "outputs": "Per-snapshot metadata and NLLs, full fitted weights, validation rows. Extra rounds use transient token packs."
+}

@@ -1,0 +1,9 @@
+2026-12-17T11:47:36+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+CPU only, llmenv + .venv, logs relative to submission directory
+3469c7bad6a9bb7f60f7c2c7549ac70a3dd7fcc8296d12a295a960cf101fa13b  reproduction/u10_branch/m2_28.py
+568101c1e1cd89a703acfe66cf57f8a670b9167f4d822141f0c6a03ca585a47c  reproduction/u10_branch/m2_28.sh
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=6G --no-requeue -t 00:20:00 -J m2-28 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/m2_28.sh
+Submitted batch job 151177

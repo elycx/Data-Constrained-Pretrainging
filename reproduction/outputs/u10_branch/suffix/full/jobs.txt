@@ -1,0 +1,43 @@
+2026-12-16T23:18:24+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+llmenv + .venv torch 2.14.0+cu130, SDPA, logs relative to cwd
+af829d63a3ebf68f7931c39eb725f35ab4574b16bd369a737217e40da73a7d7c  reproduction/outputs/u10_branch/suffix/full/design.json
+b6c23cf5d2093901ad900786a963602ad7aad49000b652c27fe7990a03382f69  reproduction/u10_branch/suffix.py
+5747329cdab3e5bff9c9591cef5ffa06df20b6f93d821217c3ed9dafe4dab621  reproduction/u10_branch/suffix_full.py
+57682d448b9acddab8225e5ae67d428dfe156e6910e0b9c033b5c29163f4a592  reproduction/u10_branch/suffix.sh
+573727673f7453a5ae49d3d343079996c0d3317bacc7907750a5712486cb60fd  reproduction/u10_branch/suffix_full.sh
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:00:00 -J suf-main0 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_full.sh stable 0
+Submitted batch job 141421
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:15:00 -J suf-fork0 --dependency=afterok:141421 --kill-on-invalid-dep=yes --array=0-1 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_full.sh branch
+Submitted batch job 141422
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:00:00 -J suf-main1 --dependency=afterok:141421 --kill-on-invalid-dep=yes -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_full.sh stable 1
+Submitted batch job 141423
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:15:00 -J suf-fork1 --dependency=afterok:141423 --kill-on-invalid-dep=yes --array=2-3 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_full.sh branch
+Submitted batch job 141424
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:00:00 -J suf-main2 --dependency=afterok:141423:141422 --kill-on-invalid-dep=yes -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_full.sh stable 2
+Submitted batch job 141425
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:15:00 -J suf-fork2 --dependency=afterok:141425 --kill-on-invalid-dep=yes --array=4-5 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_full.sh branch
+Submitted batch job 141426
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:00:00 -J suf-main3 --dependency=afterok:141425:141424 --kill-on-invalid-dep=yes -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_full.sh stable 3
+Submitted batch job 141427
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 --no-requeue -t 01:15:00 -J suf-fork3 --dependency=afterok:141427 --kill-on-invalid-dep=yes --array=6-7 -o slurm-%A_%a.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_full.sh branch
+Submitted batch job 141428
+2026-12-16T23:19:52+08:00
+/mnt/oss/user/xcyle/project
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+llmenv + .venv, logs relative to submission directory.
+b6c23cf5d2093901ad900786a963602ad7aad49000b652c27fe7990a03382f69  reproduction/u10_branch/suffix.py
+5747329cdab3e5bff9c9591cef5ffa06df20b6f93d821217c3ed9dafe4dab621  reproduction/u10_branch/suffix_full.py
+2539b1940c095edd948cc057fcb81352e14b333ab426634b515e928da5d67b3c  reproduction/u10_branch/suffix_score.py
+57682d448b9acddab8225e5ae67d428dfe156e6910e0b9c033b5c29163f4a592  reproduction/u10_branch/suffix.sh
+573727673f7453a5ae49d3d343079996c0d3317bacc7907750a5712486cb60fd  reproduction/u10_branch/suffix_full.sh
+c5528caf3695b0f98a8d136b36565f856bb11b5f20327cdeb62a2caeca7c9c32  reproduction/u10_branch/suffix_score.sh
+b38580960fbdd332f0abbf50a58fe656f8446092b411227920086b70675da83d  reproduction/u10_branch/cycles.py
+2723299a13084b906c994916bd8344d1a99fe1109149bb5de0db2a6a9ac12798  reproduction/u10_branch/cycles_score.py
+bfae78f84ba9a4324e25afc79f17be08f7d60f496a8547ee6661812899b6ced6  reproduction/u10_branch/ablation_score.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=96G --gres=gpu:h100:1 --no-requeue -t 01:20:00 -J suf-score --dependency=afterok:141422:141424:141426:141428 --kill-on-invalid-dep=yes -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/suffix_score.sh score
+Submitted batch job 141474

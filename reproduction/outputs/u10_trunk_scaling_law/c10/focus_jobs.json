@@ -1,0 +1,70 @@
+{
+  "plan": "0ea7d8f65982286c65fdec80b32614f6b75c75c7cb66f162c56b48a1d6fa4187",
+  "git": "571e367fc84ec1e52e6fbb2f57a8af64df316626",
+  "environment": "llmenv + .venv, torch 2.14.0+cu130",
+  "submitted": "2026-12-15T18:05:28.754024+08:00",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "-p",
+    "gpu",
+    "--qos=normal",
+    "-N1",
+    "-n1",
+    "-c8",
+    "--mem=64G",
+    "--gres=gpu:h100:1",
+    "--no-requeue",
+    "--array=9-11",
+    "-t",
+    "04:15:00",
+    "-J",
+    "ulaw-c10-lr090",
+    "-o",
+    "slurm-%A_%a.out",
+    "/cfs/software/slurm/session.sbatch",
+    "bash",
+    "reproduction/u10_law/focus_run.sh"
+  ],
+  "array": "116527",
+  "retained": {
+    "job": "113070",
+    "partition": "dev",
+    "indices": [
+      1,
+      10,
+      19
+    ],
+    "command": [
+      "sbatch",
+      "--parsable",
+      "-p",
+      "dev",
+      "--qos=dev",
+      "-N1",
+      "-n1",
+      "-c8",
+      "--mem=64G",
+      "--gres=gpu:h100:1",
+      "--no-requeue",
+      "--array=1,10,19",
+      "-t",
+      "255",
+      "-J",
+      "ulaw-d11-c10",
+      "-o",
+      "slurm-%A_%a.out",
+      "/cfs/software/slurm/session.sbatch",
+      "bash",
+      "reproduction/u10_law/updated_run.sh"
+    ],
+    "submitted": "2026-12-15T14:01:13.252626+08:00"
+  },
+  "jobs": {
+    "116527_9": 9,
+    "116527_10": 10,
+    "116527_11": 11,
+    "113070_19": 11
+  },
+  "logs": "/mnt/oss/user/xcyle/project/slurm-%A_%a.out"
+}

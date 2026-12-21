@@ -1,0 +1,28 @@
+2026-12-20T15:22:16+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+f91e07f1201a72d1c59dee8027fc94b63e4ae1a0921b2d50b9262ed7fabf1132  reproduction/u10_branch/q1_pair.sh
+c094d717679bca37142661e2889e90bfa642845ae83f977b287c1a86e8836d5d  reproduction/u10_branch/q1_pair.py
+558919716c574b171e820fef895ed2376a177761877303c5dc892920e7e67551  reproduction/u10_branch/q1_pair_archive.py
+fe11d2d51b72cd07d699836d3f787bf1dc4855e68a474eb5a347041ab12bbb0f  reproduction/u10_branch/q1_pair_score.py
+59d4ddbbd76ccfdc95a31987329572ab1b35f6938b148c2ed056108dcd0f15c8  reproduction/u10_branch/q1_pair_train.py
+2c4df93452f9d3ce22149594fc698cc0a5c05d82d86f042778d55a64e3ddfd0d  reproduction/u10_branch/q1_joint.py
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+7a53df3ebeb5f3209b002300ccd3c5a61159ef2518303fffa53c7d41dde5ae01  reproduction/u10_branch/audit.py
+286c318f321fac95bd31bc1f0220b83e4de194b030507a997ca4338703cf9e23  reproduction/cycle_grid/runtime.py
+1f5b40267fdba3701af3bea6c040362689fe93ff69896d80ffbd31ac4209f2db  reproduction/cim_fine/cim_select.py
+8ace5db1608c2b27e3b1f642cd53571978342c238c5ddbe11cc9596506118196  reproduction/u10_trunk/worker.py
+llmenv + .venv | H100 BF16 torch.compile | Slurm dev
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 98 --no-requeue -J pair20_0 -o slurm-%j.out /cfs/software/slurm/session.sbatch env Q1_PAIR_U=20 bash reproduction/u10_branch/q1_pair.sh 0
+Submitted batch job 164176
+/mnt/oss/user/xcyle/project/slurm-164176.out
+sbatch -p dev --qos=dev -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 98 --no-requeue -J pair20_1 -o slurm-%j.out /cfs/software/slurm/session.sbatch env Q1_PAIR_U=20 bash reproduction/u10_branch/q1_pair.sh 1
+Submitted batch job 164177
+/mnt/oss/user/xcyle/project/slurm-164177.out
+2026-12-20T16:42:23+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+c07f5d49a3287849edd5be6722457e492b2a0e057759e469708972d59c7ce4c5  reproduction/u10_branch/q1_pair_verify.py
+061c86815f4ca401f8a05d08136b6a7d98a416c9706aa78119579e2f8e27d5bf  reproduction/u10_branch/q1_pair_verify.sh
+llmenv + .venv CPU validation
+sbatch -p dev --qos=dev -N1 -n1 -c4 --mem=16G -t 10 --no-requeue -J pair20_audit -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/q1_pair_verify.sh
+Submitted batch job 164369
+/mnt/oss/user/xcyle/project/slurm-164369.out

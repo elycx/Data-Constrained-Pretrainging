@@ -1,0 +1,32 @@
+{
+  "cwd": "/mnt/oss/user/xcyle/project",
+  "git_commit": "571e367fc84ec1e52e6fbb2f57a8af64df316626",
+  "environment": "llmenv + project .venv",
+  "plan_sha256": "a8ea57c79472e6810cbc86b638ab09009fdfd27c0b78500fdd05cb3f362bc5db",
+  "code_sha256": {
+    "reproduction/cycle_grid/plan.py": "c1d090b1c1600eeaf153a8d0f5790bcf4943459bced4a438a06dc32b4ab8ec5e",
+    "reproduction/cycle_grid/runtime.py": "27bf7f80224d47387c634ffc5df726528541d2d41feda47c0d16526383adb2e6",
+    "reproduction/slurm/cycle_grid.sh": "44461a4468d95fe411480c1dbe4e4dc34d43cbfab3dbbbb098c93b0360250ceb"
+  },
+  "gate_job": 71315,
+  "gate_command": "sbatch --parsable -N1 -n1 -c8 --mem=48G --gres=gpu:h100:1 -p gpu --qos=normal -t 00:30:00 --time-min=00:12:00 -o slurm-%j.out -J cycle-grid-gate /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_grid.sh gate",
+  "gate_log": "slurm-71315.out",
+  "controller_job": 71369,
+  "controller_command": "sbatch --parsable -N1 -n1 -c2 --mem=8G -p dev --qos=dev -t 08:00:00 -o slurm-%j.out -J cycle-grid-control --dependency=afterany:71315 /cfs/software/slurm/session.sbatch bash reproduction/slurm/cycle_grid.sh watch",
+  "controller_log": "slurm-71369.out",
+  "worker_source_sha256": {
+    "reproduction/cycle_grid/__init__.py": "e8d3e911f888305ae15c0f857a60653e095cc8d65b2177b80325ab9cc4f70eae",
+    "reproduction/cycle_grid/plan.py": "c1d090b1c1600eeaf153a8d0f5790bcf4943459bced4a438a06dc32b4ab8ec5e",
+    "reproduction/cycle_grid/report.py": "e5b3107f5610b38161af2bea49e33167089ea2cfd882795c292eb58c74f5cb05",
+    "reproduction/cycle_grid/runtime.py": "6ee02dd4dc9cced882735a64dddce4a83e07a075dcccfc34568bc8b2a2bc567e",
+    "reproduction/cycle_grid/score.py": "6dfa84be6c0d36e9ddd940393714574f17bb83970b2a69a325c6ec3311ab5869",
+    "reproduction/cycle_grid/watch.py": "2cc92d32a5dfc7bd7615b4dcac5d0e015fcd5c700dc0d297b577e4c7c90b70b5"
+  },
+  "scheduler_updates": [
+    {
+      "job": 71423,
+      "time_min": "00:25:00",
+      "updated_at": "2026-12-09T01:14:17.998210+08:00"
+    }
+  ]
+}

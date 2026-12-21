@@ -1,0 +1,82 @@
+{
+  "plan_sha256": "9cf8479ff2b9a18ff52eaf833c6e787449e92c35a5f73601062735b45145dd7a",
+  "jobs": [
+    {
+      "id": 87456,
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-J",
+        "paper-u40-c5e18",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "12:00:00",
+        "--signal=TERM@180",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/paper_u40_c5e18.sh",
+        "run"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-87456.out",
+      "source_sha256": "b190e73beb4313060093f6257904d74bdd9bf760935f1c0eeae74d5963088c65",
+      "submitted_at": "2026-12-10T18:53:43+0800",
+      "accounting": {
+        "state": "PREEMPTED",
+        "exit_code": "0:0",
+        "elapsed": "04:01:57",
+        "allocated_resources": "billing=1,cpu=8,gres/gpu=1,mem=64G,node=1"
+      }
+    },
+    {
+      "id": 87652,
+      "command": [
+        "sbatch",
+        "--parsable",
+        "-p",
+        "gpu",
+        "--qos=normal",
+        "-J",
+        "paper-u40-c5e18",
+        "-N1",
+        "-n1",
+        "-c8",
+        "--mem=64G",
+        "--gres=gpu:h100:1",
+        "-t",
+        "12:00:00",
+        "--signal=TERM@180",
+        "/cfs/software/slurm/session.sbatch",
+        "bash",
+        "reproduction/slurm/paper_u40_c5e18.sh",
+        "run"
+      ],
+      "log": "/mnt/oss/user/xcyle/project/slurm-87652.out",
+      "source_sha256": "aaa2b06a60d3d81519673ca51e1cd2840c57704fe75e588c7555aa3029bd0073",
+      "submitted_at": "2026-12-10T23:28:45+0800",
+      "accounting": {
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "01:04:24",
+        "allocated_resources": "billing=1,cpu=8,gres/gpu=1,mem=64G,node=1"
+      }
+    }
+  ],
+  "environment_job": {
+    "id": 87454,
+    "accounting": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:49",
+      "allocated_resources": "cpu=4,mem=16G,node=1"
+    },
+    "log": "/mnt/oss/user/xcyle/project/slurm-87454.out"
+  },
+  "status": "complete"
+}

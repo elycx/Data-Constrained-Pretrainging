@@ -1,0 +1,12 @@
+Sun Dec 20 11:40:30 CST 2026
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+0e0de4dd2a7a2db9b38f0892d2db7ecc0d66c5807d6b1bb10231466fae231bc5  reproduction/u10_branch/q1_fit.py
+312cfefef7ef487c2535a3ebd4fed28686d6b1279c530fdef28bd3451210aa28  reproduction/u10_branch/q1_fit.sh
+e7437259aee8e4bef8aa8696769bdb24c37b02b327f9dd2d1548b5e56a749ea1  reproduction/u10_branch/q1_recipe.py
+llmenv + .venv
+sbatch -p gpu --qos=normal -N1 -n1 -c1 --mem=3G -t 00:05:00 --no-requeue -J q1-fit -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/q1_fit.sh 
+Submitted batch job 163904
+/mnt/oss/user/xcyle/project/slurm-163904.out
+JobID             State    Elapsed                                        AllocTRES ExitCode 
+------------ ---------- ---------- ------------------------------------------------ -------- 
+163904        COMPLETED   00:00:07                              cpu=1,mem=3G,node=1      0:0 

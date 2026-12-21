@@ -1,0 +1,28 @@
+2026-12-18T22:27:45+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+fde45144ccdf3db16a6be9c2e90ad4bbae246e9674bfdbe7df9c8063de03ec4e  reproduction/u10_branch/start_epoch0.py
+fa8892ccb76a9caef517241782d15714354fb26dae85a403b22d3c1708afd86a  reproduction/u10_branch/start_epoch0.sh
+llmenv + .venv H100 SDPA
+sbatch -p gpu --qos=normal -N1 -n1 -c4 --mem=32G --gres=gpu:h100:1 -t 00:05:00 --no-requeue -o slurm-%j.out -J epoch-zero /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/start_epoch0.sh eval
+Submitted batch job 157704
+2026-12-18T22:28:57+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+8e8fe51ed914d5445e002f02cfd2910c762b5cba0bfa02354da91542d5f530c3  reproduction/u10_branch/start_curves.py
+c4e08710d070fd9a62dd0e8856fc1c8823c671e919b6b521784291ee82c44659  reproduction/u10_branch/start_curves.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue -o slurm-%j.out -J val-curve /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/start_curves.sh preview
+Submitted batch job 157706
+2026-12-18T22:28:57+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+8e8fe51ed914d5445e002f02cfd2910c762b5cba0bfa02354da91542d5f530c3  reproduction/u10_branch/start_curves.py
+c4e08710d070fd9a62dd0e8856fc1c8823c671e919b6b521784291ee82c44659  reproduction/u10_branch/start_curves.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G --dependency=afterok:157704 --kill-on-invalid-dep=yes -t 00:05:00 --no-requeue -o slurm-%j.out -J val-curve /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/start_curves.sh final
+Submitted batch job 157707
+2026-12-18T22:36:52+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+392330d432893ce8adec8a40504acfffc85ec0b2de6229321b667928f25435d2  reproduction/u10_branch/start_curves.py
+c4e08710d070fd9a62dd0e8856fc1c8823c671e919b6b521784291ee82c44659  reproduction/u10_branch/start_curves.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue -o slurm-%j.out -J val-curve /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/start_curves.sh final
+Submitted batch job 157717

@@ -1,0 +1,31 @@
+{
+  "job_id": 87905,
+  "command": [
+    "sbatch",
+    "--parsable",
+    "-p",
+    "dev",
+    "--qos=dev",
+    "-N1",
+    "-n1",
+    "-c8",
+    "--mem=64G",
+    "--gres=gpu:h100:1",
+    "-t",
+    "02:30:00",
+    "-J",
+    "c3-reset-s1",
+    "-o",
+    "slurm-%j.out",
+    "--chdir",
+    "/mnt/oss/user/xcyle/project",
+    "--signal=TERM@180",
+    "/cfs/software/slurm/session.sbatch",
+    "bash",
+    "reproduction/slurm/cycle_shared_reset.sh"
+  ],
+  "submitted": "2026-12-11T15:21:11.182202+08:00",
+  "git_commit": "571e367fc84ec1e52e6fbb2f57a8af64df316626",
+  "environment": "llmenv + project .venv; PyTorch 2.14.0+cu130",
+  "log": "/mnt/oss/user/xcyle/project/slurm-87905.out"
+}

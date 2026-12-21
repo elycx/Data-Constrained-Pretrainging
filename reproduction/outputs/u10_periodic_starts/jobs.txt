@@ -1,0 +1,39 @@
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+43e3588795c96b161909f09e56b87316f1579770
+16ccdb4b6761c0b7ed791547b8a47d1c046d21e3804752ed3abff999c98bc14a  reproduction/u10_branch/period2h.py
+14c02180932660ef028afb7837a65ed900ad5dbbf9af7fd9c8521c9a987c92e9  reproduction/u10_branch/period_starts.py
+5779065ca965a1bbf544c63e46bc44e896149235ae63a9613dfcb029d5c76ef9  reproduction/u10_branch/period_starts.sh
+llmenv + .venv torch 2.14.0+cu130 H100 SDPA log slurm-%j.out
+2026-12-18T17:38:52+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 40 --no-requeue -J start-prefix -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_starts.sh prefix
+Submitted batch job 157473
+2026-12-18T17:38:52+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 85 --no-requeue --dependency=afterok:157473 --kill-on-invalid-dep=yes -J start-30 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_starts.sh 30
+Submitted batch job 157474
+2026-12-18T17:38:52+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 85 --no-requeue --dependency=afterok:157473 --kill-on-invalid-dep=yes -J start-40 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_starts.sh 40
+Submitted batch job 157475
+2026-12-18T17:39:42+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+72b2f0830d64b6348058bdd54c2252553869f2a697ac52a08155c6c85362e8a1  reproduction/u10_branch/period_starts_report.py
+9a8a9dd8a4dd8355a3b17b2e0493e162c1cc320f943356a740deaef21e6af985  reproduction/u10_branch/period_starts_report.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --dependency=afterok:157474:157475 --kill-on-invalid-dep=yes -o slurm-%j.out -J start-report /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_starts_report.sh final
+Submitted batch job 157476
+2026-12-18T19:57:44+08:00 scontrol update JobId=157474 Partition=dev QOS=dev
+2026-12-18T19:57:44+08:00 scontrol update JobId=157475 Partition=dev QOS=dev
+2026-12-18T20:49:01+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 54 --no-requeue -J start-30 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_starts.sh 30
+Submitted batch job 157642
+2026-12-18T20:49:01+08:00
+sbatch -p gpu --qos=normal -N1 -n1 -c8 --mem=64G --gres=gpu:h100:1 -t 54 --no-requeue -J start-40 -o slurm-%j.out /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_starts.sh 40
+Submitted batch job 157643
+2026-12-18T20:49:06+08:00
+5edb517a72ef13ff6b0b90a095dd4abadcf7a69f
+72b2f0830d64b6348058bdd54c2252553869f2a697ac52a08155c6c85362e8a1  reproduction/u10_branch/period_starts_report.py
+9a8a9dd8a4dd8355a3b17b2e0493e162c1cc320f943356a740deaef21e6af985  reproduction/u10_branch/period_starts_report.sh
+llmenv + .venv CPU
+sbatch -p gpu --qos=normal -N1 -n1 -c2 --mem=4G -t 00:05:00 --no-requeue --dependency=afterok:157642:157643 --kill-on-invalid-dep=yes -o slurm-%j.out -J start-report /cfs/software/slurm/session.sbatch bash reproduction/u10_branch/period_starts_report.sh final
+Submitted batch job 157644
+2026-12-18T21:16:08+08:00 scontrol update JobId=157642 Partition=dev QOS=dev
+2026-12-18T21:16:08+08:00 scontrol update JobId=157643 Partition=dev QOS=dev

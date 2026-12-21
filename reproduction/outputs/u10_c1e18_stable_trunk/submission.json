@@ -1,0 +1,29 @@
+{
+  "job": "99315",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "-p",
+    "dev",
+    "--qos=dev",
+    "-N1",
+    "-n1",
+    "-c8",
+    "--mem=48G",
+    "--gres=gpu:h100:1",
+    "--no-requeue",
+    "--array=0-8%5",
+    "-t",
+    "04:00:00",
+    "-J",
+    "u10-tree",
+    "-o",
+    "slurm-%A_%a.out",
+    "/cfs/software/slurm/session.sbatch",
+    "bash",
+    "reproduction/u10_trunk/run.sh"
+  ],
+  "submitted": "2026-12-14T21:32:18.785150+08:00",
+  "logs": "/mnt/oss/user/xcyle/project/slurm-99315_<array-index>.out",
+  "partition_update": "All nine pending tasks moved to gpu / normal using scontrol; concurrency remains capped at 5."
+}
