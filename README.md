@@ -2,6 +2,8 @@
 
 **[单轨迹串行实验与置零位置搜索](reproduction/u10_branch/SNAPSHOT_RESULTS.md)**　D9 在约 10¹⁸ FLOPs 下的验证 NLL 为 **[4.277558](reproduction/outputs/serial97/README.md)**。两段各自从 0.95 线性升到 0.97，连接处仅置零一步，去掉第二次预热并均分算力。下文的历史独立轨迹采用阶跃切换。[验证曲线](reproduction/outputs/zero_scan/curves/README.md) · [4.295268 的双轨迹配方](reproduction/u10_branch/Q1_PAIR_10M_RECIPE.md)
 
+[第二段固定 A=0.5 的对照](reproduction/outputs/serial97_alt50/README.md)从同一第 2,476 步断点出发。连接处只置零一步的验证 NLL 为 **4.280756**，首个 stable 轮连续置零 29 步为 **4.282071**，均高于原配方的 4.277558。
+
 **2026-12-23 · 最新实验**　[10M 等算力下的 Muon 动量、单步置零与多条独立轨迹](reproduction/u10_branch/MUON_RESULTS.md)
 
 **2026-12-21**　[10M / 20M 的 q 调度、独立双轨迹与优化器重置实验，含环境清单和复现命令](reproduction/u10_branch/EXPERIMENTS.md)
