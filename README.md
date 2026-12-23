@@ -1,6 +1,8 @@
 # 2610.37842 小规模复现
 
-**2026-12-21 · 最新实验**　[10M / 20M 的 q 调度、独立双轨迹与优化器重置实验，含环境清单和复现命令](reproduction/u10_branch/EXPERIMENTS.md)
+**2026-12-23 · 最新实验**　[10M 等算力下的 Muon 动量、单步置零与多条独立轨迹](reproduction/u10_branch/MUON_RESULTS.md)
+
+**2026-12-21**　[10M / 20M 的 q 调度、独立双轨迹与优化器重置实验，含环境清单和复现命令](reproduction/u10_branch/EXPERIMENTS.md)
 
 **2026-12-16 · U10，K=58**　[共享主干重建、分支改动与 M=2 对照](reproduction/outputs/u10_branch/README.md)
 
