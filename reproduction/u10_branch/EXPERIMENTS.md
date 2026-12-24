@@ -51,6 +51,8 @@ LR 和 WD 倍率分别乘以该 U、N 和训练长度对应的迁移基准。同
 | [论文对照](../outputs/paper_u10_c1e18/README.md) 与 [共享主干](../outputs/u10_branch/README.md) | 比较 M=1、2、3 的独立训练，重建 D10 主干并测试 K=58 个分支。另有 [K 与 LR、WD 搜索](../outputs/u10_branch/tune30/README.md)。 |
 | [周期训练](../outputs/u10_periodic_decay/README.md) 与 [起点](../outputs/u10_periodic_starts/README.md) | 固定 D9，改变连续 decay 和 stable 的轮数及开始位置。之后从[线性频率](../outputs/u10_frequency/README.md)扩展到[幂函数频率](../outputs/u10_power_third/README.md)。 |
 | 10M、1e18 的 q 搜索 | 各自调参后，[q=0.8](../outputs/q08_tune/README.md)、[q=1](../outputs/q1_joint/README.md)、[q=1.2](../outputs/q12_tune/README.md) 单条轨迹验证 NLL 依次为 4.300988、4.298670、4.300168。 |
+| q=0 的恒频参照 | 目前没有 q=0 与 q=1 分别调优后的对照。若 x ≤ y 时频率为 0、之后恒为 A，[早期 1+2 周期](../outputs/u10_periodic_2h/leaderboard.csv)中 D9、seed 0、LR 1.30×、WD 0.65×、前缀 113 轮的调度与 A=1/3、y=102/215 逐轮一致。共 38 轮 decay，验证 NLL 为 4.309751。调优后的 q=1 有 56 轮 decay，LR、WD 和起点也不同。 |
+| [串行第二段的 q 对照](../outputs/serial97_alt50/README.md) | 同一第 2,476 步断点，连接处都只置零一步。第二段 q=1、A=0.90、y=0.35、动量线性升至 0.97 时，验证 NLL 为 4.277558。改为 q=0、A=0.50、从头交替 stable 和 decay、置零后动量固定 0.97 时为 4.280756。相差 0.003198，无法单独归因于 q。 |
 | [20M、2e18 独立双轨迹对照](../outputs/q1_pair_u20/README.md) | D12，N=123,568,128。两条独立的 1e18 合并后为 3.916285，一条 2e18 为 3.922176。 |
 | [20M、3e18 外推](../outputs/q1_3e18/README.md) | 比较 D12 公式、改 WD、沿用旧配方及 D13，公式组验证 NLL 为 3.904738。后续 q=1 调参的[首轮 8 组](../outputs/u20_q10_tune/first.json)和[第二轮 4 组](../outputs/u20_q10_tune/second.json)单独归档，暂不报告未完成的排名。 |
 | 20M 早期探索 | [固定前缀的周期搜索](../outputs/u20_d13_fixed_prefix_cycle30_search/results.md)和 [DDSS](../outputs/u20_d13_ddss_3e18/results.md)保留了相应实验设计和汇总结果。 |
