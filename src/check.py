@@ -43,12 +43,12 @@ def check():
     for n,expected in REF['upstream'].items():
         assert digest(ROOT/'upstream'/n)==expected, n
     subprocess.run([sys.executable,'-B',str(ROOT/'src/search.py')],check=True)
-    for u,total in [(10,156240),(20,310080),(40,450492),(80,571992)]:
+    for u,total in [(10,156240),(20,413440),(40,450492),(80,571992)]:
         with (ROOT/f'configs/u{u}/first_wave.csv').open(encoding='utf-8-sig') as f:
             records=list(csv.DictReader(f))
         os.environ.update(LS_U=str(u),LS_SEED='0',LS_RUNS=str(ROOT/'runs'))
         cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
-        depths={10:[7,8,9],20:[11,12,13],40:[14,15,16],80:[17,18,19]}[u]
+        depths={10:[7,8,9],20:[10,11,12,13],40:[14,15,16],80:[18,19,20]}[u]
         lengths={10:(65,97,129),20:(65,97,129),40:(49,65,97),80:(33,49,65)}[u]
         levels=(30,40,50)
         assert sorted(cp.DEPTHS)==depths
@@ -56,7 +56,13 @@ def check():
         s=rec.stride(cp.U)
         tasks=cp.next_groups([])[0]
         expected=[r for r in records if int(r['U_M'])==u]
-        assert len(tasks)==len(expected)==12
+        assert len(tasks)==len(expected)==4*len(depths)
+        if u==20:
+            assert cp.DEPTHS==[12,11,13,10]  # Preserve the original twelve task indices.
+            cp.DEPTH_FILTER=10
+            extra,decisions=cp.next_groups([])
+            assert extra==tasks[12:] and len(decisions)==9
+            cp.DEPTH_FILTER=None
         shared=0
         for index,(task,ref) in enumerate(zip(tasks,expected),1):
             assert task['key']==ref['task'] and int(ref['index'])==index

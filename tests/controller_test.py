@@ -35,6 +35,8 @@ def main():
     with TemporaryDirectory() as root:
         os.environ.update(LS_RUNS=root,LS_U=str(u),LS_SEED='0')
         import campaign as cp
+        groups=16 if u==20 else 12
+        cells=36 if u==20 else 27
         home=cp.HOME
         home.mkdir()
         data={k:v['sha256'] for k,v in REF['splits'].items()}
@@ -46,26 +48,26 @@ def main():
         controller.invoke('ls10.py','wave','--u',u)
         simulate(cp,1,[1,5],args,'fixture')
         todo=controller.pending(cp,1)
-        assert len(todo)==10 and 1 not in todo and 5 not in todo
+        assert todo==[i for i in range(1,groups+1) if i not in (1,5)]
         with patch.object(subprocess,'run',return_value=SimpleNamespace(returncode=75)) as fake:
             controller.execute(cp,1,todo,args,'fixture')
             cmd=fake.call_args.args[0]
-            assert '--array=2,3,4,6,7,8,9,10,11,12%3' in cmd
+            assert '--array='+','.join(map(str,todo))+'%3' in cmd
             assert cmd[0]=='sbatch' and cmd[-2:]==['1',str(u)]
         with patch.object(controller,'execute',side_effect=simulate) as fake:
             controller.drive(cp,args,'fixture')
-            assert len(cp.records())==108 and fake.call_count==1
+            assert len(cp.records())==4*cells and fake.call_count==1
             assert not (home/'winners.csv').exists()
             args.first_wave=False
             controller.drive(cp,args,'fixture')
-            assert len(cp.records())==189 and fake.call_count==2
+            assert len(cp.records())==7*cells and fake.call_count==2
             controller.drive(cp,args,'fixture')
             assert fake.call_count==2
         assert (home/'summary.md').is_file()
         with (home/'winners.csv').open() as f: winners=list(csv.DictReader(f))
-        assert len(winners)==27 and all(r['i']==r['j']=='0' for r in winners)
-        assert cp.get(home/'search_status.json')['stopped']==27
-        print(u,'PASS synthetic controller: partial resume, 108 initial points, 189 scores, 27 winners, idempotent')
+        assert len(winners)==cells and all(r['i']==r['j']=='0' for r in winners)
+        assert cp.get(home/'search_status.json')['stopped']==cells
+        print(u,f'PASS synthetic controller: partial resume, {4*cells} initial points, {7*cells} scores, {cells} winners, idempotent')
 
 
 if __name__=='__main__':main()

@@ -32,7 +32,7 @@ def parse():
     mode.add_argument('--plan',action='store_true',help='Show frozen first wave without training')
     mode.add_argument('--check',action='store_true',help='Prepare data and run CPU preflight only')
     mode.add_argument('--local',action='store_true',help='Use one already allocated GPU without sbatch')
-    p.add_argument('--first-wave',action='store_true',help='Stop after the initial 108 scores')
+    p.add_argument('--first-wave',action='store_true',help='Stop after the first wave of four optimizer pairs per depth')
     p.add_argument('--parallel',type=int,default=4,help='Slurm array concurrency limit')
     a=p.parse_args()
     if a.parallel<1: p.error('Use a positive concurrency limit')

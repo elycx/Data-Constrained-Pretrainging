@@ -82,7 +82,7 @@ def build(u):
     OUT=Path(__file__).resolve().parents[1]/'configs'/f'u{u}'
     OUT.mkdir(exist_ok=True)
     first=grid('first4',u)
-    assert len(first)==108 and len(paths(first))==96
+    assert len(first)==36*len(DEPTHS[u]) and len(paths(first))==32*len(DEPTHS[u])
     save('initial_points.csv',first)
     save('initial_paths.csv',paths(first))
     save('paper_reference.csv',[reference(u)])

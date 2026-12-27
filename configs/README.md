@@ -14,4 +14,4 @@
 
 在没有运行作业的独立克隆中执行 `python -B src/design.py` 重建全部表，或加 `--u 80` 只重建一档。随后用 `python -B src/check.py` 检查。运行中的目录须保持提交版本和配置不变。
 
-各档目录的 initial_points.csv 给出 108 个评分点，first_wave.csv 对应 12 个任务，cells.csv 给出 Decay 轮号，initial_paths.csv 列出 96 条最长轨迹。paper_reference.csv 为选点参考。costs.csv 中 first4 是首轮，same7、same10、split7 为不同扩展情景，均为累计值。换算按每 10¹⁸ 训练 FLOPs 约 1.25 H100 小时，未包含评估和存储。
+每档的 initial_points.csv、first_wave.csv、initial_paths.csv 分别记录评分点、任务和最长轨迹。20M 对应 144 点、16 组、128 条轨迹，其中 D10 补测 36 点。其他三档各 108 点、12 组、96 条轨迹。cells.csv 给出 Decay 轮号。paper_reference.csv 为选点参考。costs.csv 中 first4 是首轮，same7、same10、split7 为不同扩展情景，均为累计值。换算按每 10¹⁸ 训练 FLOPs 约 1.25 H100 小时，未包含评估和存储。
