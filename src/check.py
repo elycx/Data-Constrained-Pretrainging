@@ -43,13 +43,13 @@ def check():
     for n,expected in REF['upstream'].items():
         assert digest(ROOT/'upstream'/n)==expected, n
     subprocess.run([sys.executable,'-B',str(ROOT/'src/search.py')],check=True)
-    for u,total in [(10,156240),(20,310080),(40,450492),(80,898584)]:
+    for u,total in [(10,156240),(20,310080),(40,450492),(80,571992)]:
         with (ROOT/f'configs/u{u}/first_wave.csv').open(encoding='utf-8-sig') as f:
             records=list(csv.DictReader(f))
         os.environ.update(LS_U=str(u),LS_SEED='0',LS_RUNS=str(ROOT/'runs'))
         cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
-        depths={10:[7,8,9],20:[11,12,13],40:[14,15,16],80:[20,21,22]}[u]
-        lengths=(49,65,97) if u>=40 else (65,97,129)
+        depths={10:[7,8,9],20:[11,12,13],40:[14,15,16],80:[17,18,19]}[u]
+        lengths={10:(65,97,129),20:(65,97,129),40:(49,65,97),80:(33,49,65)}[u]
         levels=(30,40,50)
         assert sorted(cp.DEPTHS)==depths
         assert cp.LENGTHS==lengths and cp.LEVELS==levels

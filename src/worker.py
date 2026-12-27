@@ -81,7 +81,8 @@ def validate(group):
         return sum(leaves(k) for k in node[-1]) if node[-1] else 1
     npaths=visit(root)
     if len(group)==len(cp.LENGTHS)*len(cp.LEVELS):
-        leaves_expected,expected=(8,641) if cp.MILLIONS in (10,20) else (8,461)
+        leaves_expected=8
+        expected={10:641,20:641,40:461,80:293}[cp.MILLIONS]
         assert npaths==leaves_expected and cp.counts(root)==200+expected*c['steps_per_epoch']
     return paths,root
 
