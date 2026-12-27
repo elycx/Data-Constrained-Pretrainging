@@ -17,9 +17,9 @@ def check_sources(plan):
     for path, sha256 in plan["source_sha256"].items():
         assert digest(ROOT/path) == sha256, path
     assert torch.cuda.is_available() and torch.cuda.is_bf16_supported()
-    if U_M==40:
+    if U_M in (40,80):
         if torch.cuda.get_device_properties(0).total_memory < 75*(1024**3):
-            raise RuntimeError('40M requires one BF16-capable CUDA GPU with at least 75 GiB')
+            raise RuntimeError(f'{U_M}M requires one BF16-capable CUDA GPU with at least 75 GiB')
     else:
         assert "H100" in torch.cuda.get_device_name()
 

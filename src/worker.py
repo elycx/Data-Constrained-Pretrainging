@@ -53,7 +53,7 @@ def provenance():
     from inputs import checked_sources
     return dict(recipe=h.recipe.VERSION,files=checked_sources(),data=h.verify(cp.U),
                 U=cp.U,seed=cp.SEED,depth=cp.DEPTH_FILTER,torch=str(torch.__version__),models={
-        str(d):dict(N=cp.rec.parameters(d),batch=24 if d>=14 else 30) for d in cp.DEPTHS})
+        str(d):dict(N=cp.rec.parameters(d),batch=cp.BATCH) for d in cp.DEPTHS})
 
 def validate(group):
     c=group[0][0]
@@ -81,7 +81,7 @@ def validate(group):
         return sum(leaves(k) for k in node[-1]) if node[-1] else 1
     npaths=visit(root)
     if len(group)==len(cp.LENGTHS)*len(cp.LEVELS):
-        leaves_expected,expected={20_000_000:(8,641),30_000_000:(6,555),40_000_000:(8,461)}[cp.U]
+        leaves_expected,expected=(8,641) if cp.MILLIONS in (10,20) else (8,461)
         assert npaths==leaves_expected and cp.counts(root)==200+expected*c['steps_per_epoch']
     return paths,root
 

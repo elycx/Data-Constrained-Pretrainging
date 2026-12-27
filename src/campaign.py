@@ -14,14 +14,14 @@ SEED=int(os.environ['LS_SEED'])
 if SEED<0 or SEED>9999: raise ValueError("Unexpected seed")
 HOME=Path(os.environ['LS_RUNS']).resolve()/f"u{U//10**6}_s{SEED}"
 OUT=HOME/'results'
-DEPTHS={20_000_000:[12,11,13],30_000_000:[12,13,14],40_000_000:[14,15,16]}[U]
+from grid import DEPTHS as DEPTH_MAP, LENGTHS as LENGTH_MAP, MICRO, LEVELS
+MILLIONS=U//10**6
+DEPTHS=DEPTH_MAP[MILLIONS]
+LENGTHS=LENGTH_MAP[MILLIONS]
+BATCH=MICRO[MILLIONS]
 DEPTH_FILTER=None
-LENGTHS=(49,65,97) if U==40_000_000 else (65,97,129)
-LEVELS=(30,40,60) if U==30_000_000 else (30,40,50)
 CELLS=list(product(DEPTHS,LENGTHS,LEVELS))
-CONFIG=ROOT/'configs'
-if U==40_000_000:
-    CONFIG=CONFIG/'u40'
+CONFIG=ROOT/'configs'/f'u{MILLIONS}'
 assert rec.VERSION=='paper-v1'
 with (CONFIG/'initial_points.csv').open(encoding='utf-8-sig') as fp:
     INITIAL=[row for row in csv.DictReader(fp) if int(row['U_M'])*10**6==U]
@@ -69,7 +69,7 @@ def point(d,li,a,i,j):
     if SEED: key+=f"_seed{SEED}"
     c=dict(id=key,seed=SEED,depth=d,N=n,LS=10,LI=li,A=a/100,i=i,j=j,q=1,M=1,
            peak_lr_scale=eta,peak_wd=wd,elr=eta*wd,decay_epochs_in_interval=ref['decay_epochs'],
-           device_batch=24 if d>=14 else 30,**rec.metadata(n,U))
+           device_batch=BATCH,**rec.metadata(n,U))
     b=dict(id=key,seed=SEED,U=U,depth=d,N=n,LS=10,LI=li,A=a/100,q=1,M=1,tag='M1',
            rows=rec.BATCH*steps,updates=steps,snapshots=li+10,snapshot_policy='all_epochs',
            resets=0,C_actual=cost,last_snapshot_C=cost,recipe=rec.VERSION,

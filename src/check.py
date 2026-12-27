@@ -43,18 +43,14 @@ def check():
     for n,expected in REF['upstream'].items():
         assert digest(ROOT/'upstream'/n)==expected, n
     subprocess.run([sys.executable,'-B',str(ROOT/'src/search.py')],check=True)
-    with (ROOT/'configs/first_wave.csv').open(encoding='utf-8-sig') as f:
-        records=list(csv.DictReader(f))
-    assert len(records)==24
-    with (ROOT/'configs/u40/first_wave.csv').open(encoding='utf-8-sig') as f:
-        records.extend(csv.DictReader(f))
-    assert len(records)==36
-    for u,total in [(20,310080),(30,408660),(40,450492)]:
+    for u,total in [(10,156240),(20,310080),(40,450492),(80,898584)]:
+        with (ROOT/f'configs/u{u}/first_wave.csv').open(encoding='utf-8-sig') as f:
+            records=list(csv.DictReader(f))
         os.environ.update(LS_U=str(u),LS_SEED='0',LS_RUNS=str(ROOT/'runs'))
         cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
-        depths={20:[11,12,13],30:[12,13,14],40:[14,15,16]}[u]
-        lengths=(49,65,97) if u==40 else (65,97,129)
-        levels=(30,40,60) if u==30 else (30,40,50)
+        depths={10:[7,8,9],20:[11,12,13],40:[14,15,16],80:[20,21,22]}[u]
+        lengths=(49,65,97) if u>=40 else (65,97,129)
+        levels=(30,40,50)
         assert sorted(cp.DEPTHS)==depths
         assert cp.LENGTHS==lengths and cp.LEVELS==levels
         s=rec.stride(cp.U)
@@ -68,6 +64,9 @@ def check():
             assert task['depth']==int(ref['depth'])
             paths={}
             for c,b in cp.configs(task):
+                assert c['device_batch']==int(ref['microbatch'])=={10:30,20:30,40:24,80:8}[u]
+                assert 240%c['device_batch']==0
+                assert c['peak_lr_scale']==float(ref['LR_multiplier']) and c['peak_wd']==float(ref['peak_WD'])
                 seq=list(rec.schedule(c,b['updates'],cp.U))
                 assert seq[-1][0]==200+s*(10+c['LI'])
                 assert sum(v[-1] for v in seq)==b['snapshots']==10+c['LI']

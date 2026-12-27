@@ -7,7 +7,7 @@ import training_recipe as recipe
 import runtime as rt
 import cim_select
 from runtime import ROOT, digest
-from campaign import HOME, OUT, U, SEED
+from campaign import HOME, OUT, U, SEED, BATCH
 from inputs import verify, data_dir
 
 SPLITS = TRAIN = data_dir(U)
@@ -134,7 +134,7 @@ def prepare_arrays(loader):
 def evaluate(bundle,arrays):
     model,_,compiled,_=bundle
     model.eval()
-    micro = 24 if U==40_000_000 else 30
+    micro = BATCH
     rec={}
     try:
         with torch.random.fork_rng(devices=[torch.cuda.current_device()]),torch.autocast('cuda',dtype=torch.bfloat16):

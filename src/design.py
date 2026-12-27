@@ -6,15 +6,24 @@ from pathlib import Path
 import sys
 
 OUT = Path(__file__).resolve().parents[1]/'configs'
-from reuse import SIZES, geometry, opt, positions, paths, stats, check_rank, groups
+from reuse import geometry, positions, paths, stats
 from search import FIRST, multiplier, adjacent
-from training_recipe import WARMUP_END_WD, STABLE_WD, warmup_rates, epoch_rates
-from training_recipe import schedule
+from training_recipe import WARMUP_END_WD, STABLE_WD, schedule, cost, parameters
+from grid import DEPTHS, LENGTHS, LEVELS
+import argparse, os, importlib
 
-LENGTHS = (65, 97, 129)
-def levels(u):
-    # U30 has resumable work on the original grid.
-    return (30,40,60) if u==30 else (30,40,50)
+
+def center(u,d):
+    # Preserve the submitted 20M D9 anchor. Other sizes use the strict UN fit.
+    source=Path(__file__).resolve().parents[1]/'analysis/joint/coefficients.csv'
+    with source.open(encoding='utf-8-sig') as f:
+        coef={r['target']:r for r in csv.DictReader(f) if r['sample']=='strict' and r['model']=='UN'}
+    def predict(name):
+        r=coef[name]
+        base={'eLR':.31910171122855335,'WD':1.4433418793265989}[name] if u==20 else float(r['center'])*(u/10)**float(r['U_M'])
+        return base*(parameters(d)/64806912)**float(r['N'])
+    wd=predict('WD')
+    return predict('eLR')/wd,wd
 
 
 def save(name, rows):
@@ -36,12 +45,12 @@ def reference(u):
                 twice_R=2*r)
 
 
-def grid(mode, sizes=SIZES, lengths=LENGTHS, centers=opt):
+def grid(mode, u):
     records = []
-    for u,d in sizes:
+    for d in DEPTHS[u]:
         n,row,e,s,w = geometry(u,d)
-        lr0,wd0 = centers(u,d)
-        for t,li in enumerate(lengths):
+        lr0,wd0 = center(u,d)
+        for t,li in enumerate(LENGTHS[u]):
             ij = set(FIRST)
             if mode != 'first4':
                 corner = FIRST[t] if mode=='split7' else (1,1)
@@ -49,7 +58,7 @@ def grid(mode, sizes=SIZES, lengths=LENGTHS, centers=opt):
                 ij.update(block)
                 if mode=='same10':
                     ij.update(adjacent(block,(2,2)))
-            for a,(i,j) in product(levels(u), sorted(ij)):
+            for a,(i,j) in product(LEVELS, sorted(ij)):
                 k = Fraction(a,100*(li-1))
                 de = positions(li,a)
                 eta,wd = lr0*multiplier(i),wd0*multiplier(j)
@@ -68,60 +77,40 @@ def grid(mode, sizes=SIZES, lengths=LENGTHS, centers=opt):
     return records
 
 
-def validate():
-    for u in (20,30):
-        base = dict(steps_per_epoch=u*10**6//491520,warmup_rows=48000)
-        n,row,e,s,w = geometry(u,12)
-        traces = {}
-        for li,a in product(LENGTHS,levels(u)):
-            sched = list(schedule(dict(base,LS=10,LI=li,A=a/100),200+(10+li)*s,u*10**6))
-            assert len(sched)==200+(10+li)*s and sched[-1][2]==w+(10+li)*e
-            assert [v[3] for v in sched if v[-1]] == list(range(1,11+li))
-            assert [v[3]-10 for v in sched if v[-1] and v[4]=='decay'] == positions(li,a)
-            for i,start,end,ep,role,beta,lr,wd,emit in sched:
-                if i<=200:
-                    assert (lr,wd)==warmup_rates(i) and beta==.95
-                else:
-                    x=((i-201)%s+1)/s
-                    assert (lr,wd)==epoch_rates(role,x)
-                    assert beta==(.95 if ep<=10 else .97)
-            k = Fraction(a,100*(li-1))
-            if k in traces:
-                assert sched[:len(traces[k])] == traces[k]
-            traces[k]=sched
-        assert len(traces)==(6 if u==30 else 8)
-
-
-def main():
-    validate()
-    references = [reference(u) for u in (20,25,30)]
-    save('paper_reference.csv', references)
-    print(references)
-    first=grid('first4')
-    assert len(first)==216 and len(paths(first))==168
+def build(u):
+    global OUT
+    OUT=Path(__file__).resolve().parents[1]/'configs'/f'u{u}'
+    OUT.mkdir(exist_ok=True)
+    first=grid('first4',u)
+    assert len(first)==108 and len(paths(first))==96
     save('initial_points.csv',first)
     save('initial_paths.csv',paths(first))
-    save('pilot_paths.csv',paths([r for r in first if r['depth']==12]))
-    cells=[]
-    for r in first:
-        if r['i']==r['j']==0 and r['A']==.40:
-            cells.append({k:r[k] for k in ('U_M','N','LI','total_epoch_equiv','C','steps_per_epoch','effective_tokens','updates')}
-                         | {'A_percent':' '.join(map(str,levels(r['U_M']))),
-                            'snapshot_counts':' '.join(str(10+r['LI']) for a in levels(r['U_M']))})
-    assert len(cells)==18
-    save('cells.csv',cells)
-    costs=[]
-    for mode in ('first4','same7','split7','same10'):
-        records = grid(mode)
-        if mode != 'first4':
-            for u,d in SIZES:
-                for block in groups([r for r in records if r['U_M']==u and r['depth']==d],'LI').values():
-                    check_rank(block)
-        for scope,sub in [('D12',[r for r in records if r['depth']==12]),('all',records)]:
-            costs.append(dict(scope=scope,mode=mode,**stats(sub)))
-            print(scope,mode,len(sub),costs[-1]['paths'], round(costs[-1]['shared_hours'],2))
-    save('costs.csv',costs)
+    save('paper_reference.csv',[reference(u)])
+    save('cells.csv',[{k:r[k] for k in ('depth','N','LI','A','steps_per_epoch','updates',
+                'total_epoch_equiv','C','snapshots','decay_count','decay_epochs')}
+                for r in first if r['i']==r['j']==0])
+    save('costs.csv',[dict(mode=mode,**stats(grid(mode,u)))
+                       for mode in ('first4','same7','same10','split7')])
+    os.environ.update(LS_U=str(u),LS_SEED='0',LS_RUNS=str(OUT.parents[1]/'runs'))
+    cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
+    groups=[]
+    for index,task in enumerate(cp.next_groups([])[0],1):
+        configs=cp.configs(task)
+        c=configs[0][0]
+        tree=cp.tree({b['id']:list(schedule(a,b['updates'],cp.U)) for a,b in configs})
+        updates=cp.counts(tree)
+        groups.append(dict(index=index,task=task['key'],U_M=u,depth=c['depth'],N=c['N'],
+            i=c['i'],j=c['j'],LR_multiplier=c['peak_lr_scale'],peak_WD=c['peak_wd'],
+            eLR=c['elr'],steps_per_epoch=c['steps_per_epoch'],microbatch=c['device_batch'],scores=len(configs),
+            training_updates=updates,shared_C=cost(c['N'],cp.U,updates)))
+    assert abs(sum(r['shared_C'] for r in groups)-stats(first)['train_flops_shared'])<=len(groups)
+    save('first_wave.csv',groups)
+    print(u, len(groups), 'groups',sum(r['training_updates'] for r in groups),'updates',stats(first))
 
 
 if __name__=='__main__':
-    main()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--u',type=int,choices=DEPTHS)
+    args=parser.parse_args()
+    for size in ([args.u] if args.u else DEPTHS):
+        build(size)

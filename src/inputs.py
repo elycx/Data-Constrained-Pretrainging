@@ -50,8 +50,8 @@ def checked_sources():
             package, version = line.split('==')
             if pkg.version(package) != version:
                 raise RuntimeError(f'Expected {line}, found {pkg.version(package)}')
+    u = int(os.environ['LS_U'])
     files = [*sorted((ROOT/'src').glob('*.py')), ROOT/'configs/data.json',
-             ROOT/'configs/initial_points.csv', ROOT/'requirements.txt']
-    if os.environ.get('LS_U')=='40':
-        files.extend([ROOT/'configs/u40/initial_points.csv', ROOT/'run40.sh', ROOT/'worker40.slurm'])
+             ROOT/f'configs/u{u}/initial_points.csv', ROOT/'requirements.txt',
+             ROOT/f'run{u}.sh', ROOT/'launch.sh', ROOT/'worker.slurm']
     return {str(path.relative_to(ROOT)):digest(path) for path in files}

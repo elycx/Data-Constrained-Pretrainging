@@ -1,10 +1,7 @@
-# 新站点交接
+# 站点交接
 
-本分支 40M 的配置单独存放于 [configs/u40](configs/u40/README.md)。新站点按整套 U40 seed 0 独占。先用 `bash run40.sh --plan` 核对配置。有训练授权后，`bash run40.sh` 会显式启动并自动推进全部搜索，`--first-wave` 仅执行首轮。不要在原站点重发。
-
-1. 先读 [README](README.md)、[操作手册](RUNBOOK.md) 和 [研究计划](ROADMAP.md)。记录主仓库和 upstream 的提交号。运行 `python -B src/check.py`。不自动提交、恢复、解除暂停或撤销作业。
-2. 权威配置在 configs/initial_points.csv，统一训练规则在 src/training_recipe.py。计划和历史分析目录不能用于提交。改变配方须刷新相关表格、测试和文档，使用全新输出目录。不得跳过版本、数据、快照或断点校验。
-3. 原站点负责两个 U 的全部 seed 0 搜索、后续扩展和 20M 窗口实验。按 (U, depth, seed) 分配独占任务，先记录负责人和范围。不要同时使用同一范围的整批和分片启动方式。没有分配时先分析和预检。
-4. 只在获分配的 GPU 上训练。登录节点仅做轻量工作。共享文件系统须支持文件锁和原子替换。不要从陌生来源恢复 PyTorch 断点。遇到抢占先查日志和保存状态，仅续跑未完成的原任务。
-5. 每批保留 git 版本、环境、数据哈希、任务编号、资源、原始分数与失败记录。对外交换脱敏的 manifest.json 和 ensemble.csv。禁止提交账号、SSH 配置、密钥、集群路径、原始数据、逐 token 预测和模型断点。
-6. 只按 dev 选点，最终报告保留 test、val、预算和 seed。不要把同一前缀的截点当作独立样本。异常须记录，不能改写历史测量。
+1. 先读 [总览](README.md)、[运行说明](RUNBOOK.md) 和 [研究计划](ROADMAP.md)。记录仓库和 upstream 的提交号。只在获得训练授权及分工后提交或恢复作业。
+2. 原站点负责 10M 和 20M。新站点按整档认领 40M 或 80M，含 seed 0 和全部扩展。不能同时在两个站点重复执行同一档。
+3. 在获分配的资源上运行。用对应的 `run40.sh` 或 `run80.sh` 加 `--plan` 查看预算、加 `--check` 做 CPU 预检。只测首轮时用 `--first-wave`，省略此选项会持续扩搜。
+4. 权威表为各档 configs/u*/initial_points.csv，统一训练规则在 src/training_recipe.py。不要跳过数据、来源、预算、快照或断点验证。改变代码或配置时使用新目录。
+5. 用 dev 选点，完整保留 test、val、预算、seed 和失败记录。只交换脱敏的 manifest.json 和 ensemble.csv。不要提交集群账号、密钥、绝对路径、训练数据、预测和模型断点。
