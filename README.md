@@ -1,5 +1,13 @@
 # 数据受限预训练 · 单轨迹 scaling law
 
+## 40M 独立站点
+
+本分支提供 [40M 运行手册和配置](configs/u40/README.md)。已克隆本分支时，运行 `bash run40.sh` 启动完整的 Slurm 搜索。只要首轮用 `bash run40.sh --first-wave`。只查看配置用 `bash run40.sh --plan`，只做环境和数据预检用 `bash run40.sh --check`。请先确认有独占的 40M 分工及 GPU 预算。默认首轮约 373 H100 小时，自动扩搜会继续消耗计算资源。
+
+[首轮 108 点](configs/u40/initial_points.csv) · [首批任务](configs/u40/first_wave.csv) · [各组预算和日程](configs/u40/cells.csv) · [一键脚本](run40.sh)
+
+## 原站点的 20M 和 30M
+
 这里维护 M=1、LS=10 的超参搜索和 20M 窗口替换实验。目标是在给定数据量和训练算力时，比较模型规模、训练长度和 Decay 频率对集成 NLL 的影响。
 
 **交接状态**　原站点已认领 20M、30M 的全部 seed 0 搜索及其自适应扩展，也负责窗口实验。克隆仓库不会提交训练。新站点可先做预检和历史分析，分配新 seed 或正式移交整个深度后再训练。跨站点没有共享调度器。
@@ -16,7 +24,7 @@
 ## 五分钟内可做的检查
 
 ```bash
-git -c core.autocrlf=false clone --recurse-submodules https://github.com/elycx/Data-Constrained-Pretrainging.git
+git -c core.autocrlf=false clone -b experiments/u40 --recurse-submodules https://github.com/elycx/Data-Constrained-Pretrainging.git
 cd Data-Constrained-Pretrainging
 python -B src/check.py
 python -B src/ls10.py plan --u 20

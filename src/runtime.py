@@ -1,5 +1,5 @@
 """Active H100 runtime extracted from the pinned training implementation."""
-import hashlib, math, random, subprocess
+import hashlib, os, math, random, subprocess
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
@@ -7,6 +7,7 @@ import torch
 from training_recipe import L
 ROOT = Path(__file__).resolve().parents[1]
 trainer = SimpleNamespace()
+U_M = int(os.environ["LS_U"])
 
 def digest(path):
     with open(path,"rb") as f:
@@ -16,7 +17,11 @@ def check_sources(plan):
     for path, sha256 in plan["source_sha256"].items():
         assert digest(ROOT/path) == sha256, path
     assert torch.cuda.is_available() and torch.cuda.is_bf16_supported()
-    assert "H100" in torch.cuda.get_device_name()
+    if U_M==40:
+        if torch.cuda.get_device_properties(0).total_memory < 75*(1024**3):
+            raise RuntimeError('40M requires one BF16-capable CUDA GPU with at least 75 GiB')
+    else:
+        assert "H100" in torch.cuda.get_device_name()
 
 
 def namespace(depth, epochs, batch):
@@ -24,7 +29,7 @@ def namespace(depth, epochs, batch):
     start = source.index("parser = argparse.ArgumentParser")
     stop = source.index("# =============================================================================\n# Hyperparameters")
     source = (source[:start] + source[stop:]).replace("_fa3 = _load_fa3()", "_fa3 = None")
-    ns = dict(args=SimpleNamespace(U=20, d=depth, R=epochs, elr=None, wd=None, device_batch_size=batch),
+    ns = dict(args=SimpleNamespace(U=U_M, d=depth, R=epochs, elr=None, wd=None, device_batch_size=batch),
               __name__="cim_upstream")
     exec(compile(source, str(ROOT/"upstream/train.py"), "exec"), ns)
     return ns

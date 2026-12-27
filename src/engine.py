@@ -10,7 +10,7 @@ from runtime import ROOT, digest
 from campaign import HOME, OUT, U, SEED
 from inputs import verify, data_dir
 
-DATA10 = TRAIN = data_dir(U)
+SPLITS = TRAIN = data_dir(U)
 SIZES={'calib':2097152,'val':9998336}
 L=recipe.L
 E=recipe.stride(U)*recipe.BATCH
@@ -76,7 +76,7 @@ def score(path,budget,bank,snaps):
         assert prior['snapshots']==snaps
         return prior
     w,fit=fit_pool(path,bank,snaps)
-    out=dict(budget=budget,job=os.environ.get('SLURM_JOB_ID','selftest'),snapshots=snaps,
+    out=dict(budget=budget,job=os.environ.get('SLURM_JOB_ID', f'local-{os.getpid()}'),snapshots=snaps,
              weights=w.tolist(),gap=fit['gap'],solver=fit['solver'],active=int((w>1e-10).sum()),
              ess=float(1/(w@w)),files={})
     for split in SIZES:
@@ -126,7 +126,7 @@ def prepare_arrays(loader):
     loader.get=get
     splits={}
     for k,n in SIZES.items():
-        data=torch.as_tensor(np.fromfile(DATA10/(k+'.bin'),dtype=np.uint16).astype(np.int64),device='cuda')
+        data=torch.as_tensor(np.fromfile(SPLITS/(k+'.bin'),dtype=np.uint16).astype(np.int64),device='cuda')
         splits[k]=(data[:n].view(-1,L),data[1:n+1].view(-1,L))
     return splits
 
@@ -134,11 +134,12 @@ def prepare_arrays(loader):
 def evaluate(bundle,arrays):
     model,_,compiled,_=bundle
     model.eval()
+    micro = 24 if U==40_000_000 else 30
     rec={}
     try:
         with torch.random.fork_rng(devices=[torch.cuda.current_device()]),torch.autocast('cuda',dtype=torch.bfloat16):
             for k,(x,y) in arrays.items():
-                out=[-compiled(x[j:j+30],y[j:j+30],reduction='none').float().flatten() for j in range(0,len(x),30)]
+                out=[-compiled(x[j:j+micro],y[j:j+micro],reduction='none').float().flatten() for j in range(0,len(x),micro)]
                 rec[k]=torch.cat(out).cpu().numpy()
                 assert rec[k].size==SIZES[k] and np.isfinite(rec[k]).all()
     finally:model.train()

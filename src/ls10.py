@@ -9,7 +9,7 @@ from inputs import ROOT, checked_sources
 def parse():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['plan','check','wave','run','report'])
-    parser.add_argument('--u', type=int, choices=[20,30], required=True)
+    parser.add_argument('--u', type=int, choices=[20,30,40], required=True)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--depth', type=int, help='Assign one complete depth, including all expansions')
     parser.add_argument('--wave',type=int)

@@ -34,12 +34,12 @@ def reference(u):
                 twice_R=2*r)
 
 
-def grid(mode):
+def grid(mode, sizes=SIZES, lengths=LENGTHS, centers=opt):
     records = []
-    for u,d in SIZES:
+    for u,d in sizes:
         n,row,e,s,w = geometry(u,d)
-        lr0,wd0 = opt(u,d)
-        for t,li in enumerate(LENGTHS):
+        lr0,wd0 = centers(u,d)
+        for t,li in enumerate(lengths):
             ij = set(FIRST)
             if mode != 'first4':
                 corner = FIRST[t] if mode=='split7' else (1,1)

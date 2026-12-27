@@ -1,5 +1,7 @@
 # 新站点交接
 
+本分支 40M 的配置单独存放于 [configs/u40](configs/u40/README.md)。新站点按整套 U40 seed 0 独占。先用 `bash run40.sh --plan` 核对配置。有训练授权后，`bash run40.sh` 会显式启动并自动推进全部搜索，`--first-wave` 仅执行首轮。不要在原站点重发。
+
 1. 先读 [README](README.md)、[操作手册](RUNBOOK.md) 和 [研究计划](ROADMAP.md)。记录主仓库和 upstream 的提交号。运行 `python -B src/check.py`。不自动提交、恢复、解除暂停或撤销作业。
 2. 权威配置在 configs/initial_points.csv，统一训练规则在 src/training_recipe.py。计划和历史分析目录不能用于提交。改变配方须刷新相关表格、测试和文档，使用全新输出目录。不得跳过版本、数据、快照或断点校验。
 3. 原站点负责两个 U 的全部 seed 0 搜索、后续扩展和 20M 窗口实验。按 (U, depth, seed) 分配独占任务，先记录负责人和范围。不要同时使用同一范围的整批和分片启动方式。没有分配时先分析和预检。

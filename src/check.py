@@ -16,7 +16,7 @@ from search import FIRST, adjacent
 
 def test_merge(cp):
     def row(i,j):
-        _,b=cp.point(12,65,30,i,j)
+        _,b=cp.point(cp.DEPTHS[0],65,30,i,j)
         loss=4.0 if (i,j)==(0,0) else 4.01
         return dict(b,gap=0,dev_nll=loss,test_nll=8-loss,val_nll=4.)
     data={k:v['sha256'] for k,v in REF['splits'].items()}
@@ -46,7 +46,10 @@ def check():
     with (ROOT/'configs/first_wave.csv').open(encoding='utf-8-sig') as f:
         records=list(csv.DictReader(f))
     assert len(records)==24
-    for u,total in [(20,268800),(30,408660)]:
+    with (ROOT/'configs/u40/first_wave.csv').open(encoding='utf-8-sig') as f:
+        records.extend(csv.DictReader(f))
+    assert len(records)==36
+    for u,total in [(20,268800),(30,408660),(40,414528)]:
         os.environ.update(LS_U=str(u),LS_SEED='0',LS_RUNS=str(ROOT/'runs'))
         cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
         s=rec.stride(cp.U)

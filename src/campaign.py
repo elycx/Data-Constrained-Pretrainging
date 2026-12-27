@@ -14,14 +14,20 @@ SEED=int(os.environ['LS_SEED'])
 if SEED<0 or SEED>9999: raise ValueError("Unexpected seed")
 HOME=Path(os.environ['LS_RUNS']).resolve()/f"u{U//10**6}_s{SEED}"
 OUT=HOME/'results'
-DEPTHS={20_000_000:[12,11,13],30_000_000:[12,13,14]}[U]
+DEPTHS={20_000_000:[12,11,13],30_000_000:[12,13,14],40_000_000:[14,16,17]}[U]
 DEPTH_FILTER=None
-CELLS=list(product(DEPTHS,(65,97,129),(30,40,60)))
-assert U in (20_000_000,30_000_000) and rec.VERSION=='paper-v1'
-with (ROOT/'configs/initial_points.csv').open(encoding='utf-8-sig') as fp:
+LENGTHS=(49,65,97) if U==40_000_000 else (65,97,129)
+LEVELS=(30,40,60)
+CELLS=list(product(DEPTHS,LENGTHS,LEVELS))
+CONFIG=ROOT/'configs'
+if U==40_000_000:
+    CONFIG=CONFIG/'u40'
+assert rec.VERSION=='paper-v1'
+with (CONFIG/'initial_points.csv').open(encoding='utf-8-sig') as fp:
     INITIAL=[row for row in csv.DictReader(fp) if int(row['U_M'])*10**6==U]
 REF={(int(x['depth']),int(x['LI']),round(float(x['A'])*100),int(x['i']),int(x['j'])):x for x in INITIAL}
-assert len(REF)==108
+assert len(INITIAL)==len(REF)==4*len(CELLS)
+assert {k[:3] for k in REF}==set(CELLS)
 
 def digest(b):
     return hashlib.sha256(b).hexdigest()

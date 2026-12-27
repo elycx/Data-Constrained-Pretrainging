@@ -79,9 +79,10 @@ def validate(group):
         return 1 if not kids else sum(leaves(kid) for kid in kids)
     def leaves(node):
         return sum(leaves(k) for k in node[-1]) if node[-1] else 1
-    if len(group)==9:
-        assert visit(root)==6 and cp.counts(root)==200+555*c['steps_per_epoch']
-    else:visit(root)
+    npaths=visit(root)
+    if len(group)==len(cp.LENGTHS)*len(cp.LEVELS):
+        leaves_expected,expected=(7,424) if cp.U==40_000_000 else (6,555)
+        assert npaths==leaves_expected and cp.counts(root)==200+expected*c['steps_per_epoch']
     return paths,root
 
 def check():
@@ -103,7 +104,7 @@ def check():
         assert rt.targets_at(i+240)-rt.targets_at(i)==491520
     assert sorted(sum((loader.ids(j,240) for j in range(0,h.E,240)),[]))==list(range(h.E))
     first,_=cp.next_groups([])
-    assert len(first)==(12 if cp.DEPTH_FILTER is None else 4)
+    assert len(first)==4*(len(cp.DEPTHS) if cp.DEPTH_FILTER is None else 1)
     before=after=0
     for task in first:
         group=cp.configs(task)
@@ -116,7 +117,7 @@ def check():
     assert subprocess.run(['zstd','-q','-d','-c'],input=pack,capture_output=True,check=True).stdout==test.view(np.uint8).reshape(-1,4).T.copy().tobytes()
     guard(HOME/'manifest.json',ident)
     cp.write(HOME/'preflight.ok',filehash(HOME/'manifest.json')+'\n')
-    logged('PASS',h.recipe.VERSION,cp.U,'steps',before,after,'candidate epochs',len(first)*555,'free',free_cfs(HOME))
+    logged('PASS',h.recipe.VERSION,cp.U,'steps',before,after,'candidate epochs',(after-len(first)*cp.rec.WARMUP)//cp.rec.stride(cp.U),'free',free_cfs(HOME))
 
 class ContinueTask(Exception):pass
 
@@ -138,6 +139,8 @@ def run(task):
     batch=c['device_batch']
     limit=cp.counts(root)
     deadline=min(time.time()+23*3600,int(os.environ.get('SLURM_JOB_END_TIME','9999999999'))-1200)
+    if deadline<=time.time()+60:
+        raise RuntimeError('Use a longer GPU allocation, at least 20 minutes are reserved for saving')
     logged('START',JOB,key,task,torch.cuda.get_device_name(),batch,limit)
     spec=dict(seed=cp.SEED,depth=c['depth'],N=c['N'],wd=c['peak_wd'],lr_multiplier=c['peak_lr_scale'],transfer_epochs=2)
     bundle=rt.build(spec,batch)
