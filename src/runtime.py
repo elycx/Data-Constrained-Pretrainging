@@ -1,0 +1,83 @@
+"""Active H100 runtime extracted from the pinned training implementation."""
+import hashlib, math, random, subprocess
+from pathlib import Path
+from types import SimpleNamespace
+import numpy as np
+import torch
+from training_recipe import L
+ROOT = Path(__file__).resolve().parents[1]
+trainer = SimpleNamespace()
+
+def digest(path):
+    with open(path,"rb") as f:
+        return hashlib.file_digest(f,"sha256").hexdigest()
+
+def check_sources(plan):
+    for path, sha256 in plan["source_sha256"].items():
+        assert digest(ROOT/path) == sha256, path
+    assert torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+    assert "H100" in torch.cuda.get_device_name()
+
+
+def namespace(depth, epochs, batch):
+    source = (ROOT/"upstream/train.py").read_text().split("torch.backends.cuda.matmul.allow_tf32 = True")[0]
+    start = source.index("parser = argparse.ArgumentParser")
+    stop = source.index("# =============================================================================\n# Hyperparameters")
+    source = (source[:start] + source[stop:]).replace("_fa3 = _load_fa3()", "_fa3 = None")
+    ns = dict(args=SimpleNamespace(U=20, d=depth, R=epochs, elr=None, wd=None, device_batch_size=batch),
+              __name__="cim_upstream")
+    exec(compile(source, str(ROOT/"upstream/train.py"), "exec"), ns)
+    return ns
+
+
+def build(group, batch):
+    seed, depth = group["seed"], group["depth"]
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    ns = namespace(depth, group["transfer_epochs"], batch)
+    assert ns["device_batch_size"] == batch and 240 % batch == 0
+    with torch.device("meta"):
+        uncompiled = ns["GPT"](ns["GPTConfig"](n_layer=depth, n_head=depth, n_embd=64*depth))
+    uncompiled.to_empty(device="cuda")
+    uncompiled.init_weights()
+    assert ns["num_params"](depth) == group["N"]
+    assert uncompiled.num_params() == group["N"] + math.ceil(depth/2)*32*depth
+    optimizer = uncompiled.setup_optimizer(group["lr_multiplier"], group["wd"])
+    return uncompiled, optimizer, torch.compile(uncompiled, dynamic=True), trainer.Rows(seed)
+
+
+def train_step(model, optimizer, compiled, loader, batch, begin, end, lr, wd):
+    for group in optimizer.param_groups:
+        group["lr"] = group["initial_lr"] * lr
+        group["weight_decay"] = group["initial_wd"] * wd
+    ids = loader.ids(begin, end-begin)
+    tokens = sum(min(L, U-row*L) for row in ids)
+    assert tokens == targets_at(end)-targets_at(begin)
+    nll = 0.
+    for offset in range(0, len(ids), batch):
+        x, y = loader.get(ids[offset:offset+batch])
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            loss = compiled(x, y, reduction="none").sum()/tokens
+        loss.backward()
+        nll += float(loss.detach())
+    if not math.isfinite(nll):
+        raise RuntimeError(f"Nonfinite training NLL at row {end}")
+    optimizer.step()
+    model.zero_grad(set_to_none=True)
+    return nll
+
+
+def compress(values):
+    shuffled = values.view(np.uint8).reshape(-1, 4).T.copy()
+    return subprocess.run(["zstd", "-q", "-1", "-c"], input=shuffled.tobytes(), stdout=subprocess.PIPE,
+                          check=True).stdout
+
+
+def restore(state, model, optimizer):
+    model.load_state_dict(state["model"])
+    optimizer.load_state_dict(state["optimizer"])
+    torch.set_rng_state(state["torch_rng"])
+    torch.cuda.set_rng_state_all(state["cuda_rng"])
+    np.random.set_state(state["np_rng"])
+    random.setstate(state["python_rng"])

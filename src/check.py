@@ -1,0 +1,83 @@
+"""Offline regression tests. No network, Torch, Slurm, or data required."""
+import csv
+import importlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from inputs import ROOT, REF, digest
+import training_recipe as rec
+from merge import merge
+from search import FIRST, adjacent
+
+
+def test_merge(cp):
+    def row(i,j):
+        _,b=cp.point(12,65,30,i,j)
+        loss=4.0 if (i,j)==(0,0) else 4.01
+        return dict(b,gap=0,dev_nll=loss,test_nll=8-loss,val_nll=4.)
+    data={k:v['sha256'] for k,v in REF['splits'].items()}
+    data['train']=REF['nested']['sha256'][str(cp.U//10**6)]
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp)
+        spec=dict(seed=0,U=cp.U,data=data,
+                  files={'src/training_recipe.py':digest(ROOT/'src/training_recipe.py')})
+        (p/'manifest.json').write_text(json.dumps(spec))
+        coords=sorted(set(FIRST)|set(adjacent(FIRST,(0,0))))
+        with (p/'ensemble.csv').open('w',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=list(row(0,0)))
+            writer.writeheader()
+            writer.writerows(row(*ij) for ij in coords)
+        result=list(merge([p]))
+        assert len(result)==1 and result[0]['i']==result[0]['j']=='0'
+        try: list(merge([p,p]))
+        except ValueError as exc: assert 'Duplicate' in str(exc)
+        else: raise AssertionError('Duplicate accepted')
+
+
+def check():
+    if not __debug__:raise RuntimeError('Checks disabled')
+    for n,expected in REF['upstream'].items():
+        assert digest(ROOT/'upstream'/n)==expected, n
+    subprocess.run([sys.executable,'-B',str(ROOT/'src/search.py')],check=True)
+    with (ROOT/'configs/first_wave.csv').open(encoding='utf-8-sig') as f:
+        records=list(csv.DictReader(f))
+    assert len(records)==24
+    for u,total in [(20,268800),(30,408660)]:
+        os.environ.update(LS_U=str(u),LS_SEED='0',LS_RUNS=str(ROOT/'runs'))
+        cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
+        s=rec.stride(cp.U)
+        tasks=cp.next_groups([])[0]
+        expected=[r for r in records if int(r['U_M'])==u]
+        assert len(tasks)==len(expected)==12
+        shared=0
+        for index,(task,ref) in enumerate(zip(tasks,expected),1):
+            assert task['key']==ref['task'] and int(ref['index'])==index
+            paths={}
+            for c,b in cp.configs(task):
+                seq=list(rec.schedule(c,b['updates'],cp.U))
+                assert seq[-1][0]==200+s*(10+c['LI'])
+                assert sum(v[-1] for v in seq)==b['snapshots']==10+c['LI']
+                assert rec.cost(c['N'],cp.U,len(seq))==b['C_actual']
+                for step,lo,hi,ep,role,beta,lr,wd,snap in seq:
+                    assert hi-lo==240 and hi==step*240 and beta==(.95 if ep<=10 else .97)
+                    assert snap==(step>200 and (step-200)%s==0)
+                    if step<=200: assert lr==wd==step/200
+                    elif role=='decay':
+                        x=((step-201)%s+1)/s
+                        assert (lr,wd)==(1-(1-.08)*x,.7+(1-.7)*x)
+                    else: assert lr==wd==1
+                paths[c['id']]=seq
+            assert len(paths)==int(ref['scores'])==9
+            count=cp.counts(cp.tree(paths))
+            assert count==int(ref['training_updates'])
+            shared+=count
+        assert shared==total
+        test_merge(cp)
+        print('PASS',u,'M',len(tasks),'groups,',shared,'updates')
+
+
+if __name__=='__main__':check()
