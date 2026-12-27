@@ -14,10 +14,10 @@ SEED=int(os.environ['LS_SEED'])
 if SEED<0 or SEED>9999: raise ValueError("Unexpected seed")
 HOME=Path(os.environ['LS_RUNS']).resolve()/f"u{U//10**6}_s{SEED}"
 OUT=HOME/'results'
-DEPTHS={20_000_000:[12,11,13],30_000_000:[12,13,14],40_000_000:[14,16,17]}[U]
+DEPTHS={20_000_000:[12,11,13],30_000_000:[12,13,14],40_000_000:[14,15,16]}[U]
 DEPTH_FILTER=None
 LENGTHS=(49,65,97) if U==40_000_000 else (65,97,129)
-LEVELS=(30,40,60)
+LEVELS=(30,40,60) if U==30_000_000 else (30,40,50)
 CELLS=list(product(DEPTHS,LENGTHS,LEVELS))
 CONFIG=ROOT/'configs'
 if U==40_000_000:

@@ -49,9 +49,14 @@ def check():
     with (ROOT/'configs/u40/first_wave.csv').open(encoding='utf-8-sig') as f:
         records.extend(csv.DictReader(f))
     assert len(records)==36
-    for u,total in [(20,268800),(30,408660),(40,414528)]:
+    for u,total in [(20,310080),(30,408660),(40,450492)]:
         os.environ.update(LS_U=str(u),LS_SEED='0',LS_RUNS=str(ROOT/'runs'))
         cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
+        depths={20:[11,12,13],30:[12,13,14],40:[14,15,16]}[u]
+        lengths=(49,65,97) if u==40 else (65,97,129)
+        levels=(30,40,60) if u==30 else (30,40,50)
+        assert sorted(cp.DEPTHS)==depths
+        assert cp.LENGTHS==lengths and cp.LEVELS==levels
         s=rec.stride(cp.U)
         tasks=cp.next_groups([])[0]
         expected=[r for r in records if int(r['U_M'])==u]
@@ -59,6 +64,8 @@ def check():
         shared=0
         for index,(task,ref) in enumerate(zip(tasks,expected),1):
             assert task['key']==ref['task'] and int(ref['index'])==index
+            assert task['pairs']==[[li,a] for li in lengths for a in levels]
+            assert task['depth']==int(ref['depth'])
             paths={}
             for c,b in cp.configs(task):
                 seq=list(rec.schedule(c,b['updates'],cp.U))

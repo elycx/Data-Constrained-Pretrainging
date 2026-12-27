@@ -8,7 +8,7 @@ from training_recipe import parameters, cost, schedule
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'configs/u40'
-DEPTHS=(14,16,17)
+DEPTHS=(14,15,16)
 SIZES=[(40,d) for d in DEPTHS]
 LENGTHS=(49,65,97)
 
