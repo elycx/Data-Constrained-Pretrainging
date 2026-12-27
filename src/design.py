@@ -12,7 +12,9 @@ from training_recipe import WARMUP_END_WD, STABLE_WD, warmup_rates, epoch_rates
 from training_recipe import schedule
 
 LENGTHS = (65, 97, 129)
-LEVELS = (30, 40, 60)
+def levels(u):
+    # U30 has resumable work on the original grid.
+    return (30,40,60) if u==30 else (30,40,50)
 
 
 def save(name, rows):
@@ -47,7 +49,7 @@ def grid(mode):
                 ij.update(block)
                 if mode=='same10':
                     ij.update(adjacent(block,(2,2)))
-            for a,(i,j) in product(LEVELS, sorted(ij)):
+            for a,(i,j) in product(levels(u), sorted(ij)):
                 k = Fraction(a,100*(li-1))
                 de = positions(li,a)
                 eta,wd = lr0*multiplier(i),wd0*multiplier(j)
@@ -71,7 +73,7 @@ def validate():
         base = dict(steps_per_epoch=u*10**6//491520,warmup_rows=48000)
         n,row,e,s,w = geometry(u,12)
         traces = {}
-        for li,a in product(LENGTHS,LEVELS):
+        for li,a in product(LENGTHS,levels(u)):
             sched = list(schedule(dict(base,LS=10,LI=li,A=a/100),200+(10+li)*s,u*10**6))
             assert len(sched)==200+(10+li)*s and sched[-1][2]==w+(10+li)*e
             assert [v[3] for v in sched if v[-1]] == list(range(1,11+li))
@@ -87,7 +89,7 @@ def validate():
             if k in traces:
                 assert sched[:len(traces[k])] == traces[k]
             traces[k]=sched
-        assert len(traces)==6
+        assert len(traces)==(6 if u==30 else 8)
 
 
 def main():
@@ -96,7 +98,7 @@ def main():
     save('paper_reference.csv', references)
     print(references)
     first=grid('first4')
-    assert len(first)==216 and len(paths(first))==144
+    assert len(first)==216 and len(paths(first))==168
     save('initial_points.csv',first)
     save('initial_paths.csv',paths(first))
     save('pilot_paths.csv',paths([r for r in first if r['depth']==12]))
@@ -104,7 +106,8 @@ def main():
     for r in first:
         if r['i']==r['j']==0 and r['A']==.40:
             cells.append({k:r[k] for k in ('U_M','N','LI','total_epoch_equiv','C','steps_per_epoch','effective_tokens','updates')}
-                         | {'snapshot_counts_A30_A40_A60':' '.join(str(10+r['LI']) for a in LEVELS)})
+                         | {'A_percent':' '.join(map(str,levels(r['U_M']))),
+                            'snapshot_counts':' '.join(str(10+r['LI']) for a in levels(r['U_M']))})
     assert len(cells)==18
     save('cells.csv',cells)
     costs=[]

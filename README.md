@@ -8,7 +8,7 @@
 |---|---|
 | [新 agent 操作手册](RUNBOOK.md) | 安装、数据、分工、Slurm、续跑、结果汇总 |
 | [研究计划](ROADMAP.md) | 选点规则、留出、预算、后续验证 |
-| [首轮配置](configs/initial_points.csv) · [任务组](configs/first_wave.csv) · [设计依据](configs/README.md) | 216 个评分点、24 个任务组、144 条最长路径 |
+| [首轮配置](configs/initial_points.csv) · [任务组](configs/first_wave.csv) · [设计依据](configs/README.md) | 216 个评分点、24 个任务组、168 条最长路径 |
 | [统一配方](src/training_recipe.py) · [离线回归](src/check.py) | 调度、整批数据、算力、快照、搜索和去重 |
 | [历史分析](analysis/README.md) · [备选设计](plans/README.md) | 旧测量、拟合、图表和后续候选范围 |
 | [原主分支归档](https://github.com/elycx/Data-Constrained-Pretrainging/tree/archive/pre-ls10) | 清理前的完整脚本、日志、报告和复现记录 |
@@ -29,10 +29,10 @@ python -B src/ls10.py plan --u 30
 
 | 名义 U | 非 embedding 参数量 N（百万） | 完整步数/轮 | 首轮共享后更新数 |
 |---|---|---:|---:|
-| 20M | 100.84、123.57、149.84 | 40 | 268,800 |
+| 20M | 100.84、123.57、149.84 | 40 | 310,080 |
 | 30M | 123.57、149.84、179.95 | 61 | 408,660 |
 
-LS10 固定 q=1、M=1、初始 Stable 10 轮。LI 取 65、97、129，A 取 0.30、0.40、0.60。每个组合的学习率倍率和峰值 WD 从 2×2 网格开始，由 dev NLL 决定后续点。20M 窗口实验单独运行，保留其原定动量和实验设计。
+LS10 固定 q=1、M=1、初始 Stable 10 轮。LI 取 65、97、129，20M 的 A 取 0.30、0.40、0.50。30M 已暂停，保留 A=0.30、0.40、0.60 的原配置和断点。每个组合的学习率倍率和峰值 WD 从 2×2 网格开始，由 dev NLL 决定后续点。20M 窗口实验单独运行，保留其原定动量和实验设计。
 
 - 每步 240 行 × 2,048 目标。每轮 S = floor(U / 491520)，截掉尾批，另取一个 token 作为最后一个标签。
 - 预热 200 步，LR 和 WD 倍率均为 step/200。Stable 两个倍率都为 1。零 WD 参数组保持零。

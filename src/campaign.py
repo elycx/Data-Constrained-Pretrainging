@@ -16,7 +16,8 @@ HOME=Path(os.environ['LS_RUNS']).resolve()/f"u{U//10**6}_s{SEED}"
 OUT=HOME/'results'
 DEPTHS={20_000_000:[12,11,13],30_000_000:[12,13,14]}[U]
 DEPTH_FILTER=None
-CELLS=list(product(DEPTHS,(65,97,129),(30,40,60)))
+LEVELS=(30,40,60) if U==30_000_000 else (30,40,50)
+CELLS=list(product(DEPTHS,(65,97,129),LEVELS))
 assert U in (20_000_000,30_000_000) and rec.VERSION=='paper-v1'
 with (ROOT/'configs/initial_points.csv').open(encoding='utf-8-sig') as fp:
     INITIAL=[row for row in csv.DictReader(fp) if int(row['U_M'])*10**6==U]

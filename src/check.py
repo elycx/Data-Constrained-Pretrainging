@@ -46,7 +46,7 @@ def check():
     with (ROOT/'configs/first_wave.csv').open(encoding='utf-8-sig') as f:
         records=list(csv.DictReader(f))
     assert len(records)==24
-    for u,total in [(20,268800),(30,408660)]:
+    for u,total in [(20,310080),(30,408660)]:
         os.environ.update(LS_U=str(u),LS_SEED='0',LS_RUNS=str(ROOT/'runs'))
         cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
         s=rec.stride(cp.U)

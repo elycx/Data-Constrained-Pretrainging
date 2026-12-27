@@ -80,7 +80,8 @@ def validate(group):
     def leaves(node):
         return sum(leaves(k) for k in node[-1]) if node[-1] else 1
     if len(group)==9:
-        assert visit(root)==6 and cp.counts(root)==200+555*c['steps_per_epoch']
+        leaves_expected,epochs=(8,641) if cp.U==20_000_000 else (6,555)
+        assert visit(root)==leaves_expected and cp.counts(root)==200+epochs*c['steps_per_epoch']
     else:visit(root)
     return paths,root
 
@@ -116,7 +117,7 @@ def check():
     assert subprocess.run(['zstd','-q','-d','-c'],input=pack,capture_output=True,check=True).stdout==test.view(np.uint8).reshape(-1,4).T.copy().tobytes()
     guard(HOME/'manifest.json',ident)
     cp.write(HOME/'preflight.ok',filehash(HOME/'manifest.json')+'\n')
-    logged('PASS',h.recipe.VERSION,cp.U,'steps',before,after,'candidate epochs',len(first)*555,'free',free_cfs(HOME))
+    logged('PASS',h.recipe.VERSION,cp.U,'steps',before,after,'candidate epochs',(after-len(first)*cp.rec.WARMUP)//cp.rec.stride(cp.U),'free',free_cfs(HOME))
 
 class ContinueTask(Exception):pass
 
