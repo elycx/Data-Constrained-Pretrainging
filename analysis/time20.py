@@ -1,4 +1,5 @@
 """Offline elapsed-time scenarios for seed 0, including evaluation. Never launches jobs."""
+import argparse
 import csv
 import heapq
 import json
@@ -22,7 +23,7 @@ def schedule(tasks, workers):
     return max(free)
 
 
-def estimate(mode):
+def estimate(mode, speedup=1., setup_minutes=0.):
     data = json.loads((ROOT / 'configs/data.json').read_bytes())
     eval_tokens = sum((data['splits'][k]['tokens'] - 1) // L * L for k in ('calib', 'val'))
     assert eval_tokens == 12095488
@@ -47,7 +48,8 @@ def estimate(mode):
             snapshots += epochs
             hours = cost / 1e18 * RATE
             # Timing heuristic only. Never add evaluation to scientific FLOP budgets.
-            wall = hours * (1 + epochs * eval_tokens / (3 * steps * TOKENS))
+            wall = hours * (1 + epochs * eval_tokens / (3 * steps * TOKENS)) / speedup
+            wall += setup_minutes / 60
             tasks.append((r['depth'], wall))
             train += hours
             gpu += wall
@@ -58,9 +60,15 @@ def estimate(mode):
 
 
 if __name__ == '__main__':
-    print('mode      train_GPUh  incl_eval_GPUh  portable_4h  two_arrays_h  snapshots')
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--speedup',type=float,default=1.,help='Assumed throughput multiplier for training and evaluation')
+    parser.add_argument('--setup-minutes',type=float,default=0.,help='One-time overhead per task, including compilation and GPU checks')
+    args=parser.parse_args()
+    if not (math.isfinite(args.speedup) and args.speedup>0 and math.isfinite(args.setup_minutes) and args.setup_minutes>=0):
+        parser.error('Invalid timing assumptions')
+    print('mode     ref_train_h  projected_GPUh  portable_4h  two_arrays_h  snapshots')
     with (ROOT/'configs/u20/costs.csv').open(encoding='utf-8-sig') as f:
         for r in csv.DictReader(f):
-            train, gpu, portable, split, snaps = estimate(r['mode'])
+            train, gpu, portable, split, snaps = estimate(r['mode'], args.speedup, args.setup_minutes)
             assert math.isclose(train, float(r['shared_hours']), rel_tol=1e-12)
             print(f"{r['mode']:8} {train:11.1f} {gpu:15.1f} {portable:12.1f} {split:13.1f} {snaps:10}")

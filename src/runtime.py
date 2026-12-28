@@ -17,17 +17,16 @@ def check_sources(plan):
     for path, sha256 in plan["source_sha256"].items():
         assert digest(ROOT/path) == sha256, path
     assert torch.cuda.is_available() and torch.cuda.is_bf16_supported()
-    if U_M in (40,80):
-        if torch.cuda.get_device_properties(0).total_memory < 75*(1024**3):
-            raise RuntimeError(f'{U_M}M requires one BF16-capable CUDA GPU with at least 75 GiB')
-    else:
-        assert "H100" in torch.cuda.get_device_name()
+    props = torch.cuda.get_device_properties(0)
+    if props.major != 9 or props.total_memory < 75*(1024**3):
+        raise RuntimeError('FA3 requires a Hopper GPU with at least 75 GiB')
 
 
 def namespace(depth, epochs, batch):
     source = (ROOT/"upstream/train.py").read_text().split("torch.backends.cuda.matmul.allow_tf32 = True")[0]
     start = source.index("parser = argparse.ArgumentParser")
     stop = source.index("# =============================================================================\n# Hyperparameters")
+    # Do not fetch a kernel from the network. build() binds the checked local FA3.
     source = (source[:start] + source[stop:]).replace("_fa3 = _load_fa3()", "_fa3 = None")
     ns = dict(args=SimpleNamespace(U=U_M, d=depth, R=epochs, elr=None, wd=None, device_batch_size=batch),
               __name__="cim_upstream")
@@ -36,20 +35,24 @@ def namespace(depth, epochs, batch):
 
 
 def build(group, batch):
+    from hopper import attention
     seed, depth = group["seed"], group["depth"]
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
     ns = namespace(depth, group["transfer_epochs"], batch)
+    ns['flash_attn_func'] = attention
     assert ns["device_batch_size"] == batch and 240 % batch == 0
+    assert ns["default_device_batch_size"](depth) == batch
     with torch.device("meta"):
         uncompiled = ns["GPT"](ns["GPTConfig"](n_layer=depth, n_head=depth, n_embd=64*depth))
     uncompiled.to_empty(device="cuda")
     uncompiled.init_weights()
+    uncompiled.ls10_microbatch = batch
     assert ns["num_params"](depth) == group["N"]
     assert uncompiled.num_params() == group["N"] + math.ceil(depth/2)*32*depth
     optimizer = uncompiled.setup_optimizer(group["lr_multiplier"], group["wd"])
-    return uncompiled, optimizer, torch.compile(uncompiled, dynamic=True), trainer.Rows(seed)
+    return uncompiled, optimizer, torch.compile(uncompiled, dynamic=False), trainer.Rows(seed)
 
 
 def train_step(model, optimizer, compiled, loader, batch, begin, end, lr, wd):

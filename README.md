@@ -11,15 +11,28 @@
 
 A 均为 0.30、0.40、0.50。20M 首轮含 16 个单卡任务、144 个评分点，其他三档各 12 个任务、108 个评分点。四档合计 468 个评分点。上表只按训练 FLOPs 和历史吞吐估算，未计评估、编译、I/O、重算和扩搜。80M 的显存和吞吐尚未在 GPU 上实测。
 
-20M 完整搜索的耗时见[分轮估算](analysis/time20.md)。[性能验证](perf/README.md)仅在临时目录构建候选版本，四个正式启动脚本都不加载它。
+## 当前训练环境
+
+四档共用 **BF16 混合精度、FlashAttention-3 和静态编译**。每项独占一张 Hopper GPU。多项并发时，每张卡独立训练一个优化器组。模型主干使用 `torch.compile(dynamic=False)`，FA3 外部内核独立调用。每步 240 行，每行 2,048 个预测目标，微批随模型深度变化。
+
+| 数据量 | 深度顺序 | 每卡微批行数 | 每步累积次数 |
+|---|---|---|---|
+| 10M | 7 / 8 / 9 | 48 / 48 / 40 | 5 / 5 / 6 |
+| 20M | 10 / 11 / 12 / 13 | 40 / 40 / 30 / 30 | 6 / 6 / 8 / 8 |
+| 40M | 14 / 15 / 16 | 24 / 24 / 24 | 10 / 10 / 10 |
+| 80M | 18 / 19 / 20 | 20 / 20 / 12 | 12 / 12 / 20 |
+
+先读[环境安装、预检与故障处理](RUNBOOK.md)。`--check` 只在 CPU 上检查，正式任务在第一步前执行 GPU 自检。FA3 或显存检查失败会停止该任务。训练数据、预热、LR、WD、Decay 进度、快照与预算规则见[统一配方](configs/README.md)。20M 含评估和启动开销的耗时见[分轮估算](analysis/time20.md)。
 
 ## 克隆与分工
 
-原站点负责 10M、20M 的 seed 0 和全部扩展。新站点分别认领 40M 或 80M。训练前确认分工和预算，不重复启动同一档。运行中的站点保持原提交和目录，新代码使用独立目录。
+原站点负责 10M、20M 的 seed 0 和全部扩展。本次交接时 10M 已重新提交，20M 主数组和补测均暂停。新站点按分工认领 40M 或 80M。先核对[站点分工](plans/README.md)，不要重复提交。切换到本版本时使用全新输出目录，禁止复用其他版本的断点、预测、优化器状态及分叉前缀。
 
 ```bash
 git -c core.autocrlf=false clone --recurse-submodules https://github.com/elycx/Data-Constrained-Pretrainging.git scaling-ls10
 cd scaling-ls10
+git rev-parse HEAD
+git -C upstream rev-parse HEAD
 bash run40.sh --plan
 bash run80.sh --plan
 ```

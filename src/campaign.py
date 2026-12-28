@@ -18,7 +18,6 @@ from grid import DEPTHS as DEPTH_MAP, LENGTHS as LENGTH_MAP, MICRO, LEVELS
 MILLIONS=U//10**6
 DEPTHS=DEPTH_MAP[MILLIONS]
 LENGTHS=LENGTH_MAP[MILLIONS]
-BATCH=MICRO[MILLIONS]
 DEPTH_FILTER=None
 CELLS=list(product(DEPTHS,LENGTHS,LEVELS))
 CONFIG=ROOT/'configs'/f'u{MILLIONS}'
@@ -69,7 +68,7 @@ def point(d,li,a,i,j):
     if SEED: key+=f"_seed{SEED}"
     c=dict(id=key,seed=SEED,depth=d,N=n,LS=10,LI=li,A=a/100,i=i,j=j,q=1,M=1,
            peak_lr_scale=eta,peak_wd=wd,elr=eta*wd,decay_epochs_in_interval=ref['decay_epochs'],
-           device_batch=BATCH,**rec.metadata(n,U))
+           device_batch=MICRO[d],**rec.metadata(n,U))
     b=dict(id=key,seed=SEED,U=U,depth=d,N=n,LS=10,LI=li,A=a/100,q=1,M=1,tag='M1',
            rows=rec.BATCH*steps,updates=steps,snapshots=li+10,snapshot_policy='all_epochs',
            resets=0,C_actual=cost,last_snapshot_C=cost,recipe=rec.VERSION,

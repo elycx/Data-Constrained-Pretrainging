@@ -15,9 +15,17 @@ from search import decide
 
 def merge(directories):
     seen, groups = {}, defaultdict(dict)
+    runtime = None
     for folder in directories:
         manifest = json.loads((folder/'manifest.json').read_bytes())
         files = manifest['files']
+        profile = manifest.get('runtime')
+        if not profile or profile.get('attention')!='FA3' or profile.get('dynamic') is not False or profile.get('autocast')!='bfloat16':
+            raise ValueError(f'Expected a BF16 static FA3 run in {folder}')
+        if runtime is None:
+            runtime = profile
+        if profile != runtime:
+            raise ValueError('Mismatched FA3 environments')
         if files.get('src/training_recipe.py',files.get('training_recipe.py')) != digest(ROOT/'src/training_recipe.py'):
             raise ValueError(f'Old or unrecognized recipe in {folder}')
         with (folder/'ensemble.csv').open(encoding='utf-8-sig') as f:
@@ -39,6 +47,8 @@ def merge(directories):
         cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
         for row in rows:
             d,li,i,j=(int(row[x]) for x in ('depth','LI','i','j'))
+            if manifest['models'][str(d)]['batch']!=cp.MICRO[d]:
+                raise ValueError('Wrong microbatch')
             a=round(float(row['A'])*100)
             if manifest.get('depth') not in (None,d):
                 raise ValueError('Outside assigned depth')

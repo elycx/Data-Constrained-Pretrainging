@@ -42,6 +42,8 @@ def main():
         data={k:v['sha256'] for k,v in REF['splits'].items()}
         data['train']=REF['nested']['sha256'][str(u)]
         spec=dict(seed=0,U=cp.U,depth=None,files=checked_sources(),data=data)
+        spec.update(runtime=dict(attention='FA3',dynamic=False,autocast='bfloat16'),
+                    models={str(d):dict(batch=cp.MICRO[d]) for d in cp.DEPTHS})
         cp.write_json(home/'manifest.json',spec)
         cp.write(home/'preflight.ok',cp.digest((home/'manifest.json').read_bytes()))
         args=SimpleNamespace(first_wave=True,local=False,parallel=3)

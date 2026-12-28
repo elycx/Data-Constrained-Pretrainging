@@ -51,9 +51,10 @@ def sources(d):
 
 def provenance():
     from inputs import checked_sources
+    from hopper import identity
     return dict(recipe=h.recipe.VERSION,files=checked_sources(),data=h.verify(cp.U),
-                U=cp.U,seed=cp.SEED,depth=cp.DEPTH_FILTER,torch=str(torch.__version__),models={
-        str(d):dict(N=cp.rec.parameters(d),batch=cp.BATCH) for d in cp.DEPTHS})
+                runtime=identity(),U=cp.U,seed=cp.SEED,depth=cp.DEPTH_FILTER,torch=str(torch.__version__),models={
+        str(d):dict(N=cp.rec.parameters(d),batch=cp.MICRO[d]) for d in cp.DEPTHS})
 
 def validate(group):
     c=group[0][0]
@@ -92,6 +93,7 @@ def check():
     for d in cp.DEPTHS:
         batch=ident['models'][str(d)]['batch']
         ns=rt.namespace(d,2,batch)
+        assert ns['default_device_batch_size'](d)==batch and 240%batch==0
         with torch.device('meta'):
             model=ns['GPT'](ns['GPTConfig'](n_layer=d,n_head=d,n_embd=64*d))
         assert ns['num_params'](d)==cp.rec.parameters(d)
@@ -147,6 +149,11 @@ def run(task):
     bundle=rt.build(spec,batch)
     model,opt,compiled,loader=bundle
     arrays=h.prepare_arrays(loader)
+    from hopper import self_test
+    report=self_test(bundle,arrays,h,c,batch)
+    report.update(job=JOB,task=key,manifest=filehash(HOME/'manifest.json'))
+    save(HOME/'selftest'/f'{key}-{JOB}.json',report)
+    logged('GPU SELFTEST PASS',report)
     mu=[g for g in opt.param_groups if g['kind']=='muon']
     assert mu and all(g['beta2']==.95 and abs(g['initial_lr']-.08*c['peak_lr_scale'])<1e-12
                       and abs(g['initial_wd']-c['peak_wd'])<1e-12 for g in mu)

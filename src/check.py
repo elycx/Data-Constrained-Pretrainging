@@ -24,6 +24,8 @@ def test_merge(cp):
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)
         spec=dict(seed=0,U=cp.U,data=data,
+                  runtime=dict(attention='FA3',dynamic=False,autocast='bfloat16'),
+                  models={str(d):dict(batch=cp.MICRO[d]) for d in cp.DEPTHS},
                   files={'src/training_recipe.py':digest(ROOT/'src/training_recipe.py')})
         (p/'manifest.json').write_text(json.dumps(spec))
         coords=sorted(set(FIRST)|set(adjacent(FIRST,(0,0))))
@@ -70,7 +72,8 @@ def check():
             assert task['depth']==int(ref['depth'])
             paths={}
             for c,b in cp.configs(task):
-                assert c['device_batch']==int(ref['microbatch'])=={10:30,20:30,40:24,80:8}[u]
+                expected_batch=next(bs for limit,bs in [(8,48),(11,40),(13,30),(17,24),(19,20),(21,12)] if c['depth']<=limit)
+                assert c['device_batch']==int(ref['microbatch'])==expected_batch
                 assert 240%c['device_batch']==0
                 assert c['peak_lr_scale']==float(ref['LR_multiplier']) and c['peak_wd']==float(ref['peak_WD'])
                 seq=list(rec.schedule(c,b['updates'],cp.U))
