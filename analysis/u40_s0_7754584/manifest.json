@@ -1,0 +1,61 @@
+{
+ "recipe": "paper-v1",
+ "files": {
+  "src/campaign.py": "e3ecd86b210f7510115c83684240dbc89bb7ee3c216356a8c263771274d26d90",
+  "src/check.py": "e1e551d5755f554b976c3e5bcf9b197a48b4af65c8173e76541d53a7f5d4b542",
+  "src/cim_select.py": "d43846182fc07fa0dc1b211816e25b5b69f6b9d0f1c4262b52f8ddbdd91b4f0f",
+  "src/controller.py": "a370747cdeb962162323db261cd0553291a3f385989cd12f4092786cf47a8004",
+  "src/design.py": "8f0d1b2adbc88bedb786503b9137a60162c5cba1117c709408db4c0e826f21b1",
+  "src/engine.py": "1d33ea9448d8ad218dbfe74336b5ff368b94163cb7fd03d8a0b269ab4b4eebf7",
+  "src/grid.py": "c3f9146898a106e99e91f22fb02f87af24f7f8b32b0c3d25f77d64b7d45b23bd",
+  "src/hopper.py": "ebcf49156adb78c7c317044a97ab916ce48c956fe563dd8e2c56c3bc443661da",
+  "src/inputs.py": "f2de1aacc97d049fdeff775a9586046b093834518d340582db3764baeeaf1e20",
+  "src/ls10.py": "819cf793e90bd4e38c1c423a09256e997987503568517682a8c5cb4739890c88",
+  "src/merge.py": "3da7c31fdcbf6b5d64ee860b0622e5bf5564f57b074bb6fea932a57968dc9b50",
+  "src/prepare.py": "241acc4f72acd278c21a56daa9155f23b48fa338948f3893819c238b6f57157e",
+  "src/reuse.py": "319487d7c1a4507298dd68aff6a69bc830b327c18a80a97e7365c687ca260022",
+  "src/runtime.py": "46189fd3d1e71d0c7c270284403c6ed4ad29bff54244958c83b38e6a114ddc8a",
+  "src/search.py": "7833bd96e1a03260570880a804aa12259b0d5f35c5fc2b62935b4586fbd6f045",
+  "src/state.py": "d25afed4ca634aa2ac84e37bd0fe5f0bfb92c6bc3141e37245efd6c89ea75733",
+  "src/store54.py": "919d1b5470bf3232c37bcff8bc6d7a72ce6a7b4c0e25450284638a9ea8fe5df3",
+  "src/training_recipe.py": "e42566cdb94c50e4c92268943fe55699c011f4b559d56ef4648b5afa3655da4c",
+  "src/worker.py": "b0f7127e4e46fede82a55ecaa4f02b5a97a032978bb03acb44cdc50c88bc5b37",
+  "configs/data.json": "5e591de2d71942f98f21a99523edc16ebdb645fc89fe222839f90e0d9f77f560",
+  "configs/u40/initial_points.csv": "f31206e42423553a73603c1ea221bfd6822951cf4d2e398f87b633db291885d5",
+  "requirements.txt": "f85572d77bea5364c4be403153eb96a77fea8a3b2eaadf5440c9ccecf83d3bc7",
+  "run40.sh": "1e0ff62cb679893fcbfc4b984e52eb815da36bcdfdb53b342e8d8a5a4c9d3fc4",
+  "launch.sh": "1bd5465a4e8e05537cdc6ee67aac2d646b893617bb0fcd80cdadc4cd005fcc23",
+  "worker.slurm": "a2e68eff53684926d64f7ded90101eaddd64cd14442d57e6155497a70ebc57c2"
+ },
+ "data": {
+  "train": "30ab5c6641e20eda49295c526f219dae27ff9ba1b814231a38d53bfd8a04ccdc",
+  "val": "233d698791edd3d445fdd375378a1f047b89220bf8f850a92025fbf3f0fbb7ac",
+  "calib": "8e83023e3266204ddebf6bde0d6092b8c6d2dae664bc25d71e6e444ca8aa7c89"
+ },
+ "runtime": {
+  "attention": "FA3",
+  "flash_attn": "3.0.0b1+cu130.torch2.14.sm90a",
+  "interface_sha256": "a50f564fa1fc4cdd85ffa61f79e913a463c2066e519f9c5e8bc2e5c74457fa38",
+  "extension_sha256": "306c5c74ea5cce9cfee4dcca91fb1522f2c7c782e00f9be97b54f6362c580c0b",
+  "autocast": "bfloat16",
+  "dynamic": false
+ },
+ "U": 40000000,
+ "seed": 0,
+ "depth": null,
+ "torch": "2.14.0+cu130",
+ "models": {
+  "14": {
+   "N": 179945472,
+   "batch": 24
+  },
+  "15": {
+   "N": 214179840,
+   "batch": 24
+  },
+  "16": {
+   "N": 252837888,
+   "batch": 24
+  }
+ }
+}
