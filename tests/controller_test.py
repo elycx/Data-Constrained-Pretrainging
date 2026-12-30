@@ -36,7 +36,7 @@ def main():
         os.environ.update(LS_RUNS=root,LS_U=str(u),LS_SEED='0')
         import campaign as cp
         groups=16 if u==20 else 12
-        cells=36 if u==20 else 27
+        cells={10:18,20:24,40:18,80:27}[u]
         home=cp.HOME
         home.mkdir()
         data={k:v['sha256'] for k,v in REF['splits'].items()}

@@ -14,10 +14,11 @@ SEED=int(os.environ['LS_SEED'])
 if SEED<0 or SEED>9999: raise ValueError("Unexpected seed")
 HOME=Path(os.environ['LS_RUNS']).resolve()/f"u{U//10**6}_s{SEED}"
 OUT=HOME/'results'
-from grid import DEPTHS as DEPTH_MAP, LENGTHS as LENGTH_MAP, MICRO, LEVELS
+from grid import DEPTHS as DEPTH_MAP, LENGTHS as LENGTH_MAP, MICRO, LEVELS as LEVEL_MAP
 MILLIONS=U//10**6
 DEPTHS=DEPTH_MAP[MILLIONS]
 LENGTHS=LENGTH_MAP[MILLIONS]
+LEVELS=LEVEL_MAP[MILLIONS]
 DEPTH_FILTER=None
 CELLS=list(product(DEPTHS,LENGTHS,LEVELS))
 CONFIG=ROOT/'configs'/f'u{MILLIONS}'
@@ -128,6 +129,14 @@ def tree(paths,start=0):
 
 def counts(node):
     return node[2]-node[1]+sum(counts(v) for v in node[-1])
+
+def check_full_tree(root):
+    """Frozen leaf and epoch counts for a group covering every LI and A."""
+    def leaves(node):
+        return sum(leaves(child) for child in node[-1]) if node[-1] else 1
+    expected_leaves,epochs={10:(6,493),20:(6,493),40:(6,342),80:(8,293)}[MILLIONS]
+    assert leaves(root)==expected_leaves
+    assert counts(root)==rec.WARMUP+epochs*rec.stride(U)
 
 def report():
     rows=records()

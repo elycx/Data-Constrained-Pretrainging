@@ -2,6 +2,7 @@
 import csv
 import importlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -11,12 +12,13 @@ import tempfile
 from inputs import ROOT, REF, digest
 import training_recipe as rec
 from merge import merge
-from search import FIRST, adjacent
+from design import fitted_center
+from search import FIRST, adjacent, multiplier
 
 
 def test_merge(cp):
     def row(i,j):
-        _,b=cp.point(cp.DEPTHS[0],65,30,i,j)
+        _,b=cp.point(cp.DEPTHS[0],65,40,i,j)
         loss=4.0 if (i,j)==(0,0) else 4.01
         return dict(b,gap=0,dev_nll=loss,test_nll=8-loss,val_nll=4.)
     data={k:v['sha256'] for k,v in REF['splits'].items()}
@@ -45,14 +47,15 @@ def check():
     for n,expected in REF['upstream'].items():
         assert digest(ROOT/'upstream'/n)==expected, n
     subprocess.run([sys.executable,'-B',str(ROOT/'src/search.py')],check=True)
-    for u,total in [(10,156240),(20,413440),(40,450492),(80,571992)]:
+    for u,total in [(10,120720),(20,318720),(40,334824),(80,571992)]:
         with (ROOT/f'configs/u{u}/first_wave.csv').open(encoding='utf-8-sig') as f:
             records=list(csv.DictReader(f))
         os.environ.update(LS_U=str(u),LS_SEED='0',LS_RUNS=str(ROOT/'runs'))
         cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
         depths={10:[7,8,9],20:[10,11,12,13],40:[14,15,16],80:[18,19,20]}[u]
         lengths={10:(65,97,129),20:(65,97,129),40:(49,65,97),80:(33,49,65)}[u]
-        levels=(30,40,50)
+        levels=(30,40,50) if u==80 else (40,50)
+        shift=1 if u==80 else math.sqrt(2)
         assert sorted(cp.DEPTHS)==depths
         assert cp.LENGTHS==lengths and cp.LEVELS==levels
         s=rec.stride(cp.U)
@@ -63,13 +66,19 @@ def check():
             assert cp.DEPTHS==[12,11,13,10]  # Preserve the original twelve task indices.
             cp.DEPTH_FILTER=10
             extra,decisions=cp.next_groups([])
-            assert extra==tasks[12:] and len(decisions)==9
+            assert extra==tasks[12:] and len(decisions)==6
             cp.DEPTH_FILTER=None
         shared=0
         for index,(task,ref) in enumerate(zip(tasks,expected),1):
             assert task['key']==ref['task'] and int(ref['index'])==index
             assert task['pairs']==[[li,a] for li in lengths for a in levels]
             assert task['depth']==int(ref['depth'])
+            lr,wd=fitted_center(u,task['depth'])
+            lr*=multiplier(task['i'])
+            wd*=multiplier(task['j'])
+            assert math.isclose(float(ref['LR_multiplier']),lr*shift,rel_tol=1e-14)
+            assert math.isclose(float(ref['peak_WD']),wd/shift,rel_tol=1e-14)
+            assert math.isclose(float(ref['eLR']),lr*wd,rel_tol=1e-14)
             paths={}
             for c,b in cp.configs(task):
                 expected_batch=next(bs for limit,bs in [(9,30),(11,40),(13,30),(17,24),(19,20),(21,12)] if c['depth']<=limit)
@@ -89,8 +98,10 @@ def check():
                         assert (lr,wd)==(1-(1-.08)*x,.7+(1-.7)*x)
                     else: assert lr==wd==1
                 paths[c['id']]=seq
-            assert len(paths)==int(ref['scores'])==9
-            count=cp.counts(cp.tree(paths))
+            assert len(paths)==int(ref['scores'])==len(lengths)*len(levels)
+            root=cp.tree(paths)
+            cp.check_full_tree(root)
+            count=cp.counts(root)
             assert count==int(ref['training_updates'])
             shared+=count
         assert shared==total

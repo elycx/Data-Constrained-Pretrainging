@@ -77,14 +77,9 @@ def validate(group):
         assert all(paths[k][:end]==paths[ids[0]][:end] for k in ids)
         assert sorted(finished+[k for child in kids for k in child[0]])==sorted(ids)
         for kid in kids:visit(kid)
-        return 1 if not kids else sum(leaves(kid) for kid in kids)
-    def leaves(node):
-        return sum(leaves(k) for k in node[-1]) if node[-1] else 1
-    npaths=visit(root)
+    visit(root)
     if len(group)==len(cp.LENGTHS)*len(cp.LEVELS):
-        leaves_expected=8
-        expected={10:641,20:641,40:461,80:293}[cp.MILLIONS]
-        assert npaths==leaves_expected and cp.counts(root)==200+expected*c['steps_per_epoch']
+        cp.check_full_tree(root)
     return paths,root
 
 def check():

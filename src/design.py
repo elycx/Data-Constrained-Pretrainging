@@ -9,12 +9,12 @@ OUT = Path(__file__).resolve().parents[1]/'configs'
 from reuse import geometry, positions, paths, stats
 from search import FIRST, multiplier, adjacent
 from training_recipe import WARMUP_END_WD, STABLE_WD, schedule, cost, parameters
-from grid import DEPTHS, LENGTHS, LEVELS
+from grid import DEPTHS, LENGTHS, LEVELS, LR_SHIFT
 import argparse, os, importlib
 
 
-def center(u,d):
-    # Preserve the submitted 20M D9 anchor. Other sizes use the strict UN fit.
+def fitted_center(u,d):
+    # Keep the original reference, including the 20M anchor.
     source=Path(__file__).resolve().parents[1]/'analysis/joint/coefficients.csv'
     with source.open(encoding='utf-8-sig') as f:
         coef={r['target']:r for r in csv.DictReader(f) if r['sample']=='strict' and r['model']=='UN'}
@@ -24,6 +24,11 @@ def center(u,d):
         return base*(parameters(d)/64806912)**float(r['N'])
     wd=predict('WD')
     return predict('eLR')/wd,wd
+
+
+def center(u,d):
+    eta,wd=fitted_center(u,d)
+    return eta*LR_SHIFT[u],wd/LR_SHIFT[u]
 
 
 def save(name, rows):
@@ -58,7 +63,7 @@ def grid(mode, u):
                 ij.update(block)
                 if mode=='same10':
                     ij.update(adjacent(block,(2,2)))
-            for a,(i,j) in product(LEVELS, sorted(ij)):
+            for a,(i,j) in product(LEVELS[u], sorted(ij)):
                 k = Fraction(a,100*(li-1))
                 de = positions(li,a)
                 eta,wd = lr0*multiplier(i),wd0*multiplier(j)
@@ -82,7 +87,9 @@ def build(u):
     OUT=Path(__file__).resolve().parents[1]/'configs'/f'u{u}'
     OUT.mkdir(exist_ok=True)
     first=grid('first4',u)
-    assert len(first)==36*len(DEPTHS[u]) and len(paths(first))==32*len(DEPTHS[u])
+    groups_count=len(FIRST)*len(DEPTHS[u])
+    assert len(first)==groups_count*len(LENGTHS[u])*len(LEVELS[u])
+    assert len(paths(first))==groups_count*(8 if u==80 else 6)
     save('initial_points.csv',first)
     save('initial_paths.csv',paths(first))
     save('paper_reference.csv',[reference(u)])
