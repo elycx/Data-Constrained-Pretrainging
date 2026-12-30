@@ -22,7 +22,15 @@ def masked(q,k,v,window):
 if __name__=='__main__':
     for d,b in MICRO.items():
         ns=runtime.namespace(d,2,b)
-        assert ns['default_device_batch_size'](d)==b and 240%b==0
+        assert ns['device_batch_size']==b and ns['grad_accum_steps']*b==240
+        if d in (7,8,9):
+            assert (b,ns['grad_accum_steps'])==(30,8)
+            try:
+                runtime.namespace(d,2,ns['default_device_batch_size'](d))
+            except ValueError as exc:
+                assert 'Unexpected microbatch' in str(exc)
+            else:
+                raise AssertionError('Old U10 microbatch accepted')
     print('reference relative errors',compare_attention(masked,2048,'cpu'))
     try:
         compare_attention(lambda q,k,v,w:masked(q,k,v,(2048,0)),2048,'cpu')

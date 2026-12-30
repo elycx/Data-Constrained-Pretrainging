@@ -93,12 +93,11 @@ def check():
     for d in cp.DEPTHS:
         batch=ident['models'][str(d)]['batch']
         ns=rt.namespace(d,2,batch)
-        assert ns['default_device_batch_size'](d)==batch and 240%batch==0
         with torch.device('meta'):
             model=ns['GPT'](ns['GPTConfig'](n_layer=d,n_head=d,n_embd=64*d))
         assert ns['num_params'](d)==cp.rec.parameters(d)
         assert model.num_params()==cp.rec.parameters(d)+((d+1)//2)*32*d
-        logged('MODEL',d,model.num_params(),batch)
+        logged('MODEL',d,model.num_params(),batch,'accum',ns['grad_accum_steps'])
     loader=rt.trainer.Rows(cp.SEED)
     assert len(loader.tokens)==h.E*2048+1
     for i in (0,h.W,h.E-240,h.E,h.W+h.E):
