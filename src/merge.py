@@ -11,11 +11,13 @@ import sys
 
 from inputs import ROOT, REF, digest
 from search import decide
+from grid import micro_options
 
 
 def merge(directories):
     seen, groups = {}, defaultdict(dict)
     runtime = None
+    batches = {}
     for folder in directories:
         manifest = json.loads((folder/'manifest.json').read_bytes())
         files = manifest['files']
@@ -47,8 +49,16 @@ def merge(directories):
         cp=importlib.reload(sys.modules['campaign']) if 'campaign' in sys.modules else importlib.import_module('campaign')
         for row in rows:
             d,li,i,j=(int(row[x]) for x in ('depth','LI','i','j'))
-            if manifest['models'][str(d)]['batch']!=cp.MICRO[d]:
+            model=manifest['models'][str(d)]
+            if model['batch']!=cp.MICRO[d]:
                 raise ValueError('Wrong microbatch')
+            options=model.get('candidates',[model['batch']])
+            if 'candidates' in model and (options!=list(micro_options(d)) or 'microbatch' not in row):
+                raise ValueError('Missing or incompatible microbatch policy')
+            batch=int(row.get('microbatch',model['batch']))
+            if batch not in options or batches.setdefault((u,seed,d),batch)!=batch:
+                raise ValueError('Inconsistent microbatch for depth')
+            row['microbatch']=batch
             a=round(float(row['A'])*100)
             if manifest.get('depth') not in (None,d):
                 raise ValueError('Outside assigned depth')
@@ -83,7 +93,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     winners=list(merge(args.folders))
     if winners:
-        keys=['id','U','seed','N','depth','LS','LI','A','i','j','lr_multiplier','peak_wd','elr',
+        keys=['id','U','seed','N','depth','microbatch','LS','LI','A','i','j','lr_multiplier','peak_wd','elr',
               'C_actual','snapshots','dev_nll','test_nll','val_nll','gap']
         out=csv.DictWriter(sys.stdout,fieldnames=keys,extrasaction='ignore',lineterminator='\n')
         out.writeheader()

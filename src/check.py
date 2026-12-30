@@ -81,7 +81,7 @@ def check():
             assert math.isclose(float(ref['eLR']),lr*wd,rel_tol=1e-14)
             paths={}
             for c,b in cp.configs(task):
-                expected_batch=next(bs for limit,bs in [(9,30),(11,40),(13,30),(17,24),(19,20),(21,12)] if c['depth']<=limit)
+                expected_batch=next(bs for limit,bs in [(12,30),(17,24),(19,20),(21,12)] if c['depth']<=limit)
                 assert c['device_batch']==int(ref['microbatch'])==expected_batch
                 assert 240%c['device_batch']==0
                 assert c['peak_lr_scale']==float(ref['LR_multiplier']) and c['peak_wd']==float(ref['peak_WD'])

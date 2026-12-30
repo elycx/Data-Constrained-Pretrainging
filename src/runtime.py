@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
 import torch
-from grid import DEPTHS, MICRO
+from grid import MICRO, micro_options
 from training_recipe import BATCH, L, TOKENS
 ROOT = Path(__file__).resolve().parents[1]
 trainer = SimpleNamespace()
@@ -24,7 +24,7 @@ def check_sources(plan):
 
 
 def namespace(depth, epochs, batch):
-    if batch != MICRO[depth] or BATCH % batch:
+    if batch not in micro_options(depth) or BATCH % batch:
         raise ValueError(f"Unexpected microbatch for D{depth}: {batch}")
     source = (ROOT/"upstream/train.py").read_text().split("torch.backends.cuda.matmul.allow_tf32 = True")[0]
     start = source.index("parser = argparse.ArgumentParser")
@@ -35,7 +35,7 @@ def namespace(depth, epochs, batch):
               __name__="cim_upstream")
     exec(compile(source, str(ROOT/"upstream/train.py"), "exec"), ns)
     default = ns["default_device_batch_size"](depth)
-    assert batch < default if depth in DEPTHS[10] else batch == default
+    assert batch <= MICRO[depth] <= default
     assert ns["device_batch_size"] == batch and ns["grad_accum_steps"] * batch == BATCH
     assert ns["SEQ_LEN"] == L and ns["TOKENS_PER_STEP"] == TOKENS
     return ns

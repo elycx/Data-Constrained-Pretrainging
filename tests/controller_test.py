@@ -19,6 +19,10 @@ def simulate(cp,wave,indices,args,name):
     for index in indices:
         for c,b in cp.configs(block[index-1]):
             target=cp.OUT/c['id']
+            cp.write_json(cp.HOME/'microbatch'/f"D{c['depth']}.json",
+                          dict(batch=c['device_batch'],depth=c['depth'],
+                               manifest=cp.digest((cp.HOME/'manifest.json').read_bytes())))
+            cp.write_json(target/'config.json',dict(config=c,budget=b))
             # Each depth's dev winner is (0,0). Test would choose a different corner.
             loss=4.0 if (c['i'],c['j'])==(0,0) else 4.01
             result=dict(budget=b,weights=[1/b['snapshots']]*b['snapshots'],gap=0,

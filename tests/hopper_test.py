@@ -7,7 +7,7 @@ os.environ['LS_U']='10'
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import torch
 from hopper import compare_attention
-from grid import MICRO
+from grid import MICRO, micro_options
 import runtime
 
 torch.set_num_threads(1)
@@ -21,10 +21,12 @@ def masked(q,k,v,window):
 
 if __name__=='__main__':
     for d,b in MICRO.items():
+        for candidate in micro_options(d):
+            assert runtime.namespace(d,2,candidate)['grad_accum_steps']*candidate==240
         ns=runtime.namespace(d,2,b)
         assert ns['device_batch_size']==b and ns['grad_accum_steps']*b==240
-        if d in (7,8,9):
-            assert (b,ns['grad_accum_steps'])==(30,8)
+        if d in (7,8,9,10,11,13):
+            assert (b,ns['grad_accum_steps'])==((24,10) if d==13 else (30,8))
             try:
                 runtime.namespace(d,2,ns['default_device_batch_size'](d))
             except ValueError as exc:

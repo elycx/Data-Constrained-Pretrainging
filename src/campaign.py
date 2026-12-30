@@ -6,6 +6,7 @@ from pathlib import Path
 from fractions import Fraction
 import training_recipe as rec
 from search import decide, multiplier
+from microbatch import selected
 
 CODE=Path(__file__).resolve().parent
 ROOT=CODE.parent
@@ -78,6 +79,7 @@ def point(d,li,a,i,j):
 
 def records():
     rows=[]
+    batches={}
     for p in sorted(OUT.glob('U*/complete.json')):
         info=get(p)
         key=p.parent.name
@@ -88,7 +90,12 @@ def records():
         b=r['budget']
         cfg,check=point(b['depth'],b['LI'],round(b['A']*100),b['i'],b['j'])
         assert (DEPTH_FILTER is None or b['depth']==DEPTH_FILTER) and b==check and b['id']==key and len(r['weights'])==b['snapshots'] and r['gap']<=1e-7
-        rows.append({**b,**{k:r[k] for k in ('calib_nll','val_nll','dev_nll','test_nll',
+        d=b['depth']
+        if d not in batches:
+            batches[d]=selected(HOME,d,digest((HOME/'manifest.json').read_bytes()))
+        cfg['device_batch']=batches[d]
+        assert get(p.parent/'config.json')==dict(config=cfg,budget=b)
+        rows.append({**b,'microbatch':batches[d],**{k:r[k] for k in ('calib_nll','val_nll','dev_nll','test_nll',
             'active','ess','gap','best_individual','mean_individual','mean_gain','weighted_gain','job')}})
     return rows
 

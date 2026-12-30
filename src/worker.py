@@ -1,6 +1,8 @@
 """Shared-prefix M=1 runner. All LR, WD, data, budget and snapshot rules come from paper-v1."""
 from pathlib import Path
-import gc, fcntl, os, subprocess, time
+import gc, fcntl, os, subprocess, sys, time, traceback
+from grid import micro_options
+from microbatch import probe, RetryProbe
 import numpy as np
 import torch
 import campaign as cp
@@ -54,7 +56,8 @@ def provenance():
     from hopper import identity
     return dict(recipe=h.recipe.VERSION,files=checked_sources(),data=h.verify(cp.U),
                 runtime=identity(),U=cp.U,seed=cp.SEED,depth=cp.DEPTH_FILTER,torch=str(torch.__version__),models={
-        str(d):dict(N=cp.rec.parameters(d),batch=cp.MICRO[d]) for d in cp.DEPTHS})
+        str(d):dict(N=cp.rec.parameters(d),batch=cp.MICRO[d],
+                    candidates=list(micro_options(d))) for d in cp.DEPTHS})
 
 def validate(group):
     c=group[0][0]
@@ -129,25 +132,37 @@ def run(task):
     group=cp.configs(task)
     paths,root=validate(group)
     budgets={c['id']:b for c,b in group}
-    for c,b in group:guard(OUT/c['id']/'config.json',dict(config=c,budget=b))
-    want={name for name,b in budgets.items() if not ready(name,b)}
-    if not want:return
     c=group[0][0]
-    batch=c['device_batch']
     limit=cp.counts(root)
     deadline=min(time.time()+23*3600,int(os.environ.get('SLURM_JOB_END_TIME','9999999999'))-1200)
     if deadline<=time.time()+60:
         raise RuntimeError('Use a longer GPU allocation, at least 20 minutes are reserved for saving')
-    logged('START',JOB,key,task,torch.cuda.get_device_name(),batch,limit)
     spec=dict(seed=cp.SEED,depth=c['depth'],N=c['N'],wd=c['peak_wd'],lr_multiplier=c['peak_lr_scale'],transfer_epochs=2)
-    bundle=rt.build(spec,batch)
-    model,opt,compiled,loader=bundle
-    arrays=h.prepare_arrays(loader)
     from hopper import self_test
-    report=self_test(bundle,arrays,h,c,batch)
-    report.update(job=JOB,task=key,manifest=filehash(HOME/'manifest.json'))
+    manifest=filehash(HOME/'manifest.json')
+    def attempt(batch):
+        if (HOME/'STOP').exists():raise SystemExit('Paused')
+        logged('START',JOB,key,task,torch.cuda.get_device_name(),batch,limit)
+        bundle=rt.build(spec,batch)
+        arrays=h.prepare_arrays(bundle[-1])
+        report=self_test(bundle,arrays,h,dict(c,device_batch=batch),batch)
+        return bundle,arrays,report
+    try:
+        batch,(bundle,arrays,report)=probe(HOME,c['depth'],manifest,JOB,attempt,torch.cuda.OutOfMemoryError)
+    except RetryProbe as exc:
+        traceback.print_exc()
+        logged('RETRY GPU SELFTEST',exc)
+        os.execv(sys.executable,[sys.executable,'-B',*sys.argv])
+    model,opt,compiled,loader=bundle
+    report.update(job=JOB,task=key,manifest=manifest)
     save(HOME/'selftest'/f'{key}-{JOB}.json',report)
     logged('GPU SELFTEST PASS',report)
+    for config,b in group:
+        config['device_batch']=batch
+        guard(OUT/config['id']/'config.json',dict(config=config,budget=b))
+    want={name for name,b in budgets.items() if not ready(name,b)}
+    if not want:return
+    if (HOME/'STOP').exists():raise SystemExit('Paused')
     mu=[g for g in opt.param_groups if g['kind']=='muon']
     assert mu and all(g['beta2']==.95 and abs(g['initial_lr']-.08*c['peak_lr_scale'])<1e-12
                       and abs(g['initial_wd']-c['peak_wd'])<1e-12 for g in mu)
